@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PDF Rotate, Watermark & Remove Pages</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    color: #333;
+  }
+  .pdf-content {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  h2 {
+    color: #1a73e8;
+  }
+  section {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px #aaa2;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6px;
+  }
+  input[type="file"], input[type="text"], select {
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 5px;
+  }
+  button {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  button:disabled {
+    background: #a5c1f9;
+    cursor: not-allowed;
+  }
+  .preview-container {
+    border: 1px solid #ddd;
+    padding: 5px;
+    margin-top: 10px;
+    max-height: 400px;
+    overflow: auto;
+  }
+  iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+  }
+</style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="pdf-content">
+<h1>PDF Tools: Rotate, Watermark & Remove Pages</h1>
+
+<!-- ROTATE PDF -->
+<section>
+  <h2>Rotate PDF</h2>
+  <input type="file" id="rotateFile" accept="application/pdf" />
+  <label>Degrees:</label>
+  <select id="rotateDegree">
+    <option value="90">90° Clockwise</option>
+    <option value="180">180°</option>
+    <option value="270">270° Clockwise</option>
+  </select>
+  <button id="rotateBtn" disabled>Rotate PDF</button>
+  <div id="rotateDownload"></div>
+  <div class="preview-container" style="display:none">
+    <iframe id="rotatePreview"></iframe>
+  </div>
+</section>
+
+<!-- WATERMARK PDF -->
+<section>
+  <h2>Watermark PDF</h2>
+  <input type="file" id="watermarkFile" accept="application/pdf" />
+  <label>Text to Watermark:</label>
+  <input type="text" id="watermarkText" placeholder="Enter watermark text" />
+  <button id="watermarkBtn" disabled>Add Watermark</button>
+  <div id="watermarkDownload"></div>
+  <div class="preview-container" style="display:none">
+    <iframe id="watermarkPreview"></iframe>
+  </div>
+</section>
+
+<!-- REMOVE PAGES PDF -->
+<section>
+  <h2>Remove Pages from PDF</h2>
+  <input type="file" id="removeFile" accept="application/pdf" />
+  <label>Pages to Remove (comma-separated, 1-based):</label>
+  <input type="text" id="pagesToRemove" placeholder="e.g. 1,3,5" />
+  <button id="removeBtn" disabled>Remove Pages</button>
+  <div id="removeDownload"></div>
+  <div class="preview-container" style="display:none">
+    <iframe id="removePreview"></iframe>
+  </div>
+</section>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script>
+const { PDFDocument, rgb, StandardFonts } = PDFLib;
+
+function createDownload(blob, name, frame, out) {
+  const url = URL.createObjectURL(blob);
+  out.innerHTML = `<a href="${url}" download="${name}">Download ${name}</a>`;
+  frame.src = url;
+  frame.parentElement.style.display = 'block';
+}
+
+async function readAsBuffer(file) {
+  return new Uint8Array(await file.arrayBuffer());
+}
+
+// ROTATE
+rotateFile.onchange = () => rotateBtn.disabled = !rotateFile.files.length;
+rotateBtn.onclick = async () => {
+  const pdf = await PDFDocument.load(await readAsBuffer(rotateFile.files[0]));
+  const deg = parseInt(rotateDegree.value);
+  pdf.getPages().forEach(p => p.setRotation(deg));
+  const blob = new Blob([await pdf.save()], {type:'application/pdf'});
+  createDownload(blob, 'rotated.pdf', rotatePreview, rotateDownload);
+};
+
+// WATERMARK
+watermarkFile.onchange = () => watermarkBtn.disabled = !watermarkFile.files.length;
+watermarkBtn.onclick = async () => {
+  const text = watermarkText.value.trim();
+  if (!text) return alert('Enter watermark text');
+  const pdf = await PDFDocument.load(await readAsBuffer(watermarkFile.files[0]));
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const pages = pdf.getPages();
+  pages.forEach(p => {
+  const { width, height } = p.getSize();
+  const fontSize = 12;
+
+  const textWidth = font.widthOfTextAtSize(text, fontSize);
+  const x = (width - textWidth) / 2;  // Center horizontally
+  const y = 30; // Footer area (adjust for margin)
+
+  p.drawText(text, {
+    x: x,
+    y: y,
+    size: fontSize,
+    color: rgb(0.55, 0.0, 0.95), // You can change this to any rgb color
+    opacity: 0.8,
+  });
+});
+
+  const blob = new Blob([await pdf.save()], {type:'application/pdf'});
+  createDownload(blob, 'watermarked.pdf', watermarkPreview, watermarkDownload);
+};
+
+// REMOVE
+removeFile.onchange = () => removeBtn.disabled = !removeFile.files.length;
+removeBtn.onclick = async () => {
+  const input = pagesToRemove.value.trim();
+  if (!input) return alert('Enter page numbers to remove');
+  const indicesToRemove = input.split(',').map(x => parseInt(x) - 1);
+  const original = await PDFDocument.load(await readAsBuffer(removeFile.files[0]));
+  const newDoc = await PDFDocument.create();
+  const total = original.getPageCount();
+  for (let i = 0; i < total; i++) {
+    if (!indicesToRemove.includes(i)) {
+      const [page] = await newDoc.copyPages(original, [i]);
+      newDoc.addPage(page);
+    }
+  }
+  const blob = new Blob([await newDoc.save()], {type:'application/pdf'});
+  createDownload(blob, 'removed.pdf', removePreview, removeDownload);
+};
+</script>
+</div>
+</body>
+</html>

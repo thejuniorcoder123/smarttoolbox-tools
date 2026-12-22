@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Viewer & Validator</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="converter-container">
+    <h2>JSON Viewer & Validator</h2>
+    
+    <div class="converter-body">
+        <div class="input-section">
+            <textarea id="jsonInput" class="stats-input" placeholder="Paste JSON here..." rows="8"></textarea>
+        </div>
+
+        <div class="action-buttons">
+            <button class="format-btn" onclick="formatJSON()">Format</button>
+            <button class="copy-btn" onclick="copyJSON()">Copy</button>
+            <button class="validate-btn" onclick="validateJSON()">Validate</button>
+        </div>
+
+        <div class="result-section">
+            <pre id="jsonOutput"></pre>
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+.converter-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #f0f8ff, #e6f2ff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #cce0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+#jsonOutput {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+    margin-top: 15px;
+    max-height: 500px;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+.key { color: #4a90e2; }
+.string { color: #34a853; }
+.number { color: #e24a4a; }
+.boolean { color: #9013fe; }
+.null { color: #7f8c8d; }
+
+.error-message {
+    color: #e74c3c;
+    padding: 10px;
+    margin-top: 10px;
+    background: #fdeded;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    display: none;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.format-btn, .copy-btn, .validate-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.format-btn { background: linear-gradient(135deg, #4a90e2, #267cd6); }
+.copy-btn { background: linear-gradient(135deg, #34a853, #2a8f4a); }
+.validate-btn { background: linear-gradient(135deg, #f5a623, #e68a19); }
+
+button:hover { transform: translateY(-2px); box-shadow: 0 3px 12px rgba(0,0,0,0.2); }
+</style>
+
+<script>
+function formatJSON() {
+    const input = document.getElementById('jsonInput').value;
+    const output = document.getElementById('jsonOutput');
+    const error = document.getElementById('errorMessage');
+    
+    error.style.display = 'none';
+    output.innerHTML = '';
+
+    try {
+        const obj = JSON.parse(input);
+        const formatted = JSON.stringify(obj, null, 4);
+        output.innerHTML = syntaxHighlight(formatted);
+    } catch (e) {
+        error.textContent = `Error: ${e.message}`;
+        error.style.display = 'block';
+    }
+}
+
+function syntaxHighlight(json) {
+    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, 
+    match => {
+        let cls = 'number';
+        if (/^"/.test(match)) {
+            if (/:$/.test(match)) {
+                cls = 'key';
+            } else {
+                cls = 'string';
+            }
+        } else if (/true|false/.test(match)) {
+            cls = 'boolean';
+        } else if (/null/.test(match)) {
+            cls = 'null';
+        }
+        return `<span class="${cls}">${match}</span>`;
+    });
+}
+
+function copyJSON() {
+    const output = document.getElementById('jsonOutput');
+    const text = output.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Formatted JSON copied to clipboard!');
+    });
+}
+
+function validateJSON() {
+    const input = document.getElementById('jsonInput').value;
+    const error = document.getElementById('errorMessage');
+    
+    try {
+        JSON.parse(input);
+        error.textContent = '✓ Valid JSON';
+        error.style.color = '#34a853';
+        error.style.backgroundColor = '#edf9f0';
+        error.style.borderColor = '#c3e6cb';
+        error.style.display = 'block';
+    } catch (e) {
+        error.textContent = `Error: ${e.message}`;
+        error.style.color = '#e74c3c';
+        error.style.backgroundColor = '#fdeded';
+        error.style.borderColor = '#f5c6cb';
+        error.style.display = 'block';
+    }
+}
+
+// Format JSON on Ctrl+Enter
+document.getElementById('jsonInput').addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') formatJSON();
+});
+</script>
+</body>
+</html>

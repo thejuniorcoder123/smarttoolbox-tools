@@ -1,0 +1,248 @@
+<div class="html-editor-container">
+    <h2>HTML Editor & Formatter</h2>
+    
+    <div class="editor-body">
+        <div class="editor-toolbar">
+            <button class="format-btn" onclick="formatHTML()">Format</button>
+            <button class="copy-btn" onclick="copyHTML()">Copy</button>
+            <button class="clear-btn" onclick="clearHTML()">Clear</button>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="preview">Preview</button>
+                <button class="view-btn" data-view="formatted">Formatted</button>
+            </div>
+        </div>
+
+        <div class="vertical-panes">
+            <div class="editor-pane">
+                <textarea id="htmlInput" class="html-input" placeholder="Enter HTML here..."></textarea>
+            </div>
+            
+            <div class="preview-container">
+                <div class="preview-pane active" id="previewPane">
+                    <iframe id="htmlPreview"></iframe>
+                </div>
+                <div class="formatted-pane" id="formattedPane">
+                    <pre id="formattedHTML"></pre>
+                </div>
+            </div>
+        </div>
+        
+        <div id="errorMessage" class="error-message"></div>
+    </div>
+</div>
+
+<style>
+.html-editor-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #f0f8ff, #e6f2ff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #cce0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+.editor-toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.view-toggle {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+}
+
+.format-btn, .copy-btn, .clear-btn, .view-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.format-btn { background: linear-gradient(135deg, #4a90e2, #267cd6); color: white; }
+.copy-btn { background: linear-gradient(135deg, #34a853, #2a8f4a); color: white; }
+.clear-btn { background: linear-gradient(135deg, #e24a4a, #d62626); color: white; }
+.view-btn {
+    background: #f5f9ff;
+    color: #2c5f8b;
+    border: 1px solid #cce0ff;
+}
+.view-btn.active {
+    background: linear-gradient(135deg, #4a90e2, #267cd6);
+    color: white;
+}
+
+.vertical-panes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 80vh;
+}
+
+.editor-pane {
+    flex: 1;
+    min-height: 300px;
+}
+
+.preview-container {
+    flex: 1;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.html-input, #formattedHTML {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    border: 2px solid #b3d7ff;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    resize: none;
+}
+
+#htmlPreview {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #b3d7ff;
+    border-radius: 8px;
+    background: white;
+}
+
+.error-message {
+    color: #e74c3c;
+    padding: 10px;
+    margin-top: 15px;
+    background: #fdeded;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    display: none;
+}
+
+.preview-pane, .formatted-pane {
+    display: none;
+    height: 100%;
+}
+
+.preview-pane.active, .formatted-pane.active {
+    display: block;
+}
+</style>
+
+<script>
+// Initialize with sample content
+document.getElementById('htmlInput').value = `<!DOCTYPE html>
+<html>
+<head>
+    <title>Sample Page</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        h1 { color: #2c5f8b; }
+        .sample-box {
+            padding: 20px;
+            background: #f0f8ff;
+            border: 1px solid #cce0ff;
+            border-radius: 8px;
+        }
+    </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+    <h1>Elementor Style Editor</h1>
+    <div class="sample-box">
+        <p>Edit HTML and see instant preview below</p>
+    </div>
+</body>
+</html>`;
+
+function formatHTML() {
+    const input = document.getElementById('htmlInput').value;
+    const formattedHTML = document.getElementById('formattedHTML');
+    const errorMessage = document.getElementById('errorMessage');
+    
+    errorMessage.style.display = 'none';
+
+    try {
+        // Basic HTML formatting
+        let formatted = input
+            .replace(/(>)(<)(\/*)/g, '$1\r\n$2$3')
+            .replace(/^(<\/?\w+)(\s.*?>)/gm, (m, p1, p2) => {
+                return p1 + p2.replace(/\s+/g, ' ');
+            });
+        
+        // Add indentation
+        let indent = '';
+        formatted = formatted.split('\r\n').map(line => {
+            line = line.replace(/^\s+/, '');
+            if (line.startsWith('</')) indent = indent.substring(4);
+            const newLine = indent + line;
+            if (line.startsWith('<') && !line.startsWith('</') && !line.endsWith('/>')) indent += '    ';
+            return newLine;
+        }).join('\r\n');
+
+        formattedHTML.textContent = formatted;
+        updatePreview(input);
+    } catch (e) {
+        errorMessage.textContent = `Formatting Error: ${e.message}`;
+        errorMessage.style.display = 'block';
+    }
+}
+
+function updatePreview(html) {
+    const preview = document.getElementById('htmlPreview');
+    const doc = preview.contentDocument || preview.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+}
+
+function copyHTML() {
+    const activeView = document.querySelector('.view-btn.active').dataset.view;
+    let content = '';
+    
+    if (activeView === 'preview') {
+        content = document.getElementById('htmlInput').value;
+    } else {
+        content = document.getElementById('formattedHTML').textContent;
+    }
+    
+    navigator.clipboard.writeText(content).then(() => {
+        alert('Content copied to clipboard!');
+    });
+}
+
+function clearHTML() {
+    document.getElementById('htmlInput').value = '';
+    document.getElementById('formattedHTML').textContent = '';
+    document.getElementById('errorMessage').style.display = 'none';
+    updatePreview('');
+}
+
+// View toggle functionality
+document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        document.querySelectorAll('.preview-pane, .formatted-pane').forEach(pane => {
+            pane.classList.remove('active');
+        });
+        
+        if(this.dataset.view === 'preview') {
+            document.getElementById('previewPane').classList.add('active');
+        } else {
+            document.getElementById('formattedPane').classList.add('active');
+        }
+    });
+});
+
+// Initial formatting
+formatHTML();
+</script>

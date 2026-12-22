@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Converter</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="tool-container">
+  <h1>Image Converter</h1>
+  <p style="text-align:center; margin-top: 10px;">Upload an image and convert it to another format with quality control</p>
+
+  <input type="file" id="imageInput" accept="image/*"><br>
+
+  <label for="formatSelect">Select Output Format:</label>
+  <select id="formatSelect">
+    <option value="image/png">PNG</option>
+    <option value="image/jpeg">JPEG</option>
+    <option value="image/webp">WebP</option>
+    <option value="image/bmp">BMP</option>
+    <option value="image/tiff">TIFF (experimental)</option>
+    <option value="image/svg+xml">SVG (not supported natively)</option>
+  </select>
+
+  <div id="qualitySection" style="display: none; margin-top: 10px;">
+    <label for="qualityRange">Compression Quality: <span id="qualityValue">90%</span></label>
+    <input type="range" id="qualityRange" min="10" max="100" value="90">
+  </div>
+
+  <canvas id="canvas" style="margin-top: 20px; max-width: 100%; border-radius: 10px;"></canvas><br>
+
+  <button id="downloadBtn">Download Converted Image</button>
+</div>
+
+<style>
+.tool-container {
+  max-width: 500px;
+  margin: 3cm auto 40px;
+  padding: 25px;
+  background-color: #e6f4ff;
+  border: 2px solid #cce6ff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+.tool-container h1 {
+  margin-bottom: 0.5rem;
+  color: #0077cc;
+}
+label {
+  display: block;
+  margin: 15px 0 5px;
+  color: #004466;
+  font-weight: 600;
+}
+input[type="file"],
+select,
+input[type="range"] {
+  margin-top: 5px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #005fa3;
+}
+</style>
+
+<script>
+const imageInput = document.getElementById('imageInput');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const formatSelect = document.getElementById('formatSelect');
+const downloadBtn = document.getElementById('downloadBtn');
+const qualitySection = document.getElementById('qualitySection');
+const qualityRange = document.getElementById('qualityRange');
+const qualityValue = document.getElementById('qualityValue');
+
+let originalImage = null;
+
+imageInput.addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    const img = new Image();
+    img.onload = function() {
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0);
+      originalImage = img;
+    };
+    img.src = event.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+formatSelect.addEventListener('change', () => {
+  const format = formatSelect.value;
+  qualitySection.style.display = (format === "image/jpeg" || format === "image/webp") ? "block" : "none";
+});
+
+qualityRange.addEventListener('input', () => {
+  qualityValue.textContent = `${qualityRange.value}%`;
+});
+
+downloadBtn.addEventListener('click', () => {
+  const format = formatSelect.value;
+  const quality = parseInt(qualityRange.value) / 100;
+
+  if (format === 'image/svg+xml') {
+    alert("SVG export not supported directly via canvas. Please use a vector graphics tool.");
+    return;
+  }
+
+  try {
+    const dataURL = canvas.toDataURL(format, quality);
+    const link = document.createElement('a');
+    link.download = `converted-image.${format.split('/')[1]}`;
+    link.href = dataURL;
+    link.click();
+  } catch (err) {
+    alert("This format may not be supported by your browser.");
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Body Fat Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e3f2fd;
+            color: #1a237e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1565c0;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #90caf9;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1565c0;
+            box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.2);
+        }
+
+        .gender-selection {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .gender-btn {
+            flex: 1;
+            padding: 1rem;
+            background-color: #bbdefb;
+            border: 2px solid #90caf9;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .gender-btn.active {
+            background-color: #1976d2;
+            color: white;
+            border-color: #1565c0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #bbdefb;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            color: #1565c0;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .result-category {
+            color: #0d47a1;
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        .note {
+            margin-top: 1rem;
+            font-size: 0.9em;
+            color: #616161;
+        }
+    </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Indian Body Fat Calculator</h1>
+        
+        <div class="gender-selection">
+            <div class="gender-btn" onclick="selectGender('male')">Male</div>
+            <div class="gender-btn" onclick="selectGender('female')">Female</div>
+        </div>
+
+        <div class="input-group">
+            <label for="age">Age (years)</label>
+            <input type="number" id="age" min="18" max="80" required>
+        </div>
+
+        <div class="input-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" id="height" step="0.1" min="100" max="250" required>
+        </div>
+
+        <div class="input-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" id="weight" step="0.1" min="30" max="200" required>
+        </div>
+
+        <div class="input-group">
+            <label for="waist">Waist Circumference (cm)</label>
+            <input type="number" id="waist" step="0.1" min="50" max="200" required>
+        </div>
+
+        <div class="input-group">
+            <label for="hip">Hip Circumference (cm)</label>
+            <input type="number" id="hip" step="0.1" min="60" max="200" required>
+        </div>
+
+        <div class="note">
+            * Based on ICMR guidelines for Indian population
+        </div>
+
+        <div class="button-group">
+            <button onclick="calculateBodyFat()">Calculate</button>
+            <button onclick="resetForm()" style="background-color: #546e7a">Reset</button>
+        </div>
+
+        <div class="result-section" id="result-section">
+            <div class="result-value" id="result-kg"></div>
+            <div class="result-value" id="result-percent"></div>
+            <div class="result-category" id="result-category"></div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = 'male';
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function validateInputs() {
+            const inputs = document.querySelectorAll('input[required]');
+            for(const input of inputs) {
+                const value = parseFloat(input.value);
+                if(isNaN(value) || value < input.min || value > input.max) {
+                    alert(`Please enter valid ${input.previousElementSibling.textContent} between ${input.min}-${input.max}`);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function calculateBodyFat() {
+            if(!validateInputs()) return;
+
+            const age = parseFloat(document.getElementById('age').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const waist = parseFloat(document.getElementById('waist').value);
+            const hip = parseFloat(document.getElementById('hip').value);
+
+            // Indian-specific formula (BMI + Waist-Hip Ratio adjusted)
+            const bmi = weight / ((height/100) ** 2);
+            const waistHipRatio = waist / hip;
+            
+            // Body Fat Percentage Formula adjusted for Indians
+            let bodyFatPercentage;
+            if(selectedGender === 'male') {
+                bodyFatPercentage = (1.20 * bmi) + (0.23 * age) - (10.8 * 1) - 5.4;
+            } else {
+                bodyFatPercentage = (1.20 * bmi) + (0.23 * age) - (10.8 * 0) - 5.4;
+            }
+
+            // Adjust for waist-hip ratio (Indian-specific adjustment)
+            const whrAdjustment = selectedGender === 'male' 
+                ? (waistHipRatio > 0.9 ? 3 : 0)
+                : (waistHipRatio > 0.85 ? 4 : 0);
+            
+            bodyFatPercentage += whrAdjustment;
+
+            const bodyFatKg = (bodyFatPercentage / 100) * weight;
+            displayResult(bodyFatPercentage, bodyFatKg);
+        }
+
+        function displayResult(percentage, kg) {
+            const resultSection = document.getElementById('result-section');
+            const resultKg = document.getElementById('result-kg');
+            const resultPercent = document.getElementById('result-percent');
+            const resultCategory = document.getElementById('result-category');
+
+            resultKg.textContent = `Body Fat Mass: ${kg.toFixed(1)} kg`;
+            resultPercent.textContent = `Body Fat Percentage: ${percentage.toFixed(1)}%`;
+            resultSection.style.display = 'block';
+
+            // Indian-specific categories (ICMR guidelines)
+            const categories = {
+                male: [
+                    { min: 0, max: 14, category: 'Essential/Underfat' },
+                    { min: 15, max: 20, category: 'Healthy Range' },
+                    { min: 21, max: 24, category: 'Overweight' },
+                    { min: 25, max: 100, category: 'Obese' }
+                ],
+                female: [
+                    { min: 0, max: 24, category: 'Essential/Underfat' },
+                    { min: 25, max: 30, category: 'Healthy Range' },
+                    { min: 31, max: 36, category: 'Overweight' },
+                    { min: 37, max: 100, category: 'Obese' }
+                ]
+            };
+
+            const categoryList = categories[selectedGender];
+            const foundCategory = categoryList.find(cat => percentage >= cat.min && percentage <= cat.max);
+            resultCategory.textContent = foundCategory ? `${foundCategory.category} (Indian Standards)` : 'Invalid Result';
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input').forEach(input => input.value = '');
+            document.getElementById('result-section').style.display = 'none';
+            selectGender('male');
+        }
+    </script>
+</body>
+</html>

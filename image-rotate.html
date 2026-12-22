@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Rotator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eaf6ff;
+      padding: 0 30px 40px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      background: #fff;
+      padding: 40px;
+      margin: auto;
+	  margin-top:60px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #007acc;
+      margin-bottom: 10px;
+    }
+    input[type="file"],
+    input[type="range"] {
+      width: 100%;
+      margin: 15px 0;
+    }
+    canvas {
+      max-width: 100%;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+    button {
+      background-color: #007acc;
+      color: white;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    .range-value {
+      font-weight: bold;
+      color: #007acc;
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Image Rotator</h1>
+    <p style="text-align: center; color: #007acc;">Rotate your image by slider or 90° buttons</p>
+    
+    <input type="file" id="upload" accept="image/*" />
+    
+    <label>
+      Rotation Angle:
+      <span class="range-value" id="angleVal">0</span>°
+    </label>
+    <input type="range" id="angleSlider" min="-180" max="180" value="0"/>
+
+    <label style="display:block; margin-top:10px;">
+      <input type="checkbox" id="cropToggle" />
+      Crop to fit rotated image
+    </label>
+
+    <div>
+      <button onclick="rotateImage(-90)">⟲ Rotate -90°</button>
+      <button onclick="rotateImage(90)">⟳ Rotate +90°</button>
+      <button onclick="downloadImage()">⬇ Download</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const angleSlider = document.getElementById('angleSlider');
+    const angleVal = document.getElementById('angleVal');
+    const cropToggle = document.getElementById('cropToggle');
+    let img = new Image();
+    let currentAngle = 0;
+
+    document.getElementById('upload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        img.onload = function () {
+          currentAngle = 0;
+          angleSlider.value = 0;
+          drawRotatedImage();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    angleSlider.addEventListener('input', function () {
+      currentAngle = parseInt(this.value);
+      angleVal.textContent = currentAngle;
+      drawRotatedImage();
+    });
+
+    function rotateImage(delta) {
+      currentAngle = (currentAngle + delta + 360) % 360;
+      if (currentAngle > 180) currentAngle -= 360;
+      angleSlider.value = currentAngle;
+      angleVal.textContent = currentAngle;
+      drawRotatedImage();
+    }
+
+    function drawRotatedImage() {
+      if (!img.src) return;
+      const radians = currentAngle * Math.PI / 180;
+      const sin = Math.abs(Math.sin(radians));
+      const cos = Math.abs(Math.cos(radians));
+      let w = img.width, h = img.height;
+
+      let newW = cropToggle.checked ? w : Math.floor(w * cos + h * sin);
+      let newH = cropToggle.checked ? h : Math.floor(w * sin + h * cos);
+
+      canvas.width = newW;
+      canvas.height = newH;
+
+      ctx.clearRect(0, 0, newW, newH);
+      ctx.save();
+      ctx.translate(newW / 2, newH / 2);
+      ctx.rotate(radians);
+      ctx.drawImage(img, -w / 2, -h / 2);
+      ctx.restore();
+    }
+
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'rotated-image.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced Keyword Density Checker</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #eaf6ff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .tool-container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgb(120 170 230 / 0.3);
+      padding: 25px 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #005dba;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #004a8f;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1.8px solid #9cc7ff;
+      border-radius: 5px;
+      outline-offset: 2px;
+      outline-color: #8db7ff;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1.8px solid #9cc7ff;
+      border-radius: 5px;
+      resize: vertical;
+      outline-offset: 2px;
+      outline-color: #8db7ff;
+      box-sizing: border-box;
+      margin-bottom: 25px;
+      font-family: inherit;
+    }
+    button {
+      background: #005dba;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-right: 12px;
+      user-select: none;
+    }
+    button:hover {
+      background: #004a8f;
+    }
+    button:disabled {
+      background: #9bbfed;
+      cursor: not-allowed;
+    }
+    .results {
+      margin-top: 30px;
+    }
+    .results h2 {
+      color: #004a8f;
+      margin-bottom: 18px;
+      font-size: 22px;
+      border-bottom: 2px solid #005dba;
+      padding-bottom: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      font-size: 15px;
+    }
+    th {
+      background-color: #cce3ff;
+      color: #003366;
+      font-weight: 700;
+    }
+    .copy-btn {
+      background: #008000;
+      margin-top: 12px;
+    }
+    .copy-btn:hover {
+      background: #006400;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 45px;
+      color: #005dba;
+      font-weight: 600;
+      font-size: 14px;
+      user-select: none;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="tool-container" role="main" aria-label="Keyword Density Checker Tool">
+    <h1>Advanced Keyword Density Checker</h1>
+
+    <label for="keywordsInput">Enter keyword(s) (separate multiple keywords by commas):</label>
+    <input
+      type="text"
+      id="keywordsInput"
+      placeholder="e.g. SEO, keyword density, marketing"
+      aria-describedby="keywordsHelp"
+      autocomplete="off"
+    />
+    <small id="keywordsHelp" style="display:block; margin-bottom:20px; color:#555;">
+      Enter one or more keywords separated by commas.
+    </small>
+
+    <label for="textInput">Enter or paste your text below:</label>
+    <textarea
+      id="textInput"
+      placeholder="Paste your text here..."
+      aria-describedby="textHelp"
+    ></textarea>
+    <small id="textHelp" style="display:block; margin-bottom:25px; color:#555;">
+      Text can be up to several thousand words.
+    </small>
+
+    <button id="analyzeBtn" aria-live="polite">Analyze Density</button>
+    <button id="clearBtn" type="button" style="background:#888;" aria-label="Clear all inputs and results">Clear</button>
+
+    <div class="results" id="results" aria-live="polite" aria-atomic="true" style="display:none;">
+      <h2>Keyword Density Results</h2>
+      <table id="resultsTable" aria-describedby="resultsDesc">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Count</th>
+            <th>Density (%)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button id="copyBtn" class="copy-btn" aria-label="Copy results to clipboard">Copy Results</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Keyword Density Checker
+  </div>
+
+  <script>
+    (function () {
+      const keywordsInput = document.getElementById("keywordsInput");
+      const textInput = document.getElementById("textInput");
+      const analyzeBtn = document.getElementById("analyzeBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const resultsDiv = document.getElementById("results");
+      const resultsTableBody = document.querySelector("#resultsTable tbody");
+      const copyBtn = document.getElementById("copyBtn");
+
+      function sanitizeText(text) {
+        // Remove punctuation and convert to lowercase for uniform counting
+        return text
+          .toLowerCase()
+          .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()"\[\]?<>@+\\|]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function countWords(text) {
+        if (!text) return 0;
+        return text.trim().split(/\s+/).length;
+      }
+
+      function countKeywordOccurrences(text, keyword) {
+        if (!keyword) return 0;
+        // To count exact whole word matches, use regex with word boundaries, ignore case
+        const regex = new RegExp(`\\b${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, "gi");
+        const matches = text.match(regex);
+        return matches ? matches.length : 0;
+      }
+
+      function analyze() {
+        const rawKeywords = keywordsInput.value;
+        const rawText = textInput.value;
+
+        if (!rawKeywords.trim() || !rawText.trim()) {
+          alert("Please enter keyword(s) and text to analyze.");
+          return;
+        }
+
+        const keywords = rawKeywords
+          .split(",")
+          .map(k => k.trim())
+          .filter(k => k.length > 0);
+
+        if (keywords.length === 0) {
+          alert("Please enter at least one valid keyword.");
+          return;
+        }
+
+        const sanitizedText = sanitizeText(rawText);
+        const totalWords = countWords(sanitizedText);
+
+        if (totalWords === 0) {
+          alert("Text contains no words to analyze.");
+          return;
+        }
+
+        // Clear previous results
+        resultsTableBody.innerHTML = "";
+
+        // Calculate counts and densities
+        keywords.forEach(keyword => {
+          const count = countKeywordOccurrences(sanitizedText, keyword.toLowerCase());
+          const density = ((count / totalWords) * 100).toFixed(2);
+          const tr = document.createElement("tr");
+
+          const tdKeyword = document.createElement("td");
+          tdKeyword.textContent = keyword;
+          const tdCount = document.createElement("td");
+          tdCount.textContent = count;
+          const tdDensity = document.createElement("td");
+          tdDensity.textContent = density;
+
+          tr.appendChild(tdKeyword);
+          tr.appendChild(tdCount);
+          tr.appendChild(tdDensity);
+          resultsTableBody.appendChild(tr);
+        });
+
+        resultsDiv.style.display = "block";
+      }
+
+      function clearAll() {
+        keywordsInput.value = "";
+        textInput.value = "";
+        resultsTableBody.innerHTML = "";
+        resultsDiv.style.display = "none";
+      }
+
+      function copyResults() {
+        let textToCopy = "Keyword\tCount\tDensity (%)\n";
+        Array.from(resultsTableBody.rows).forEach(row => {
+          const cols = row.cells;
+          textToCopy += `${cols[0].textContent}\t${cols[1].textContent}\t${cols[2].textContent}\n`;
+        });
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert("Results copied to clipboard!");
+        }).catch(() => {
+          alert("Failed to copy results.");
+        });
+      }
+
+      analyzeBtn.addEventListener("click", analyze);
+      clearBtn.addEventListener("click", clearAll);
+      copyBtn.addEventListener("click", copyResults);
+    })();
+  </script>
+</body>
+</html>

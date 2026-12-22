@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Kw Density</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<style>
+  .tool-container {
+    background: #e6f4ff;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: auto;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  }
+
+  .tool-container h2 {
+    color: #0077cc;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  textarea, input[type=text] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+  }
+
+  label {
+    display: inline-block;
+    margin-right: 20px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .btn-analyze, .btn-copy {
+    background: #0077cc;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px 10px 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .btn-analyze:hover, .btn-copy:hover {
+    background: #005fa3;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  table, th, td {
+    border: 1px solid #aaa;
+  }
+
+  th, td {
+    padding: 10px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #cce8ff;
+  }
+
+  .button-group {
+    margin-top: 10px;
+    text-align: left;
+  }
+
+  .highlight {
+    background-color: #fffbcc;
+    font-weight: 600;
+  }
+
+  @media(max-width: 600px) {
+    .tool-container {
+      padding: 15px;
+    }
+
+    .btn-analyze, .btn-copy {
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+    }
+  }
+</style>
+
+<div class="tool-container">
+  <h2>Advanced Keyword Density Checker</h2>
+
+  <textarea id="textInput" placeholder="Paste or type your content here..."></textarea>
+  <input type="text" id="keywordInput" placeholder="Enter keyword(s) to check (comma separated)" />
+
+  <div style="margin-bottom: 12px;">
+    <label><input type="checkbox" id="caseSensitive"> Case Sensitive</label>
+    <label><input type="checkbox" id="wholeWord" checked> Whole Word Match</label>
+    <label><input type="checkbox" id="ignoreStopwords" checked> Ignore Common Stopwords</label>
+  </div>
+
+  <div class="button-group">
+    <button class="btn-analyze" onclick="analyzeKeywords()">Check Density</button>
+    <button class="btn-copy" onclick="copyResults()">Copy to Clipboard</button>
+  </div>
+
+  <div id="result"></div>
+  <div id="userKeywordSummary"></div>
+</div>
+
+<script>
+  // Common English stopwords list
+  const stopwords = new Set([
+    "a","about","above","after","again","against","all","am","an","and","any","are","aren't","as","at",
+    "be","because","been","before","being","below","between","both","but","by",
+    "can't","cannot","could","couldn't",
+    "did","didn't","do","does","doesn't","doing","don't","down","during",
+    "each","few","for","from","further",
+    "had","hadn't","has","hasn't","have","haven't","having","he","he'd","he'll","he's","her","here","here's","hers","herself","him","himself","his","how","how's",
+    "i","i'd","i'll","i'm","i've","if","in","into","is","isn't","it","it's","its","itself",
+    "let's",
+    "me","more","most","mustn't","my","myself",
+    "no","nor","not","of","off","on","once","only","or","other","ought","our","ours","ourselves","out","over","own",
+    "same","she","she'd","she'll","she's","should","shouldn't","so","some","such",
+    "than","that","that's","the","their","theirs","them","themselves","then","there","there's","these","they","they'd","they'll","they're","they've","this","those","through","to","too",
+    "under","until","up",
+    "very",
+    "was","wasn't","we","we'd","we'll","we're","we've","were","weren't","what","what's","when","when's","where","where's","which","while","who","who's","whom","why","why's","with","won't","would","wouldn't",
+    "you","you'd","you'll","you're","you've","your","yours","yourself","yourselves"
+  ]);
+
+  function analyzeKeywords() {
+    const textRaw = document.getElementById("textInput").value;
+    const keywordsRaw = document.getElementById("keywordInput").value.trim();
+    const caseSensitive = document.getElementById("caseSensitive").checked;
+    const wholeWord = document.getElementById("wholeWord").checked;
+    const ignoreStopwords = document.getElementById("ignoreStopwords").checked;
+
+    if (!textRaw) {
+      alert("Please enter some content to analyze.");
+      return;
+    }
+
+    // Normalize text based on caseSensitive
+    let textForSplit = caseSensitive ? textRaw : textRaw.toLowerCase();
+
+    // Remove punctuation except apostrophes (to keep contractions intact)
+    textForSplit = textForSplit.replace(/[^\w\s']/g, '');
+
+    // Split into words
+    let words = textForSplit.split(/\s+/).filter(w => w.length > 0);
+
+    // Remove stopwords if selected
+    if (ignoreStopwords) {
+      words = words.filter(w => !stopwords.has(w));
+    }
+
+    const wordCount = words.length;
+    const frequency = {};
+
+    words.forEach(word => {
+      frequency[word] = (frequency[word] || 0) + 1;
+    });
+
+    // Prepare keywords array normalized similarly
+    let keywords = [];
+    if (keywordsRaw.length > 0) {
+      if (caseSensitive) {
+        keywords = keywordsRaw.split(",").map(k => k.trim()).filter(k => k.length > 0);
+      } else {
+        keywords = keywordsRaw.toLowerCase().split(",").map(k => k.trim()).filter(k => k.length > 0);
+      }
+    }
+
+    // Function to count occurrences for partial or whole word match
+    function countOccurrences(keyword) {
+      if (!keyword) return 0;
+      if (wholeWord) {
+        // Just count exact matches from frequency dictionary
+        return frequency[keyword] || 0;
+      } else {
+        // Partial match: count all words containing keyword as substring
+        let count = 0;
+        for (const [word, c] of Object.entries(frequency)) {
+          if (caseSensitive) {
+            if (word.includes(keyword)) count += c;
+          } else {
+            if (word.toLowerCase().includes(keyword.toLowerCase())) count += c;
+          }
+        }
+        return count;
+      }
+    }
+
+    // Sort all words by frequency descending
+    const sorted = Object.entries(frequency).sort((a, b) => b[1] - a[1]);
+
+    // Build full results table, highlight user keywords (whole word only)
+    let output = `<p id="wordSummary"><strong>Total Words (after filters):</strong> ${wordCount}</p>`;
+    output += `
+      <table id="keywordTable">
+        <tr><th>Keyword</th><th>Count</th><th>Density (%)</th></tr>
+    `;
+
+    sorted.forEach(([word, count]) => {
+      // Highlight if matches user keyword exactly and wholeWord selected
+      const highlightClass = (keywords.includes(word) && wholeWord) ? "highlight" : "";
+      output += `<tr class="${highlightClass}"><td>${word}</td><td>${count}</td><td>${((count / wordCount) * 100).toFixed(2)}</td></tr>`;
+    });
+
+    output += `</table>`;
+
+    document.getElementById("result").innerHTML = output;
+
+    // Show user keyword summary with counts according to wholeWord/partial logic
+    if (keywords.length > 0) {
+      let userOutput = "<h3>User Keyword Density Summary</h3>";
+      userOutput += `
+        <table id="userKeywordTable">
+          <tr><th>Keyword</th><th>Count</th><th>Density (%)</th></tr>
+      `;
+
+      keywords.forEach(k => {
+        const count = countOccurrences(k);
+        const density = wordCount > 0 ? ((count / wordCount) * 100).toFixed(2) : 0;
+        userOutput += `<tr><td>${k}</td><td>${count}</td><td>${density}</td></tr>`;
+      });
+
+      userOutput += "</table>";
+      document.getElementById("userKeywordSummary").innerHTML = userOutput;
+    } else {
+      document.getElementById("userKeywordSummary").innerHTML = "";
+    }
+  }
+
+  function copyResults() {
+    const summary = document.getElementById("wordSummary");
+    const table = document.getElementById("keywordTable");
+    const userSummary = document.getElementById("userKeywordSummary");
+
+    if (!summary || !table) {
+      alert("Please run the keyword analysis first.");
+      return;
+    }
+
+    let text = summary.innerText + '\n\n';
+    text += "Full Keyword Density:\n";
+    text += "Keyword\tCount\tDensity (%)\n";
+
+    const rows = table.querySelectorAll("tr");
+    for (let i = 1; i < rows.length; i++) {
+      const cells = rows[i].querySelectorAll("td");
+      text += `${cells[0].innerText}\t${cells[1].innerText}\t${cells[2].innerText}\n`;
+    }
+
+    if (userSummary && userSummary.innerText.trim() !== "") {
+      text += '\n' + userSummary.innerText + '\n';
+    }
+
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Keyword density data copied to clipboard!"))
+      .catch(() => alert("Failed to copy. Try again."));
+  }
+</script>
+
+</body>
+</html>

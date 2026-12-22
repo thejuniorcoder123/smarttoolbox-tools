@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilingual Word Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Original BMI Calculator Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #5668c2;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            background: #f8f9ff;
+            border: 1px solid #e0e0e0;
+            min-height: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hindi {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+        }
+
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #cc0000;
+            border-color: #ffb3b3;
+        }
+
+        .success {
+            background: #e6f4ff;
+            color: #0066cc;
+        }
+    </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Live Word Generator</h1>
+        <div class="input-group">
+            <label for="count">Number of Words (1-20)</label>
+            <input type="number" id="count" value="5" min="1" max="20">
+        </div>
+        <div class="input-group">
+            <label for="language">Language</label>
+            <select id="language">
+                <option value="english">English</option>
+                <option value="hindi">Hindi</option>
+            </select>
+        </div>
+        <button id="generateBtn">Generate Words</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            english: {
+                api: 'https://random-word-api.vercel.app/api?words=',
+                fallback: ['sun', 'moon', 'star', 'earth', 'water', 'fire', 'air', 'tree', 'flower', 'mountain']
+            },
+            hindi: {
+                api: 'https://hi.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=',
+                fallback: ['सूरज', 'चाँद', 'तारा', 'पृथ्वी', 'पानी', 'आग', 'हवा', 'पेड़', 'फूल', 'पहाड़']
+            }
+        };
+
+        // DOM Elements
+        const elements = {
+            count: document.getElementById('count'),
+            language: document.getElementById('language'),
+            result: document.getElementById('result'),
+            generateBtn: document.getElementById('generateBtn')
+        };
+
+        // Main function
+        async function generateWords() {
+            const count = Math.min(20, Math.max(1, parseInt(elements.count.value) || 5));
+            const language = elements.language.value;
+            
+            elements.result.className = 'result loading';
+            elements.result.textContent = 'Generating words...';
+
+            try {
+                const apiWords = await fetchWords(language, count);
+                const words = apiWords.length ? apiWords : CONFIG[language].fallback.slice(0, count);
+                showResults(words, language);
+            } catch (error) {
+                console.error('Error:', error);
+                const words = CONFIG[language].fallback.slice(0, count);
+                showResults(words, language);
+            }
+        }
+
+        // Fetch words from API
+        async function fetchWords(language, count) {
+            try {
+                const apiUrl = language === 'hindi' ? 
+                    `${CONFIG.hindi.api}${count}&format=json&origin=*` :
+                    `${CONFIG.english.api}${count}`;
+
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error('API Error');
+                
+                const data = await response.json();
+                return language === 'hindi' ? 
+                    data.query.random.map(item => item.title) : 
+                    data;
+            } catch (error) {
+                return [];
+            }
+        }
+
+        // Display results
+        function showResults(words, language) {
+            elements.result.innerHTML = words.join(', ');
+            elements.result.className = `result success ${language}`;
+            
+            // Copy functionality
+            elements.result.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(words.join(', '));
+                    const originalText = elements.result.textContent;
+                    elements.result.textContent = 'Copied to clipboard!';
+                    setTimeout(() => {
+                        elements.result.textContent = originalText;
+                        elements.result.className = `result success ${language}`;
+                    }, 1000);
+                } catch (error) {
+                    elements.result.textContent = 'Copy failed. Select text manually.';
+                    elements.result.className = 'result error';
+                }
+            };
+        }
+
+        // Event Listeners
+        elements.generateBtn.addEventListener('click', generateWords);
+        window.addEventListener('DOMContentLoaded', generateWords);
+    </script>
+</body>
+</html>

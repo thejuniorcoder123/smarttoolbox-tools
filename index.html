@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SmartToolbox — 60+ free online tools: PDF, calculators, image editors, converters, SEO & more. All 100% free, no signup required.">
+  <title>SmartToolbox - Free Online Tools</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(to right, #4361ee, #3f37c9);
+      color: #fff;
+      padding: 2.5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
+      transform: rotate(30deg);
+    }
+    header .h-inner { position: relative; z-index: 2; }
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    header p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 1rem;
+      opacity: 0.92;
+    }
+    .tool-count {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 0.4rem 1.4rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* ── FILTER NAV ── */
+    nav.filter-nav {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    nav.filter-nav .nav-inner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.8rem 20px;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    nav.filter-nav .nav-btn {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: transparent;
+    }
+    nav.filter-nav .nav-btn:hover {
+      color: var(--primary);
+      background: #f0f2ff;
+    }
+    nav.filter-nav .nav-btn.active {
+      color: #fff;
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    nav.filter-nav .nav-btn.active:hover {
+      background: var(--secondary);
+    }
+
+    /* ── MAIN CONTENT ── */
+    main { padding: 2.5rem 0; }
+    .cat-section {
+      display: none;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.35s ease;
+    }
+    .cat-section.visible { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--secondary);
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* ── ALL-TOOLS VIEW ── */
+    #cat-all .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    #cat-all .section-title::after { display: none; }
+
+    /* ── TOOL CARDS GRID ── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .tool-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 2px solid transparent;
+    }
+    .tool-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px rgba(67, 97, 238, 0.12);
+      border-color: var(--accent);
+    }
+    .tool-card .tc-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #eef1ff, #fff);
+      border-radius: 12px;
+    }
+    .tool-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+    .tool-card p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1e1e2c;
+      color: #fff;
+      padding: 3rem 0 1.5rem;
+      margin-top: 3rem;
+    }
+    footer .f-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 2rem;
+    }
+    footer .f-col h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      margin: 0 0 1rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    footer .f-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 35px;
+      height: 3px;
+      background: #4895ef;
+      border-radius: 2px;
+    }
+    footer .f-col p { color: #aaa; margin: 0 0 10px; font-size: 0.92rem; line-height: 1.6; }
+    footer .f-links { list-style: none; margin: 0; padding: 0; }
+    footer .f-links li { margin-bottom: 0.6rem; }
+    footer .f-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    footer .f-links a:hover { color: #fff; transform: translateX(4px); }
+    footer .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2.4rem; }
+      header p { font-size: 1rem; }
+      nav.filter-nav .nav-btn { font-size: 0.85rem; padding: 0.4rem 0.7rem; }
+      .tools-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+      .tool-card { padding: 1rem; }
+    }
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.8rem; }
+      .tools-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .tool-card { padding: 0.8rem; }
+      .tool-card h3 { font-size: 0.9rem; }
+      .tool-card p { display: none; }
+      footer .f-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="h-inner container">
+    <h1>🛠️ SmartToolbox</h1>
+    <p>60+ free online tools — PDF, calculators, image editors, converters, SEO & more. No signup needed.</p>
+    <span class="tool-count" id="toolCount">60+ tools</span>
+  </div>
+</header>
+
+<!-- FILTER NAV -->
+<nav class="filter-nav" id="filterNav">
+  <div class="nav-inner container">
+    <button class="nav-btn active" data-cat="all">🌟 All</button>
+    <button class="nav-btn" data-cat="pdf">📄 PDF</button>
+    <button class="nav-btn" data-cat="calculators">🧮 Calculators</button>
+    <button class="nav-btn" data-cat="converters">🔄 Converters</button>
+    <button class="nav-btn" data-cat="images">🖼️ Images</button>
+    <button class="nav-btn" data-cat="text-seo">🔤 Text/SEO</button>
+    <button class="nav-btn" data-cat="dev-tools">💻 Dev Tools</button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <!-- ALL CATEGORIES VIEW (shown by default) -->
+  <div class="cat-section visible" id="cat-all">
+    <h2 class="section-title">🌟 All Tools</h2>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:1.5rem 0 0.8rem;">📄 PDF Tools</h3>
+    <div class="tools-grid">
+      <a href="pdf-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Compress PDF</h3><p>Reduce PDF file size without losing quality.</p></a>
+      <a href="pdf-merge.html" class="tool-card"><div class="tc-icon">📑</div><h3>Merge PDF</h3><p>Combine multiple PDFs into one document.</p></a>
+      <a href="split-merge-pdf.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Split &amp; Merge PDF</h3><p>Split or merge PDF pages.</p></a>
+      <a href="pdf-password-remover.html" class="tool-card"><div class="tc-icon">🔓</div><h3>PDF Password Remover</h3><p>Remove password protection from PDFs.</p></a>
+      <a href="rotate-watermark-pdf.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Rotate &amp; Watermark PDF</h3><p>Rotate pages and add watermarks.</p></a>
+      <a href="pdf-word.html" class="tool-card"><div class="tc-icon">📝</div><h3>PDF to Word</h3><p>Convert PDF to editable Word files.</p></a>
+      <a href="word-pdf.html" class="tool-card"><div class="tc-icon">📄</div><h3>Word to PDF</h3><p>Convert Word docs to PDF format.</p></a>
+      <a href="image-to-pdf.html" class="tool-card"><div class="tc-icon">🖼️</div><h3>Image to PDF</h3><p>Convert images to PDF documents.</p></a>
+    </div>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🧮 Calculators</h3>
+    <div class="tools-grid">
+      <a href="calc.html" class="tool-card"><div class="tc-icon">🔢</div><h3>Scientific Calculator</h3><p>Advanced calculator with trig, log, and memory.</p></a>
+      <a href="new-calc.html" class="tool-card"><div class="tc-icon">🧮</div><h3>Calculator (Dark Mode)</h3><p>Scientific calculator with dark mode support.</p></a>
+      <a href="datediff.html" class="tool-card"><div class="tc-icon">📅</div><h3>Date Difference</h3><p>Days between dates or add/subtract days.</p></a>
+      <a href="calorie-calculator.html" class="tool-card"><div class="tc-icon">🥗</div><h3>Calorie Calculator</h3><p>Calculate daily calorie needs.</p></a>
+      <a href="tdee-calculator.html" class="tool-card"><div class="tc-icon">⚡</div><h3>TDEE Calculator</h3><p>Total daily energy expenditure.</p></a>
+      <a href="body-fat-calculator.html" class="tool-card"><div class="tc-icon">🏋️</div><h3>Body Fat Calculator</h3><p>Estimate body fat percentage.</p></a>
+      <a href="energy-calc.html" class="tool-card"><div class="tc-icon">⚡</div><h3>Energy Calculator</h3><p>Energy consumption and cost.</p></a>
+      <a href="financial-calculator-pack.html" class="tool-card"><div class="tc-icon">💰</div><h3>Financial Calculator</h3><p>Interest, loan &amp; investment tools.</p></a>
+      <a href="mf-sip.html" class="tool-card"><div class="tc-icon">📈</div><h3>SIP Calculator</h3><p>Mutual fund SIP return projections.</p></a>
+    </div>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🔄 Converters</h3>
+    <div class="tools-grid">
+      <a href="currency-converter.html" class="tool-card"><div class="tc-icon">💱</div><h3>Currency Converter</h3><p>Live exchange rates.</p></a>
+      <a href="temperature-convertor.html" class="tool-card"><div class="tc-icon">🌡️</div><h3>Temperature</h3><p>Celsius, Fahrenheit &amp; Kelvin.</p></a>
+      <a href="time-zone-convertor.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Time Zone</h3><p>Convert time across time zones.</p></a>
+      <a href="time-convertor.html" class="tool-card"><div class="tc-icon">⏱️</div><h3>Time Converter</h3><p>Hours, minutes, seconds.</p></a>
+      <a href="universal-unit-convertor.html" class="tool-card"><div class="tc-icon">📏</div><h3>Unit Converter</h3><p>Length, weight, area, volume.</p></a>
+      <a href="mass-convertor.html" class="tool-card"><div class="tc-icon">⚖️</div><h3>Mass Converter</h3><p>kg, lbs, oz, and more.</p></a>
+      <a href="volume-storage-convertor.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Converter</h3><p>Data storage unit conversion.</p></a>
+      <a href="binary-convertors.html" class="tool-card"><div class="tc-icon">💻</div><h3>Binary Converters</h3><p>Bin/Dec/Hex/Octal conversion.</p></a>
+      <a href="binary-toolkit.html" class="tool-card"><div class="tc-icon">🔣</div><h3>Binary Toolkit</h3><p>Base64, ASCII &amp; binary utilities.</p></a>
+    </div>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🖼️ Image Tools</h3>
+    <div class="tools-grid">
+      <a href="background-remover.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Background Remover</h3><p>Remove backgrounds with AI.</p></a>
+      <a href="bg-remover.html" class="tool-card"><div class="tc-icon">🎨</div><h3>BG Remover</h3><p>Simple background removal.</p></a>
+      <a href="image-cropper.html" class="tool-card"><div class="tc-icon">🔲</div><h3>Image Cropper</h3><p>Crop to any size or ratio.</p></a>
+      <a href="image-resizer.html" class="tool-card"><div class="tc-icon">📐</div><h3>Image Resizer</h3><p>Resize to custom dimensions.</p></a>
+      <a href="image-rotate.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Rotate</h3><p>Rotate and flip images.</p></a>
+      <a href="image-enhancer.html" class="tool-card"><div class="tc-icon">✨</div><h3>Image Enhancer</h3><p>Brightness, contrast &amp; sharpness.</p></a>
+      <a href="brightness-contrast-adjust.html" class="tool-card"><div class="tc-icon">☀️</div><h3>Brightness &amp; Contrast</h3><p>Fine-tune brightness and contrast.</p></a>
+      <a href="image-convertor.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Converter</h3><p>Convert between PNG, JPG, WebP.</p></a>
+      <a href="image-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Image Compress</h3><p>Reduce image file size.</p></a>
+      <a href="image-to-text.html" class="tool-card"><div class="tc-icon">📝</div><h3>Image to Text (OCR)</h3><p>Extract text from images.</p></a>
+      <a href="image-metadata.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Image Metadata</h3><p>View and edit EXIF data.</p></a>
+      <a href="text-to-image.html" class="tool-card"><div class="tc-icon">🖌️</div><h3>Text to Image</h3><p>Generate images from text.</p></a>
+    </div>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🔤 Text &amp; SEO Tools</h3>
+    <div class="tools-grid">
+      <a href="word-counter.html" class="tool-card"><div class="tc-icon">📊</div><h3>Word Counter</h3><p>Count words, characters, sentences.</p></a>
+      <a href="case-changer.html" class="tool-card"><div class="tc-icon">Aa</div><h3>Case Changer</h3><p>Upper, lower, title &amp; toggle case.</p></a>
+      <a href="keyword-density.html" class="tool-card"><div class="tc-icon">🔍</div><h3>Keyword Density</h3><p>Analyze keyword frequency.</p></a>
+      <a href="keyword-research.html" class="tool-card"><div class="tc-icon">📈</div><h3>Keyword Research</h3><p>SEO keyword research tool.</p></a>
+      <a href="keyword-suggestion-tool.html" class="tool-card"><div class="tc-icon">💡</div><h3>Keyword Suggestions</h3><p>Get keyword suggestions.</p></a>
+      <a href="title-and-metatag-gen.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Meta Tag Generator</h3><p>Generate SEO meta tags.</p></a>
+      <a href="name-gen.html" class="tool-card"><div class="tc-icon">👤</div><h3>Name Generator</h3><p>Random names for projects.</p></a>
+      <a href="new-word-gen.html" class="tool-card"><div class="tc-icon">📝</div><h3>Word Generator</h3><p>Random word generator.</p></a>
+      <a href="baby-names-hindu.html" class="tool-card"><div class="tc-icon">👶</div><h3>Hindu Baby Names</h3><p>Traditional names with meanings.</p></a>
+      <a href="password-gen.html" class="tool-card"><div class="tc-icon">🔐</div><h3>Password Generator</h3><p>Generate secure passwords.</p></a>
+    </div>
+
+    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">💻 Dev &amp; Other Tools</h3>
+    <div class="tools-grid">
+      <a href="color-picker.html" class="tool-card"><div class="tc-icon">🎨</div><h3>Color Picker</h3><p>Pick and copy HEX/RGB colors.</p></a>
+      <a href="html-tools.html" class="tool-card"><div class="tc-icon">🌐</div><h3>HTML Tools</h3><p>Formatter, minifier, validator.</p></a>
+      <a href="json-viewer.html" class="tool-card"><div class="tc-icon">📋</div><h3>JSON Viewer</h3><p>Format and browse JSON.</p></a>
+      <a href="json-csv.html" class="tool-card"><div class="tc-icon">📊</div><h3>JSON to CSV</h3><p>Convert JSON data to CSV.</p></a>
+      <a href="domain-tools.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Domain Tools</h3><p>WHOIS, age, authority checks.</p></a>
+      <a href="metadata-tools.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Metadata Tools</h3><p>Extract and analyze metadata.</p></a>
+      <a href="statistics-tools.html" class="tool-card"><div class="tc-icon">📊</div><h3>Statistics Tools</h3><p>Charts and distributions.</p></a>
+      <a href="storage-units.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Units</h3><p>Data storage conversions.</p></a>
+    </div>
+  </div>
+
+  <!-- SINGLE CATEGORY SECTIONS (shown when filtered) -->
+  <div class="cat-section" id="cat-pdf">
+    <h2 class="section-title">📄 PDF Tools</h2>
+    <div class="tools-grid">
+      <a href="pdf-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Compress PDF</h3><p>Reduce PDF file size without losing quality.</p></a>
+      <a href="pdf-merge.html" class="tool-card"><div class="tc-icon">📑</div><h3>Merge PDF</h3><p>Combine multiple PDFs into one document.</p></a>
+      <a href="split-merge-pdf.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Split &amp; Merge PDF</h3><p>Split or merge PDF pages.</p></a>
+      <a href="pdf-password-remover.html" class="tool-card"><div class="tc-icon">🔓</div><h3>PDF Password Remover</h3><p>Remove password protection from PDFs.</p></a>
+      <a href="rotate-watermark-pdf.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Rotate &amp; Watermark PDF</h3><p>Rotate pages and add watermarks.</p></a>
+      <a href="pdf-word.html" class="tool-card"><div class="tc-icon">📝</div><h3>PDF to Word</h3><p>Convert PDF to editable Word files.</p></a>
+      <a href="word-pdf.html" class="tool-card"><div class="tc-icon">📄</div><h3>Word to PDF</h3><p>Convert Word docs to PDF format.</p></a>
+      <a href="image-to-pdf.html" class="tool-card"><div class="tc-icon">🖼️</div><h3>Image to PDF</h3><p>Convert images to PDF documents.</p></a>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-calculators">
+    <h2 class="section-title">🧮 Calculators</h2>
+    <div class="tools-grid">
+      <a href="calc.html" class="tool-card"><div class="tc-icon">🔢</div><h3>Scientific Calculator</h3><p>Advanced calculator with trig, log, and memory.</p></a>
+      <a href="new-calc.html" class="tool-card"><div class="tc-icon">🧮</div><h3>Calculator (Dark Mode)</h3><p>Scientific calculator with dark mode support.</p></a>
+      <a href="datediff.html" class="tool-card"><div class="tc-icon">📅</div><h3>Date Difference</h3><p>Days between dates or add/subtract days.</p></a>
+      <a href="calorie-calculator.html" class="tool-card"><div class="tc-icon">🥗</div><h3>Calorie Calculator</h3><p>Calculate daily calorie needs.</p></a>
+      <a href="tdee-calculator.html" class="tool-card"><div class="tc-icon">⚡</div><h3>TDEE Calculator</h3><p>Total daily energy expenditure.</p></a>
+      <a href="body-fat-calculator.html" class="tool-card"><div class="tc-icon">🏋️</div><h3>Body Fat Calculator</h3><p>Estimate body fat percentage.</p></a>
+      <a href="energy-calc.html" class="tool-card"><div class="tc-icon">⚡</div><h3>Energy Calculator</h3><p>Energy consumption and cost.</p></a>
+      <a href="financial-calculator-pack.html" class="tool-card"><div class="tc-icon">💰</div><h3>Financial Calculator</h3><p>Interest, loan &amp; investment tools.</p></a>
+      <a href="mf-sip.html" class="tool-card"><div class="tc-icon">📈</div><h3>SIP Calculator</h3><p>Mutual fund SIP return projections.</p></a>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-converters">
+    <h2 class="section-title">🔄 Converters</h2>
+    <div class="tools-grid">
+      <a href="currency-converter.html" class="tool-card"><div class="tc-icon">💱</div><h3>Currency Converter</h3><p>Live exchange rates.</p></a>
+      <a href="temperature-convertor.html" class="tool-card"><div class="tc-icon">🌡️</div><h3>Temperature</h3><p>Celsius, Fahrenheit &amp; Kelvin.</p></a>
+      <a href="time-zone-convertor.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Time Zone</h3><p>Convert time across time zones.</p></a>
+      <a href="time-convertor.html" class="tool-card"><div class="tc-icon">⏱️</div><h3>Time Converter</h3><p>Hours, minutes, seconds.</p></a>
+      <a href="universal-unit-convertor.html" class="tool-card"><div class="tc-icon">📏</div><h3>Unit Converter</h3><p>Length, weight, area, volume.</p></a>
+      <a href="mass-convertor.html" class="tool-card"><div class="tc-icon">⚖️</div><h3>Mass Converter</h3><p>kg, lbs, oz, and more.</p></a>
+      <a href="volume-storage-convertor.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Converter</h3><p>Data storage unit conversion.</p></a>
+      <a href="binary-convertors.html" class="tool-card"><div class="tc-icon">💻</div><h3>Binary Converters</h3><p>Bin/Dec/Hex/Octal conversion.</p></a>
+      <a href="binary-toolkit.html" class="tool-card"><div class="tc-icon">🔣</div><h3>Binary Toolkit</h3><p>Base64, ASCII &amp; binary utilities.</p></a>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-images">
+    <h2 class="section-title">🖼️ Image Tools</h2>
+    <div class="tools-grid">
+      <a href="background-remover.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Background Remover</h3><p>Remove backgrounds with AI.</p></a>
+      <a href="bg-remover.html" class="tool-card"><div class="tc-icon">🎨</div><h3>BG Remover</h3><p>Simple background removal.</p></a>
+      <a href="image-cropper.html" class="tool-card"><div class="tc-icon">🔲</div><h3>Image Cropper</h3><p>Crop to any size or ratio.</p></a>
+      <a href="image-resizer.html" class="tool-card"><div class="tc-icon">📐</div><h3>Image Resizer</h3><p>Resize to custom dimensions.</p></a>
+      <a href="image-rotate.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Rotate</h3><p>Rotate and flip images.</p></a>
+      <a href="image-enhancer.html" class="tool-card"><div class="tc-icon">✨</div><h3>Image Enhancer</h3><p>Brightness, contrast &amp; sharpness.</p></a>
+      <a href="brightness-contrast-adjust.html" class="tool-card"><div class="tc-icon">☀️</div><h3>Brightness &amp; Contrast</h3><p>Fine-tune brightness and contrast.</p></a>
+      <a href="image-convertor.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Converter</h3><p>Convert between PNG, JPG, WebP.</p></a>
+      <a href="image-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Image Compress</h3><p>Reduce image file size.</p></a>
+      <a href="image-to-text.html" class="tool-card"><div class="tc-icon">📝</div><h3>Image to Text (OCR)</h3><p>Extract text from images.</p></a>
+      <a href="image-metadata.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Image Metadata</h3><p>View and edit EXIF data.</p></a>
+      <a href="text-to-image.html" class="tool-card"><div class="tc-icon">🖌️</div><h3>Text to Image</h3><p>Generate images from text.</p></a>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-text-seo">
+    <h2 class="section-title">🔤 Text &amp; SEO Tools</h2>
+    <div class="tools-grid">
+      <a href="word-counter.html" class="tool-card"><div class="tc-icon">📊</div><h3>Word Counter</h3><p>Count words, characters, sentences.</p></a>
+      <a href="case-changer.html" class="tool-card"><div class="tc-icon">Aa</div><h3>Case Changer</h3><p>Upper, lower, title &amp; toggle case.</p></a>
+      <a href="keyword-density.html" class="tool-card"><div class="tc-icon">🔍</div><h3>Keyword Density</h3><p>Analyze keyword frequency.</p></a>
+      <a href="keyword-research.html" class="tool-card"><div class="tc-icon">📈</div><h3>Keyword Research</h3><p>SEO keyword research tool.</p></a>
+      <a href="keyword-suggestion-tool.html" class="tool-card"><div class="tc-icon">💡</div><h3>Keyword Suggestions</h3><p>Get keyword suggestions.</p></a>
+      <a href="title-and-metatag-gen.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Meta Tag Generator</h3><p>Generate SEO meta tags.</p></a>
+      <a href="name-gen.html" class="tool-card"><div class="tc-icon">👤</div><h3>Name Generator</h3><p>Random names for projects.</p></a>
+      <a href="new-word-gen.html" class="tool-card"><div class="tc-icon">📝</div><h3>Word Generator</h3><p>Random word generator.</p></a>
+      <a href="baby-names-hindu.html" class="tool-card"><div class="tc-icon">👶</div><h3>Hindu Baby Names</h3><p>Traditional names with meanings.</p></a>
+      <a href="password-gen.html" class="tool-card"><div class="tc-icon">🔐</div><h3>Password Generator</h3><p>Generate secure passwords.</p></a>
+    </div>
+  </div>
+
+  <div class="cat-section" id="cat-dev-tools">
+    <h2 class="section-title">💻 Dev &amp; Other Tools</h2>
+    <div class="tools-grid">
+      <a href="color-picker.html" class="tool-card"><div class="tc-icon">🎨</div><h3>Color Picker</h3><p>Pick and copy HEX/RGB colors.</p></a>
+      <a href="html-tools.html" class="tool-card"><div class="tc-icon">🌐</div><h3>HTML Tools</h3><p>Formatter, minifier, validator.</p></a>
+      <a href="json-viewer.html" class="tool-card"><div class="tc-icon">📋</div><h3>JSON Viewer</h3><p>Format and browse JSON.</p></a>
+      <a href="json-csv.html" class="tool-card"><div class="tc-icon">📊</div><h3>JSON to CSV</h3><p>Convert JSON data to CSV.</p></a>
+      <a href="domain-tools.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Domain Tools</h3><p>WHOIS, age, authority checks.</p></a>
+      <a href="metadata-tools.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Metadata Tools</h3><p>Extract and analyze metadata.</p></a>
+      <a href="statistics-tools.html" class="tool-card"><div class="tc-icon">📊</div><h3>Statistics Tools</h3><p>Charts and distributions.</p></a>
+      <a href="storage-units.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Units</h3><p>Data storage conversions.</p></a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-col">
+        <h3>SmartToolbox</h3>
+        <p>60+ free online tools — all client-side, no signup needed. PDF tools, calculators, image editors, converters, SEO tools, and more.</p>
+      </div>
+      <div class="f-col">
+        <h3>Popular Tools</h3>
+        <ul class="f-links">
+          <li><a href="pdf-compress.html">📄 Compress PDF</a></li>
+          <li><a href="calc.html">🧮 Scientific Calculator</a></li>
+          <li><a href="currency-converter.html">💱 Currency Converter</a></li>
+          <li><a href="image-cropper.html">🖼️ Image Cropper</a></li>
+          <li><a href="password-gen.html">🔐 Password Generator</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Categories</h3>
+        <ul class="f-links">
+          <li><a href="#" onclick="filterTools('all');return false;">🌟 All Tools</a></li>
+          <li><a href="#" onclick="filterTools('pdf');return false;">📄 PDF Tools</a></li>
+          <li><a href="#" onclick="filterTools('calculators');return false;">🧮 Calculators</a></li>
+          <li><a href="#" onclick="filterTools('converters');return false;">🔄 Converters</a></li>
+          <li><a href="#" onclick="filterTools('images');return false;">🖼️ Image Tools</a></li>
+          <li><a href="#" onclick="filterTools('text-seo');return false;">🔤 Text &amp; SEO</a></li>
+          <li><a href="#" onclick="filterTools('dev-tools');return false;">💻 Dev Tools</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Info</h3>
+        <ul class="f-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 SmartToolbox. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/** Category filter: shows only the selected category's tools */
+function filterTools(category) {
+  // Update nav buttons
+  document.querySelectorAll('.nav-btn').forEach(function(btn) {
+    btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+  });
+
+  // Show/hide sections
+  document.querySelectorAll('.cat-section').forEach(function(section) {
+    var isTarget = section.id === 'cat-' + category;
+    section.classList.toggle('visible', isTarget);
+  });
+
+  // Update tool count
+  var visible = document.querySelector('.cat-section.visible');
+  var count = visible ? visible.querySelectorAll('.tool-card').length : 0;
+  document.getElementById('toolCount').textContent = count + ' tools';
+
+  // Update URL hash (without triggering another hashchange)
+  if (window.location.hash !== '#cat-' + category) {
+    history.pushState(null, '', '#cat-' + category);
+  }
+
+  // Scroll to top of main content
+  document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Nav button click handlers
+document.querySelectorAll('.nav-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    filterTools(this.getAttribute('data-cat'));
+  });
+});
+
+// On page load, check URL hash and filter accordingly
+function handleHash() {
+  var hash = window.location.hash.replace('#cat-', '');
+  if (hash && hash !== 'all') {
+    filterTools(hash);
+  }
+}
+window.addEventListener('hashchange', handleHash);
+handleHash();
+</script>
+
+</body>
+</html>

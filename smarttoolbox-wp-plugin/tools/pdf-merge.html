@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pdf Merge</title>
+  
+  <script src="nav.js"></script>
+</head>
+<body>
+<div style="
+  margin-top:0;  /* Top margin */
+  max-width:720px;
+  margin-left:auto;
+  margin-right:auto;
+  background:#ebf8ff;
+  border-radius:20px;
+  padding:30px 30px 40px 30px;
+  box-shadow: 0 4px 12px rgb(99 179 237 / 0.25);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color:#1e40af;
+">
+  <h2 style="
+    text-align:center;
+    font-weight:700;
+    font-size:2rem;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom:28px;
+  ">
+    PDF Merger Tool
+  </h2>
+
+  <label for="pdfFiles" style="
+    display:block;
+    font-weight:600;
+    font-size:1.1rem;
+    margin-bottom:12px;
+  ">Select PDF files to merge:</label>
+  <input type="file" id="pdfFiles" accept="application/pdf" multiple
+         style="
+           width:100%;
+           border-radius:14px;
+           border: 2px solid #93c5fd;
+           padding:14px 12px;
+           font-size:1rem;
+           outline:none;
+           cursor:pointer;
+           background:#fff;
+           margin-bottom:28px;
+           box-sizing: border-box;
+         " />
+
+  <button id="mergeBtn" 
+          style="
+            width:100%;
+            padding:16px 0;
+            border-radius:14px;
+            border:none;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color:#fff;
+            font-weight:700;
+            font-size:1.1rem;
+            cursor:pointer;
+            box-shadow: 0 4px 12px rgb(59 130 246 / 0.5);
+            transition: background 0.3s ease;
+          "
+          onmouseover="this.style.background='linear-gradient(90deg, #1e40af, #2563eb)'"
+          onmouseout="this.style.background='linear-gradient(90deg, #2563eb, #3b82f6)'"
+  >
+    Merge PDFs
+  </button>
+
+  <div id="statusMsg" style="
+    margin-top:30px;
+    font-weight:600;
+    font-size:1.1rem;
+    text-align:center;
+    min-height:24px;
+    color:#2563eb;
+  "></div>
+</div>
+
+<!-- PDF-lib.js CDN -->
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+document.getElementById("mergeBtn").addEventListener("click", async () => {
+  const input = document.getElementById("pdfFiles");
+  const status = document.getElementById("statusMsg");
+  const files = input.files;
+
+  if (!files.length) {
+    status.textContent = "Please select at least two PDF files.";
+    return;
+  }
+
+  if(files.length === 1){
+    status.textContent = "Select more than one PDF to merge.";
+    return;
+  }
+
+  status.textContent = "Merging PDFs... Please wait.";
+
+  try {
+    const mergedPdf = await PDFLib.PDFDocument.create();
+
+    for (const file of files) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await PDFLib.PDFDocument.load(arrayBuffer);
+      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      copiedPages.forEach(page => mergedPdf.addPage(page));
+    }
+
+    const mergedPdfBytes = await mergedPdf.save();
+    const blob = new Blob([mergedPdfBytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "merged.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    status.textContent = "PDFs merged successfully!";
+  } catch (err) {
+    console.error(err);
+    status.textContent = "An error occurred while merging PDFs.";
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume Unit Converter</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div style="font-family: 'Segoe UI', sans-serif; background: #f0f8ff; color: #1a237e; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(25, 118, 210, 0.2); max-width: 1200px; margin: auto;">
+  <h2 style="text-align: center; color: #1565c0;"><i class="fas fa-cube"></i> Volume Unit Converter</h2>
+  <label style="font-weight: 600; display: block; margin-top: 20px;" for="volumeValue">Enter Volume:</label>
+  <input type="number" id="volumeValue" placeholder="Enter value" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #90caf9; margin-top: 5px;" />
+
+  <label style="font-weight: 600; display: block; margin-top: 15px;" for="fromUnit">From Unit:</label>
+  <select id="fromUnit" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #90caf9; margin-top: 5px;"></select>
+
+  <label style="font-weight: 600; display: block; margin-top: 15px;" for="toUnit">To Unit:</label>
+  <select id="toUnit" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #90caf9; margin-top: 5px;"></select>
+
+  <div id="result" style="margin-top: 25px; background: #bbdefb; padding: 20px; border-radius: 10px; font-size: 18px; font-weight: bold; color: #0d47a1; text-align: center; white-space: pre-wrap;">
+    1 Liter = 1 Liter
+  </div>
+</div>
+
+<script>
+  const volumeConversions = {
+    cubic_meter: 1,
+    liter: 0.001,
+    milliliter: 1e-6,
+    cubic_centimeter: 1e-6,
+    cubic_inch: 1.63871e-5,
+    cubic_foot: 0.0283168,
+    cubic_yard: 0.764555,
+    gallon: 0.00378541,
+    quart: 0.000946353,
+    pint: 0.000473176,
+    cup: 0.000236588,
+    tablespoon: 1.47868e-5,
+    teaspoon: 4.92892e-6,
+    barrel: 0.158987,
+    atomic_volume: 1e-30
+  };
+
+  const unitLabels = {
+    cubic_meter: "Cubic Meter (m³)",
+    liter: "Liter (L)",
+    milliliter: "Milliliter (mL)",
+    cubic_centimeter: "Cubic Centimeter (cm³)",
+    cubic_inch: "Cubic Inch (in³)",
+    cubic_foot: "Cubic Foot (ft³)",
+    cubic_yard: "Cubic Yard (yd³)",
+    gallon: "Gallon (US)",
+    quart: "Quart (US)",
+    pint: "Pint (US)",
+    cup: "Cup (US)",
+    tablespoon: "Tablespoon",
+    teaspoon: "Teaspoon",
+    barrel: "Barrel (Petroleum)",
+    atomic_volume: "Atomic Volume (Å³)"
+  };
+
+  const volumeValue = document.getElementById("volumeValue");
+  const fromUnit = document.getElementById("fromUnit");
+  const toUnit = document.getElementById("toUnit");
+  const result = document.getElementById("result");
+
+  function populateUnitDropdowns() {
+    for (const key in unitLabels) {
+      const optionFrom = document.createElement("option");
+      optionFrom.value = key;
+      optionFrom.textContent = unitLabels[key];
+      fromUnit.appendChild(optionFrom);
+
+      const optionTo = document.createElement("option");
+      optionTo.value = key;
+      optionTo.textContent = unitLabels[key];
+      toUnit.appendChild(optionTo);
+    }
+    fromUnit.value = "liter";
+    toUnit.value = "liter";
+  }
+
+  function formatResult(value) {
+    const rounded = Math.round(value * 1000) / 1000;
+    return Number.isInteger(rounded) ? rounded : rounded.toFixed(3);
+  }
+
+  function convertVolume() {
+    const value = parseFloat(volumeValue.value);
+    if (isNaN(value)) {
+      result.textContent = "Please enter a valid number.";
+      return;
+    }
+    const from = fromUnit.value;
+    const to = toUnit.value;
+    const inCubicMeters = value * volumeConversions[from];
+    const converted = inCubicMeters / volumeConversions[to];
+    result.textContent = `${value} ${unitLabels[from]}\n= ${formatResult(converted)} ${unitLabels[to]}`;
+  }
+
+  volumeValue.addEventListener("input", convertVolume);
+  fromUnit.addEventListener("change", convertVolume);
+  toUnit.addEventListener("change", convertVolume);
+  window.addEventListener("DOMContentLoaded", () => {
+    populateUnitDropdowns();
+    convertVolume();
+  });
+</script>
+
+<!-- Load FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+</body>
+</html>

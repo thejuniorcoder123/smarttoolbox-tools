@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scientific Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #e8edf8;
+      --text: #0a1a2f;
+      --btn: #dbeafe;
+      --btn-text: #1e3a8a;
+      --op-btn: #c7d2fe;
+      --op-text: #3730a3;
+      --eq-btn: #4361ee;
+      --eq-text: #fff;
+      --mem-btn: #f0e6ff;
+      --mem-text: #5b21b6;
+      --accent: #4361ee;
+      --accent-hover: #3f37c9;
+    }
+
+    [data-theme="dark"] {
+      --bg: #1e293b;
+      --text: #f1f5f9;
+      --btn: #334155;
+      --btn-text: #e0f2fe;
+      --op-btn: #3730a3;
+      --op-text: #c7d2fe;
+      --eq-btn: #6366f1;
+      --eq-text: #fff;
+      --mem-btn: #4c1d95;
+      --mem-text: #e0d4ff;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .calc-wrap {
+      width: 100%;
+      max-width: 520px;
+      padding: 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .top-bar label {
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #degRadBtn {
+      background: var(--btn);
+      color: var(--btn-text);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #degRadBtn:hover { background: var(--accent); color: #fff; }
+
+    #display {
+      width: 100%;
+      padding: 20px 16px;
+      font-size: 2.2rem;
+      font-family: 'Courier New', monospace;
+      background: var(--bg);
+      color: var(--text);
+      border: none;
+      outline: none;
+      text-align: right;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      min-height: 80px;
+      transition: background 0.3s;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .grid button {
+      padding: 14px 6px;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 500;
+      background: var(--btn);
+      color: var(--btn-text);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .grid button:active { transform: scale(0.95); }
+
+    .grid button:hover {
+      filter: brightness(0.92);
+    }
+
+    .grid button.op {
+      background: var(--op-btn);
+      color: var(--op-text);
+    }
+
+    .grid button.eq {
+      background: var(--eq-btn);
+      color: var(--eq-text);
+      font-weight: 700;
+    }
+
+    .grid button.eq:hover { background: var(--accent-hover); }
+
+    .grid button.mem {
+      background: var(--mem-btn);
+      color: var(--mem-text);
+      font-size: 0.9rem;
+    }
+
+    .grid button.fn {
+      font-size: 0.9rem;
+    }
+
+    .grid button.span2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 500px) {
+      .calc-wrap { max-width: 100%; padding: 6px; }
+      #display { font-size: 1.6rem; padding: 14px 12px; min-height: 60px; }
+      .grid { gap: 4px; }
+      .grid button { padding: 11px 4px; font-size: 0.9rem; }
+      .grid button.fn { font-size: 0.8rem; }
+      .grid button.mem { font-size: 0.8rem; }
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+<div class="calc-wrap">
+  <div class="top-bar">
+    <label><input type="checkbox" id="themeToggle" /> 🌙 Dark</label>
+    <button id="degRadBtn">Mode: RAD</button>
+  </div>
+
+  <input type="text" id="display" readonly autocomplete="off" />
+
+  <div class="grid">
+    <!-- Memory row -->
+    <button class="mem" onclick="mc()">MC</button>
+    <button class="mem" onclick="mr()">MR</button>
+    <button class="mem" onclick="mAdd()">M+</button>
+    <button class="mem" onclick="mSub()">M−</button>
+    <button class="mem" onclick="mRecall()">Ans</button>
+
+    <!-- Row 2 -->
+    <button class="op" onclick="ins('(')">(</button>
+    <button class="op" onclick="ins(')')">)</button>
+    <button onclick="back()">⌫</button>
+    <button class="op" onclick="ins('/')">÷</button>
+    <button class="op" onclick="ins('*')">×</button>
+
+    <!-- Row 3 -->
+    <button onclick="ins('7')">7</button>
+    <button onclick="ins('8')">8</button>
+    <button onclick="ins('9')">9</button>
+    <button class="op" onclick="ins('-')">−</button>
+    <button class="op" onclick="ins('+')">+</button>
+
+    <!-- Row 4 -->
+    <button onclick="ins('4')">4</button>
+    <button onclick="ins('5')">5</button>
+    <button onclick="ins('6')">6</button>
+    <button class="fn" onclick="sq()">x²</button>
+    <button class="fn" onclick="sqrt()">√</button>
+
+    <!-- Row 5 -->
+    <button onclick="ins('1')">1</button>
+    <button onclick="ins('2')">2</button>
+    <button onclick="ins('3')">3</button>
+    <button class="fn" onclick="recip()">1/x</button>
+    <button class="fn" onclick="fact()">x!</button>
+
+    <!-- Row 6 -->
+    <button onclick="ins('0')">0</button>
+    <button onclick="ins('.')">.</button>
+    <button onclick="negate()">±</button>
+    <button class="fn" onclick="ins('%')">%</button>
+    <button class="eq" onclick="calc()">=</button>
+
+    <!-- Row 7 — Trig -->
+    <button class="fn" onclick="ins('sin(')">sin</button>
+    <button class="fn" onclick="ins('cos(')">cos</button>
+    <button class="fn" onclick="ins('tan(')">tan</button>
+    <button class="fn" onclick="ins('log(')">log</button>
+    <button class="fn" onclick="ins('ln(')">ln</button>
+
+    <!-- Row 8 — Advanced -->
+    <button class="fn" onclick="ins('asin(')">asin</button>
+    <button class="fn" onclick="ins('acos(')">acos</button>
+    <button class="fn" onclick="ins('atan(')">atan</button>
+    <button class="fn" onclick="ins('sinh(')">sinh</button>
+    <button class="fn" onclick="ins('**')">^</button>
+
+    <!-- Row 9 -->
+    <button class="fn" onclick="ins('cosh(')">cosh</button>
+    <button class="fn" onclick="ins('tanh(')">tanh</button>
+    <button class="fn" onclick="ins('PI')">π</button>
+    <button class="fn" onclick="ins('E')">e</button>
+    <button onclick="allClear()">AC</button>
+  </div>
+</div>
+
+<script>
+  // ── Math aliases so eval() works ──
+  var sin   = Math.sin.bind(Math);
+  var cos   = Math.cos.bind(Math);
+  var tan   = Math.tan.bind(Math);
+  var asin  = Math.asin.bind(Math);
+  var acos  = Math.acos.bind(Math);
+  var atan  = Math.atan.bind(Math);
+  var sinh  = Math.sinh.bind(Math);
+  var cosh  = Math.cosh.bind(Math);
+  var tanh  = Math.tanh.bind(Math);
+  var log   = Math.log10.bind(Math);
+  var ln    = Math.log.bind(Math);
+  var sqrt  = Math.sqrt.bind(Math);
+  var PI    = Math.PI;
+  var E     = Math.E;
+
+  // ── State ──
+  var display = document.getElementById('display');
+  var memory = 0;
+  var lastAns = 0;
+  var isDegree = false;
+
+  document.getElementById('themeToggle').addEventListener('change', function () {
+    document.body.setAttribute('data-theme', this.checked ? 'dark' : 'light');
+  });
+
+  document.getElementById('degRadBtn').addEventListener('click', function () {
+    isDegree = !isDegree;
+    this.textContent = 'Mode: ' + (isDegree ? 'DEG' : 'RAD');
+  });
+
+  // ── Core helpers ──
+  function ins(v) {
+    display.value += v;
+    display.focus();
+  }
+
+  function back() {
+    display.value = display.value.slice(0, -1);
+  }
+
+  function allClear() {
+    display.value = '';
+  }
+
+  function negate() {
+    var v = display.value;
+    if (!v) return;
+    // Negate the last number in the expression
+    display.value = v.replace(/([\d.]+)(?!.*[\d.])(?!\s*$)/, function(m) {
+      return m.startsWith('-') ? m.slice(1) : '-' + m;
+    });
+  }
+
+  function sq() {
+    ins('**2');
+  }
+
+  function sqrt() {
+    ins('sqrt(');
+  }
+
+  function recip() {
+    ins('1/');
+  }
+
+  function fact() {
+    ins('!');
+  }
+
+  function calc() {
+    try {
+      var expr = display.value;
+
+      // Replace ÷ and × for display purposes (already / and * in code)
+      // But the buttons insert '/' and '*', so they're fine
+
+      // DEG mode: convert degree arguments to radians
+      if (isDegree) {
+        // Replace sin(expr) with sin(expr*PI/180)
+        expr = expr.replace(/sin\(|cos\(|tan\(/g, function(m) {
+          // sin( → sin(  ... we need to handle: sin(30) → sin(30*PI/180)
+          // Use a regex that captures the argument
+          return m; // keep as is, handle the expression differently
+        });
+        // Actually, since we defined sin(x) = Math.sin(x), we need to convert
+        // sin(x) → sin(x * PI / 180) before eval
+        expr = expr.replace(/(\bsin\s*\()|(\bcos\s*\()|(\btan\s*\()/g, function(m) {
+          return m.slice(0, -1) + ' * PI / 180)';
+        });
+        // For inverse trig: asin(x) → asin(x) * 180 / PI (gives degrees)
+        expr = expr.replace(/(\basin\s*\()|(\bacos\s*\()|(\batan\s*\()/g, function(m) {
+          return '(180 / PI) * ' + m;
+        });
+      }
+
+      // Handle factorial: n! → factorial(n)
+      expr = expr.replace(/(\d+)!/g, function(_, n) {
+        var r = 1;
+        for (var i = 2; i <= +n; i++) r *= i;
+        return r;
+      });
+
+      var result = eval(expr);
+      if (!isFinite(result)) throw 'Infinity';
+      lastAns = result;
+      display.value = result;
+    } catch (e) {
+      display.value = 'Error';
+    }
+  }
+
+  // ── Memory ──
+  function mAdd() {
+    try { memory += eval(display.value || '0'); } catch (e) { memory += 0; }
+  }
+  function mSub() {
+    try { memory -= eval(display.value || '0'); } catch (e) {}
+  }
+  function mr() {
+    display.value += memory;
+  }
+  function mc() {
+    memory = 0;
+  }
+  function mRecall() {
+    ins(lastAns);
+  }
+
+  // ── Keyboard support ──
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter')         { e.preventDefault(); calc(); }
+    else if (e.key === 'Backspace'){ e.preventDefault(); back(); }
+    else if (e.key === 'Escape' || e.key === 'Delete') { e.preventDefault(); allClear(); }
+    else if ('0123456789.()'.includes(e.key))   { e.preventDefault(); ins(e.key); }
+    else if (e.key === '/')         { e.preventDefault(); ins('/'); }
+    else if (e.key === '*')         { e.preventDefault(); ins('*'); }
+    else if (e.key === '-')         { e.preventDefault(); ins('-'); }
+    else if (e.key === '+')         { e.preventDefault(); ins('+'); }
+    else if (e.key === '^')         { e.preventDefault(); ins('**'); }
+    else if (e.key === '%')         { e.preventDefault(); ins('%'); }
+  });
+</script>
+</body>
+</html>

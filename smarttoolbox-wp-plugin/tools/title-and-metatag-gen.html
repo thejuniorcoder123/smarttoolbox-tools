@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Title & Meta Tag Analyzer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e6f0ff;
+    color: #333;
+    padding: 20px;
+    max-width: 700px;
+    margin: auto;
+  }
+  h1 {
+    text-align: center;
+    color: #2a4d8f;
+  }
+  label {
+    font-weight: bold;
+    display: block;
+    margin: 15px 0 5px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+    font-size: 1rem;
+  }
+  button {
+    background: #2a4d8f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 15px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:disabled {
+    background: #7a9cd6;
+    cursor: not-allowed;
+  }
+  #loading {
+    display: none;
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+  }
+  #results {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 0 8px #a1b8ff;
+  }
+</style>
+  <script src="nav.js"></script>
+</head>
+<body>
+
+<h1>Title & Meta Tag Analyzer</h1>
+
+<label for="urlInput">Enter URL:</label>
+<input type="text" id="urlInput" placeholder="https://example.com" />
+
+<label for="htmlInput">OR Paste HTML Content (optional):</label>
+<textarea id="htmlInput" rows="10" placeholder="Paste full HTML source here"></textarea>
+
+<button id="analyzeBtn">Analyze</button>
+<div id="loading">Loading...</div>
+
+<div id="results"></div>
+
+<script>
+  // Elements
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const urlInput = document.getElementById('urlInput');
+  const htmlInput = document.getElementById('htmlInput');
+  const loading = document.getElementById('loading');
+  const results = document.getElementById('results');
+
+  analyzeBtn.addEventListener('click', async () => {
+    results.innerHTML = '';
+    const url = urlInput.value.trim();
+    const htmlText = htmlInput.value.trim();
+
+    if (!url && !htmlText) {
+      alert('Please enter a URL or paste HTML content to analyze.');
+      return;
+    }
+
+    analyzeBtn.disabled = true;
+    loading.style.display = 'block';
+
+    try {
+      let html;
+      if (htmlText) {
+        html = htmlText;
+      } else {
+        html = await fetchHTML(url);
+      }
+      analyzeHTML(html);
+    } catch (error) {
+      results.innerHTML = `<p style="color:red;">Error: ${error.message}</p>`;
+    } finally {
+      analyzeBtn.disabled = false;
+      loading.style.display = 'none';
+    }
+  });
+
+  async function fetchHTML(url) {
+    // Use allorigins.win proxy to avoid CORS
+    const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+    const response = await fetch(proxyUrl);
+    if (!response.ok) throw new Error('Failed to fetch the URL');
+    const data = await response.json();
+    return data.contents;
+  }
+
+  function analyzeHTML(html) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+
+    const title = doc.querySelector('title')?.textContent || '(No title tag found)';
+    const description = doc.querySelector('meta[name="description"]')?.getAttribute('content') || '(No meta description found)';
+    const keywords = doc.querySelector('meta[name="keywords"]')?.getAttribute('content') || '(No meta keywords found)';
+
+    results.innerHTML = `
+      <h2>Analysis Results:</h2>
+      <p><strong>Title:</strong> ${escapeHTML(title)}</p>
+      <p><strong>Meta Description:</strong> ${escapeHTML(description)}</p>
+      <p><strong>Meta Keywords:</strong> ${escapeHTML(keywords)}</p>
+    `;
+  }
+
+  function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[m]));
+  }
+</script>
+
+</body>
+</html>

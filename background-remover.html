@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client-Side Background Remover</title>
+    <!-- Include required libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="https://unpkg.com/@cyandream/background-remover@1.0.4/dist/index.umd.js"></script>
+    <style>
+        /* Keep the same styling as before */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #2f2d2f;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #bb86fc;
+        }
+
+        .upload-section {
+            border: 2px dashed #bb86fc;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-section:hover {
+            background-color: #363636;
+            border-color: #9a67cc;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        #preview {
+            margin-top: 1rem;
+            max-width: 100%;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            background-color: #bb86fc;
+            color: #121212;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #9a67cc;
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .loading {
+            display: none;
+            margin: 1rem 0;
+            color: #bb86fc;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #bb86fc;
+            text-decoration: none;
+            border-bottom: 1px solid #bb86fc;
+        }
+
+        .download-link:hover {
+            color: #9a67cc;
+            border-color: #9a67cc;
+        }
+    </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Client-Side Background Remover</h1>
+        
+        <div class="upload-section" id="drop-zone">
+            <p>Drag and drop your image here or</p>
+            <button onclick="document.getElementById('file-input').click()">Choose File</button>
+            <input type="file" id="file-input" accept="image/*">
+            <img id="preview" alt="Image preview">
+        </div>
+
+        <div class="button-group">
+            <button onclick="processImage()" id="process-btn">Remove Background</button>
+        </div>
+
+        <div class="loading" id="loading">Processing... (This may take 10-20 seconds)</div>
+
+        <div class="result-section" id="result-section" style="display: none;">
+            <h3>Processed Image:</h3>
+            <img id="result-image" alt="Processed result" style="max-width: 100%; margin: 1rem 0;">
+            <a href="#" class="download-link" id="download-link" download>Download Image</a>
+        </div>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const preview = document.getElementById('preview');
+        const processBtn = document.getElementById('process-btn');
+        const loading = document.getElementById('loading');
+        const resultSection = document.getElementById('result-section');
+        const resultImage = document.getElementById('result-image');
+        const downloadLink = document.getElementById('download-link');
+        let originalImage = null;
+
+        // File handling (same as before)
+        fileInput.addEventListener('change', function(e) {
+            handleFile(e.target.files[0]);
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '#363636';
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.style.backgroundColor = '';
+            handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    originalImage = file;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function processImage() {
+            if (!originalImage) return;
+
+            processBtn.disabled = true;
+            loading.style.display = 'block';
+
+            try {
+                // Initialize the background remover
+                const remover = new BackgroundRemover({
+                    debug: true,
+                    proxyWorker: true,
+                });
+
+                // Process the image
+                const result = await remover.removeBackground(originalImage);
+                
+                // Convert ArrayBuffer to Blob
+                const blob = new Blob([result], { type: 'image/png' });
+                const url = URL.createObjectURL(blob);
+
+                // Display result
+                resultImage.src = url;
+                downloadLink.href = url;
+                downloadLink.download = `background-removed-${Date.now()}.png`;
+                resultSection.style.display = 'block';
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error processing image. Please try again.');
+            } finally {
+                processBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

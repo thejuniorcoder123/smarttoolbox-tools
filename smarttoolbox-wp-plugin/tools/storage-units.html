@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Storage Unit Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f2ff;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: #ffffff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #007acc;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007acc;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005f99;
+    }
+    .result {
+      background: #e0f7ff;
+      padding: 15px;
+      border-left: 4px solid #007acc;
+      font-size: 16px;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🔁 Data Storage Unit Converter</h1>
+
+    <label for="value">Enter Value:</label>
+    <input type="number" id="value" placeholder="e.g. 1024" />
+
+    <label for="fromUnit">From Unit:</label>
+    <select id="fromUnit"></select>
+
+    <label for="toUnit">To Unit:</label>
+    <select id="toUnit"></select>
+
+    <button onclick="convertData()">Convert</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const units = {
+      bit: 1,
+      byte: 8,
+      kilobit: 1000,
+      kilobyte: 8000,
+      kibibit: 1024,
+      kibibyte: 8192,
+      megabit: 1e6,
+      megabyte: 8e6,
+      mebibit: 1048576,
+      mebibyte: 8388608,
+      gigabit: 1e9,
+      gigabyte: 8e9,
+      gibibit: 1073741824,
+      gibibyte: 8589934592,
+      terabit: 1e12,
+      terabyte: 8e12,
+      tebibit: 1099511627776,
+      tebibyte: 8796093022208
+    };
+
+    const unitNames = {
+      bit: "bit",
+      byte: "byte",
+      kilobit: "kilobit (kb)",
+      kilobyte: "kilobyte (kB)",
+      kibibit: "kibibit (Kib)",
+      kibibyte: "kibibyte (KiB)",
+      megabit: "megabit (Mb)",
+      megabyte: "megabyte (MB)",
+      mebibit: "mebibit (Mib)",
+      mebibyte: "mebibyte (MiB)",
+      gigabit: "gigabit (Gb)",
+      gigabyte: "gigabyte (GB)",
+      gibibit: "gibibit (Gib)",
+      gibibyte: "gibibyte (GiB)",
+      terabit: "terabit (Tb)",
+      terabyte: "terabyte (TB)",
+      tebibit: "tebibit (Tib)",
+      tebibyte: "tebibyte (TiB)"
+    };
+
+    const fromUnit = document.getElementById("fromUnit");
+    const toUnit = document.getElementById("toUnit");
+
+    for (let key in units) {
+      let opt1 = document.createElement("option");
+      opt1.value = key;
+      opt1.innerText = unitNames[key];
+      fromUnit.appendChild(opt1);
+
+      let opt2 = document.createElement("option");
+      opt2.value = key;
+      opt2.innerText = unitNames[key];
+      toUnit.appendChild(opt2);
+    }
+
+    function formatResult(val) {
+      return Number.isInteger(val) ? val : val.toFixed(2);
+    }
+
+    function convertData() {
+      const value = parseFloat(document.getElementById("value").value);
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+
+      if (isNaN(value)) {
+        document.getElementById("result").innerText = "Please enter a valid number.";
+        return;
+      }
+
+      const fromFactor = units[from];
+      const toFactor = units[to];
+      const result = (value * fromFactor) / toFactor;
+
+      document.getElementById("result").innerText =
+        `1 ${unitNames[from]} = ${formatResult(result)} ${unitNames[to]}`;
+    }
+  </script>
+</body>
+</html>

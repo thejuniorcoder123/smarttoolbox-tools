@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .error {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+    </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Currency Converter</h1>
+        <div class="input-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount">
+        </div>
+        <div class="input-group">
+            <label for="from">From Currency</label>
+            <select id="from"></select>
+        </div>
+        <div class="input-group">
+            <label for="to">To Currency</label>
+            <select id="to"></select>
+        </div>
+        <button onclick="convertCurrency()">Convert</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Fetch available currencies from CDN API
+        async function fetchCurrencies() {
+            try {
+                const response = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json');
+                const currencies = await response.json();
+
+                const fromSelect = document.getElementById('from');
+                const toSelect = document.getElementById('to');
+
+                for (const [code, name] of Object.entries(currencies)) {
+                    const option1 = document.createElement('option');
+                    const option2 = document.createElement('option');
+
+                    option1.value = code;
+                    option1.textContent = `${code.toUpperCase()} - ${name}`;
+
+                    option2.value = code;
+                    option2.textContent = `${code.toUpperCase()} - ${name}`;
+
+                    fromSelect.appendChild(option1);
+                    toSelect.appendChild(option2);
+                }
+
+                fromSelect.value = 'usd';
+                toSelect.value = 'eur';
+            } catch (error) {
+                showError('Failed to fetch currencies. Check your connection.');
+            }
+        }
+
+        // Conversion function using CDN API
+        async function convertCurrency() {
+            const amount = document.getElementById('amount').value;
+            const from = document.getElementById('from').value;
+            const to = document.getElementById('to').value;
+
+            if (!amount || isNaN(amount)) {
+                showError('Please enter a valid number');
+                return;
+            }
+
+            if (from === to) {
+                document.getElementById('result').innerHTML = `<strong>${amount} ${from.toUpperCase()} = ${amount} ${to.toUpperCase()}</strong>`;
+                document.getElementById('result').className = 'result success';
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${from}.json`);
+                const data = await response.json();
+                const rate = data[from][to];
+                const converted = (amount * rate).toFixed(2);
+
+                document.getElementById('result').innerHTML = `
+                    ${amount} ${from.toUpperCase()} =
+                    <strong>${converted} ${to.toUpperCase()}</strong>
+                    <br><small>Rate: 1 ${from.toUpperCase()} = ${rate} ${to.toUpperCase()}</small>
+                `;
+                document.getElementById('result').className = 'result success';
+            } catch (error) {
+                showError('Failed to convert. Please try again.');
+            }
+        }
+
+        function showError(message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = message;
+            resultDiv.className = 'result error';
+        }
+
+        // Init
+        document.getElementById('amount').value = 1;
+        fetchCurrencies();
+    </script>
+</body>
+</html>

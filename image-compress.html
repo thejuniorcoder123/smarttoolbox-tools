@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eaf6ff;
+      padding: 3cm 20px 40px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      background: #fff;
+      padding: 20px;
+      margin: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #007acc;
+      margin-bottom: 20px;
+    }
+    input[type="file"], input[type="range"] {
+      width: 100%;
+      margin: 10px 0;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+    button {
+      width: 100%;
+      background-color: #007acc;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #preview img {
+      max-width: 100%;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Image Compressor</h1>
+    <input type="file" id="imageInput" accept="image/*">
+    <label for="qualityRange">Compression Quality: <span id="qualityValue">0.8</span></label>
+    <input type="range" id="qualityRange" min="0.1" max="1" step="0.1" value="0.8">
+    <button onclick="compressImage()">Compress & Download</button>
+    <div id="preview"></div>
+  </div>
+
+  <script>
+    document.getElementById('qualityRange').addEventListener('input', function () {
+      document.getElementById('qualityValue').textContent = this.value;
+    });
+
+    function compressImage() {
+      const file = document.getElementById('imageInput').files[0];
+      const quality = parseFloat(document.getElementById('qualityRange').value);
+
+      if (!file) {
+        alert('Please upload an image first.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+
+          canvas.toBlob(function (blob) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'compressed-image.jpg';
+            a.click();
+
+            document.getElementById('preview').innerHTML = '<h3>Preview:</h3><img src="' + url + '">';
+          }, 'image/jpeg', quality);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

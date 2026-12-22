@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All-in-One Keyword Tool</title>
+  
+  <script src="nav.js"></script>
+</head>
+<body>
+<div style="font-family:'Segoe UI', sans-serif; background:#f0fbff; padding:20px; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-width:800px; margin:auto;">
+  <h2 style="text-align:center; color:#0288d1;">All-in-One Keyword Tool</h2>
+
+  <input id="mainKeyword" type="text" placeholder="Enter a keyword e.g. blogging" style="width:100%; padding:12px; font-size:16px; margin-top:10px; border-radius:10px; border:1px solid #ccc;">
+
+  <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+    <button onclick="generateAll()" style="flex:1; background:#0288d1; color:white; padding:10px 20px; border:none; border-radius:10px; font-size:16px; cursor:pointer;">Generate</button>
+  </div>
+
+  <div style="margin-top:20px;">
+    <div style="display:flex; border-bottom:2px solid #0288d1;">
+      <button class="tablink" onclick="openTab(event, 'suggestions')" style="flex:1;">Suggestions</button>
+      <button class="tablink" onclick="openTab(event, 'autocomplete')" style="flex:1;">Autocomplete</button>
+      <button class="tablink" onclick="openTab(event, 'questions')" style="flex:1;">Questions</button>
+      <button class="tablink" onclick="openTab(event, 'comparisons')" style="flex:1;">Comparisons</button>
+    </div>
+
+    <div id="suggestions" class="tabcontent">
+      <h3>Keyword Suggestions</h3>
+      <ul id="suggestionList"></ul>
+      <button onclick="copyToClipboard('suggestionList')" class="copyBtn">Copy</button>
+    </div>
+
+    <div id="autocomplete" class="tabcontent" style="display:none">
+      <h3>Autocomplete Variants</h3>
+      <ul id="autocompleteList"></ul>
+      <button onclick="copyToClipboard('autocompleteList')" class="copyBtn">Copy</button>
+    </div>
+
+    <div id="questions" class="tabcontent" style="display:none">
+      <h3>Question Keywords</h3>
+      <ul id="questionList"></ul>
+      <button onclick="copyToClipboard('questionList')" class="copyBtn">Copy</button>
+    </div>
+
+    <div id="comparisons" class="tabcontent" style="display:none">
+      <h3>Comparison Keywords</h3>
+      <ul id="comparisonList"></ul>
+      <button onclick="copyToClipboard('comparisonList')" class="copyBtn">Copy</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tablink {
+    background: #e1f5fe;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    color: #01579b;
+    font-weight: bold;
+    border-radius: 0;
+  }
+  .tablink.active {
+    background: #0288d1;
+    color: white;
+  }
+  .tabcontent {
+    padding: 15px 0;
+  }
+  ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0 0 10px 0;
+  }
+  .copyBtn {
+    background: #4fc3f7;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  function openTab(evt, tabName) {
+    const tabcontents = document.querySelectorAll('.tabcontent');
+    const tablinks = document.querySelectorAll('.tablink');
+    tabcontents.forEach(t => t.style.display = 'none');
+    tablinks.forEach(t => t.classList.remove('active'));
+    document.getElementById(tabName).style.display = 'block';
+    evt.currentTarget.classList.add('active');
+  }
+
+  function copyToClipboard(listId) {
+    const items = Array.from(document.querySelectorAll(`#${listId} li`)).map(li => li.textContent);
+    const textarea = document.createElement("textarea");
+    textarea.value = items.join("\n");
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand("copy");
+    textarea.remove();
+    alert("Copied to clipboard!");
+  }
+
+  function generateAll() {
+    const kw = document.getElementById("mainKeyword").value.trim();
+    if (!kw) {
+      alert("Please enter a keyword.");
+      return;
+    }
+
+    const suggestion = [
+      `${kw} tips`, `best ${kw} tools`, `${kw} 2025`, `${kw} for beginners`, `${kw} ideas`
+    ];
+
+    const autocomplete = [
+      `${kw} a`, `${kw} b`, `${kw} c`, `${kw} d`, `${kw} e`
+    ];
+
+    const questions = [
+      `how to ${kw}`, `what is ${kw}`, `why ${kw} is important`, `where to use ${kw}`, `benefits of ${kw}`
+    ];
+
+    const comparisons = [
+      `${kw} vs alternative`, `is ${kw} better than others`, `${kw} vs traditional`, `top ${kw} competitors`, `${kw} vs paid tools`
+    ];
+
+    setList('suggestionList', suggestion);
+    setList('autocompleteList', autocomplete);
+    setList('questionList', questions);
+    setList('comparisonList', comparisons);
+
+    // Show default tab
+    openTab({ currentTarget: document.querySelectorAll('.tablink')[0] }, 'suggestions');
+  }
+
+  function setList(id, data) {
+    document.getElementById(id).innerHTML = data.map(k => `<li>${k}</li>`).join('');
+  }
+</script>
+
+</body>
+</html>

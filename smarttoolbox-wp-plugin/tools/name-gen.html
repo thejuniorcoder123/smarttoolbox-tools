@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Name Generator</title>
+  
+  <script src="nav.js"></script>
+</head>
+<body>
+<div class="tool-container">
+  <h1>Baby Name Generator</h1>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-button active" onclick="switchTab(event, 'zodiacTab')">Find Zodiac Sign</button>
+    <button class="tab-button" onclick="switchTab(event, 'nameTab')">Generate Baby Name</button>
+  </div>
+
+  <!-- Tab Content: Zodiac Sign Finder -->
+  <div id="zodiacTab" class="tab-content" style="display: block;">
+    <label for="dob">Select Date of Birth:</label>
+    <input type="date" id="dob" onchange="getZodiacSign()" />
+    <p id="zodiacResult" style="margin-top: 15px; font-weight: 600;"></p>
+  </div>
+
+  <!-- Tab Content: Baby Name Generator -->
+  <div id="nameTab" class="tab-content">
+    <div class="input-group">
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="boy">Boy</option>
+        <option value="girl">Girl</option>
+        <option value="unisex">Unisex</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="style">Name Style</label>
+      <select id="style">
+        <option value="modern">Modern</option>
+        <option value="traditional">Traditional</option>
+        <option value="mythological">Mythological</option>
+        <option value="unique">Unique</option>
+        <option value="short">Short & Sweet</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="zodiac">Zodiac (Optional)</label>
+      <select id="zodiac">
+        <option value="">Any</option>
+        <option value="aries">Aries</option>
+        <option value="taurus">Taurus</option>
+        <option value="gemini">Gemini</option>
+        <option value="cancer">Cancer</option>
+        <option value="leo">Leo</option>
+        <option value="virgo">Virgo</option>
+        <option value="libra">Libra</option>
+        <option value="scorpio">Scorpio</option>
+        <option value="sagittarius">Sagittarius</option>
+        <option value="capricorn">Capricorn</option>
+        <option value="aquarius">Aquarius</option>
+        <option value="pisces">Pisces</option>
+      </select>
+    </div>
+
+    <button onclick="generateName()">Generate Name</button>
+    <div id="name-result" style="margin-top: 25px; text-align: center; font-size: 22px; font-weight: 600; color: #007acc;"></div>
+  </div>
+</div>
+
+<style>
+.tool-container {
+  max-width: 480px;
+  margin: 3cm auto 40px;
+  padding: 25px;
+  background: #e6f4ff;
+  border-radius: 12px;
+  border: 2px solid #b3e0ff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #004a75;
+}
+h1 {
+  color: #007acc;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.input-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #00557f;
+}
+select, input[type="date"] {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #b3d1e8;
+  color: #003f5c;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  color: white;
+  background-color: #007acc;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #005fa3;
+}
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+.tab-button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background-color: #cceeff;
+  color: #004a75;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 8px 8px 0 0;
+  transition: background-color 0.3s;
+}
+.tab-button.active {
+  background-color: #007acc;
+  color: white;
+}
+.tab-content {
+  border: 2px solid #b3e0ff;
+  border-top: none;
+  background-color: #f5fbff;
+  padding: 15px;
+  border-radius: 0 0 8px 8px;
+}
+</style>
+
+<script>
+function switchTab(evt, tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = "none");
+  document.querySelectorAll('.tab-button').forEach(el => el.classList.remove("active"));
+  document.getElementById(tabId).style.display = "block";
+  evt.currentTarget.classList.add("active");
+}
+
+function getZodiacSign() {
+  const date = new Date(document.getElementById("dob").value);
+  if (!date.getTime()) return;
+
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  let sign = "";
+
+  if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) sign = "Aquarius";
+  else if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) sign = "Pisces";
+  else if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) sign = "Aries";
+  else if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) sign = "Taurus";
+  else if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) sign = "Gemini";
+  else if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) sign = "Cancer";
+  else if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) sign = "Leo";
+  else if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) sign = "Virgo";
+  else if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) sign = "Libra";
+  else if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) sign = "Scorpio";
+  else if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) sign = "Sagittarius";
+  else if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) sign = "Capricorn";
+
+  document.getElementById("zodiacResult").innerText = `Zodiac Sign: ${sign}`;
+  document.getElementById("zodiac").value = sign.toLowerCase();
+}
+
+// Baby names dataset
+const names = {
+  boy: {
+    modern: ["Aarav", "Vivaan", "Ishaan"],
+    traditional: ["Ramesh", "Suresh", "Rajesh"],
+    mythological: ["Krishna", "Rama", "Shiva"],
+    unique: ["Zavian", "Kyren", "Nivan"],
+    short: ["Arya", "Rian", "Omi"]
+  },
+  girl: {
+    modern: ["Aanya", "Kiara", "Myra"],
+    traditional: ["Lakshmi", "Radha", "Meera"],
+    mythological: ["Durga", "Parvati", "Sita"],
+    unique: ["Zenia", "Tanya", "Eshita"],
+    short: ["Anu", "Mia", "Eva"]
+  },
+  unisex: {
+    modern: ["Arya", "Dev", "Ira"],
+    traditional: ["Hari", "Chandra", "Krishna"],
+    mythological: ["Agni", "Indra", "Ganga"],
+    unique: ["Ziv", "Elan", "Riven"],
+    short: ["Sai", "Avi", "Ani"]
+  },
+  zodiac: {
+    aries: ["Aarush", "Ariana", "Ashwin"],
+    taurus: ["Tanvi", "Tanish", "Tara"],
+    gemini: ["Girish", "Gia", "Gaurav"],
+    cancer: ["Chaitanya", "Charvi", "Chetan"],
+    leo: ["Lavanya", "Lalit", "Leo"],
+    virgo: ["Vidya", "Viren", "Vani"],
+    libra: ["Lakshya", "Lara", "Lakshmi"],
+    scorpio: ["Siddharth", "Simran", "Sonia"],
+    sagittarius: ["Saanvi", "Samar", "Sagar"],
+    capricorn: ["Chetna", "Chirag", "Cynthia"],
+    aquarius: ["Ayaan", "Aditi", "Aakesh"],
+    pisces: ["Pihu", "Parth", "Pavitra"]
+  }
+};
+
+function generateName() {
+  const gender = document.getElementById("gender").value;
+  const style = document.getElementById("style").value;
+  const zodiac = document.getElementById("zodiac").value;
+
+  const mainList = names[gender][style] || [];
+  const zodiacList = zodiac ? names.zodiac[zodiac] || [] : [];
+
+  const combinedList = [...mainList, ...zodiacList];
+  if (combinedList.length === 0) {
+    document.getElementById("name-result").innerText = "No matching names found.";
+    return;
+  }
+
+  const name = combinedList[Math.floor(Math.random() * combinedList.length)];
+  document.getElementById("name-result").innerText = `💡 Suggested Name: ${name}`;
+}
+</script>
+
+</body>
+</html>

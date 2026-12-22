@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Case Converter</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="converter-container">
+    <h2>Text Case Converter</h2>
+    
+    <div class="converter-body">
+        <div class="input-section">
+            <textarea id="inputText" 
+                     class="stats-input"
+                     placeholder="Enter your text here..."
+                     rows="4"></textarea>
+        </div>
+
+        <div class="action-grid">
+            <button class="case-btn" onclick="convertToUpper()">UPPERCASE</button>
+            <button class="case-btn" onclick="convertToLower()">lowercase</button>
+            <button class="case-btn" onclick="convertToSentence()">Sentence case</button>
+            <button class="case-btn" onclick="convertToTitle()">Title Case</button>
+            <button class="case-btn" onclick="convertToInverse()">iNVERSE cASE</button>
+            <button class="case-btn" onclick="copyToClipboard()">Copy Text</button>
+        </div>
+
+        <div class="result-section">
+            <div class="result-box" id="outputText"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Maintain original theme */
+.converter-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #f0f8ff, #e6f2ff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #cce0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+.stats-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #b3d7ff;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.case-btn {
+    background: linear-gradient(135deg, #4a90e2, #267cd6);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.case-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.result-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+    min-height: 100px;
+    margin-top: 15px;
+    color: #2c3e50;
+    white-space: pre-wrap;
+}
+</style>
+
+<script>
+function convertToUpper() {
+    const input = document.getElementById('inputText').value;
+    document.getElementById('outputText').textContent = input.toUpperCase();
+}
+
+function convertToLower() {
+    const input = document.getElementById('inputText').value;
+    document.getElementById('outputText').textContent = input.toLowerCase();
+}
+
+function convertToSentence() {
+    const input = document.getElementById('inputText').value;
+    const sentences = input.toLowerCase().split(/([.!?]+)/);
+    let result = '';
+    
+    sentences.forEach((sentence, i) => {
+        if(i % 2 === 0) { // Sentence content
+            result += sentence.charAt(0).toUpperCase() + 
+                     sentence.slice(1).toLowerCase();
+        } else { // Punctuation
+            result += sentence;
+        }
+    });
+    
+    document.getElementById('outputText').textContent = result;
+}
+
+function convertToTitle() {
+    const input = document.getElementById('inputText').value;
+    const smallWords = /^(a|an|and|as|at|but|by|en|for|if|in|nor|of|on|or|per|the|to|vs?\.?|via)$/i;
+    
+    const result = input.toLowerCase().split(' ').map((word, index) => {
+        if(index === 0 || !word.match(smallWords)) {
+            return word.charAt(0).toUpperCase() + word.slice(1);
+        }
+        return word;
+    }).join(' ');
+    
+    document.getElementById('outputText').textContent = result;
+}
+
+function convertToInverse() {
+    const input = document.getElementById('inputText').value;
+    const result = input.split('').map(char => {
+        return char === char.toUpperCase() ? 
+            char.toLowerCase() : char.toUpperCase();
+    }).join('');
+    
+    document.getElementById('outputText').textContent = result;
+}
+
+function copyToClipboard() {
+    const output = document.getElementById('outputText');
+    navigator.clipboard.writeText(output.textContent).then(() => {
+        alert('Text copied to clipboard!');
+    });
+}
+
+// Auto-update output when typing
+document.getElementById('inputText').addEventListener('input', function() {
+    document.getElementById('outputText').textContent = this.value;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Domain Tools Suite</title>
+  <style>
+    body {
+      background-color: #e6f4ff;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #007bff;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #dff0ff;
+      border-left: 5px solid #007bff;
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Domain Tools Suite</h1>
+    <label for="toolSelect">Select Tool:</label>
+    <select id="toolSelect">
+      <option value="age">Domain Age Checker</option>
+      <option value="authority">Domain Authority Checker</option>
+    </select>
+    <input type="text" id="domainInput" placeholder="Enter domain (e.g., example.com)" />
+    <button onclick="performCheck()">Check</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    async function performCheck() {
+      const tool = document.getElementById('toolSelect').value;
+      const domain = document.getElementById('domainInput').value.trim();
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = 'Processing...';
+
+      if (!domain) {
+        resultDiv.innerHTML = 'Please enter a domain.';
+        return;
+      }
+
+      try {
+        if (tool === 'age') {
+          // Replace 'YOUR_API_KEY' with your actual APIVoid API key
+          const response = await fetch(`https://api.apivoid.com/domainage/?key=YOUR_API_KEY&domain=${domain}`);
+          const data = await response.json();
+          if (data && data.data && data.data.domain_age) {
+            resultDiv.innerHTML = `Domain Age: ${data.data.domain_age} days<br>Registered On: ${data.data.domain_registered}`;
+          } else {
+            resultDiv.innerHTML = 'Domain age information not available.';
+          }
+        } else if (tool === 'authority') {
+          // Replace 'YOUR_API_KEY' with your actual SEO Review Tools API key
+          const response = await fetch(`https://api.seoreviewtools.com/authority-score/?url=https://${domain}&metrics=da&key=YOUR_API_KEY`);
+          const data = await response.json();
+          if (data && data.da) {
+            resultDiv.innerHTML = `Domain Authority: ${data.da}/100`;
+          } else {
+            resultDiv.innerHTML = 'Domain authority information not available.';
+          }
+        }
+      } catch (error) {
+        resultDiv.innerHTML = 'An error occurred while fetching data.';
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

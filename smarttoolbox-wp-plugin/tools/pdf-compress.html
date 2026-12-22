@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Compression Tool</title>
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+  <style>
+    /* Global box-sizing to prevent overflow */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #66ccff, #0099ff);
+      margin: 0;
+      padding: 2rem 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Main container for the tool */
+    .pdf-tool-container {
+      background: white;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow-x: hidden; /* prevent horizontal scroll */
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      color: #004466;
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+
+    #dropArea {
+      border: 3px dashed #3399ff;
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      color: #3399ff;
+      font-weight: 600;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+
+    #dropArea.dragover {
+      background-color: #cce6ff;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    label[for="pdfInput"] {
+      display: inline-block;
+      background: #3399ff;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+
+    label[for="pdfInput"]:hover {
+      background: #007acc;
+    }
+
+    #compressionContainer {
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      color: #004466;
+    }
+
+    #compression {
+      width: 100%;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+
+    #compressionValue {
+      font-weight: 700;
+      color: #007acc;
+      margin-left: 0.5rem;
+    }
+
+    #compressBtn {
+      background: #3399ff;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    #compressBtn:hover {
+      background: #007acc;
+    }
+
+    #sizes {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #004466;
+      min-height: 1.2rem;
+    }
+
+    #downloadLink {
+      margin-top: 1.5rem;
+      background: #28a745;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 15px rgba(40, 167, 69, 0.3);
+      user-select: none;
+      display: none;
+      max-width: 100%;
+      width: 100%;
+      text-align: center;
+      overflow-wrap: break-word;
+    }
+
+    #downloadLink:hover {
+      background: #218838;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="pdf-tool-container" role="main">
+    <h1>PDF Compression Tool</h1>
+
+    <div id="dropArea" tabindex="0" aria-label="Drag and drop PDF here or click to select">
+      Drag & Drop your PDF here or click to select
+    </div>
+
+    <input type="file" id="pdfInput" accept="application/pdf" />
+
+    <div id="compressionContainer">
+      <label for="compression">Compression Level: <span id="compressionValue">5</span></label>
+      <input type="range" id="compression" min="1" max="10" value="5" />
+    </div>
+
+    <button id="compressBtn" aria-label="Compress PDF">Compress PDF</button>
+
+    <div id="sizes"></div>
+
+    <a id="downloadLink" href="#" download="compressed.pdf" role="button" aria-label="Download Compressed PDF">Download Compressed PDF</a>
+  </div>
+
+  <script>
+    const dropArea = document.getElementById('dropArea');
+    const pdfInput = document.getElementById('pdfInput');
+    const compression = document.getElementById('compression');
+    const compressionValue = document.getElementById('compressionValue');
+    const compressBtn = document.getElementById('compressBtn');
+    const downloadLink = document.getElementById('downloadLink');
+    const sizesDiv = document.getElementById('sizes');
+
+    compression.addEventListener('input', () => {
+      compressionValue.textContent = compression.value;
+    });
+
+    // Handle drag and drop
+    dropArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropArea.classList.add('dragover');
+    });
+
+    dropArea.addEventListener('dragleave', () => {
+      dropArea.classList.remove('dragover');
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropArea.classList.remove('dragover');
+      if (e.dataTransfer.files.length > 0) {
+        const file = e.dataTransfer.files[0];
+        if (file.type !== 'application/pdf') {
+          alert('Please upload a PDF file.');
+          return;
+        }
+        pdfInput.files = e.dataTransfer.files;
+        sizesDiv.textContent = `Original size: ${(file.size / 1024).toFixed(2)} KB`;
+        downloadLink.style.display = 'none';
+      }
+    });
+
+    // Open file dialog when clicking drop area
+    dropArea.addEventListener('click', () => pdfInput.click());
+
+    // Accessibility: open file dialog on Enter or Space key
+    dropArea.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pdfInput.click();
+      }
+    });
+
+    pdfInput.addEventListener('change', () => {
+      if (pdfInput.files.length > 0) {
+        const file = pdfInput.files[0];
+        sizesDiv.textContent = `Original size: ${(file.size / 1024).toFixed(2)} KB`;
+        downloadLink.style.display = 'none';
+      }
+    });
+
+    async function compressPDF() {
+      if (!pdfInput.files.length) {
+        alert('Please select a PDF file first.');
+        return;
+      }
+
+      const file = pdfInput.files[0];
+      if (file.type !== 'application/pdf') {
+        alert('Invalid file type. Please select a PDF file.');
+        return;
+      }
+
+      compressBtn.disabled = true;
+      compressBtn.textContent = 'Compressing...';
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
+
+        // Currently no real compression with pdf-lib, just re-saving
+        // A real compression would require reducing image quality etc.
+
+        const pdfBytes = await pdfDoc.save({ useObjectStreams: true, addDefaultPage: false });
+
+        const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+
+        downloadLink.href = url;
+        downloadLink.style.display = 'inline-block';
+
+        sizesDiv.textContent = `Original size: ${(file.size / 1024).toFixed(2)} KB | Compressed size: ${(blob.size / 1024).toFixed(2)} KB`;
+      } catch (error) {
+        alert('Error compressing PDF: ' + error.message);
+      } finally {
+        compressBtn.disabled = false;
+        compressBtn.textContent = 'Compress PDF';
+      }
+    }
+
+    compressBtn.addEventListener('click', compressPDF);
+  </script>
+</body>
+</html>

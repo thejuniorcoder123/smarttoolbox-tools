@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Binary Toolkit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7ff;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: #fff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 20px;
+    }
+    label, select, input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    select, input, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      resize: vertical;
+    }
+    button {
+      padding: 12px;
+      margin-top: 20px;
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005f8e;
+    }
+    .result {
+      background: #d4edff;
+      margin-top: 20px;
+      padding: 15px;
+      border-left: 4px solid #0077b6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tool-section {
+      display: none;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Complete Binary Toolkit</h1>
+    <label for="toolSelect">Choose a Tool:</label>
+    <select id="toolSelect">
+      <option value="">-- select --</option>
+      <option>Binary to Text Converter</option>
+      <option>Text to Binary Converter</option>
+      <option>Decimal to Binary Converter</option>
+      <option>Binary to Decimal Converter</option>
+      <option>Hexadecimal to Binary Converter</option>
+      <option>Binary to Hexadecimal Converter</option>
+      <option>ASCII to Binary Converter</option>
+      <option>Binary to ASCII Converter</option>
+      <option>Octal to Binary Converter</option>
+      <option>Binary to Octal Converter</option>
+      <option>Base64 Encoder/Decoder</option>
+      <option>Binary Calculator</option>
+      <option>IP Address to Binary Converter</option>
+      <option>Binary Checksum Generator</option>
+      <option>Binary Bitwise Operator Tool</option>
+    </select>
+
+    <div id="inputArea" class="tool-section">
+      <label id="inputLabel1"></label>
+      <textarea id="input1"></textarea>
+      <label id="inputLabel2" style="display:none;"></label>
+      <textarea id="input2" style="display:none;"></textarea>
+      <button id="runBtn">Run</button>
+      <div id="output" class="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const toolSelect = document.getElementById('toolSelect');
+    const inputArea = document.getElementById('inputArea');
+    const inputLabel1 = document.getElementById('inputLabel1');
+    const input1 = document.getElementById('input1');
+    const inputLabel2 = document.getElementById('inputLabel2');
+    const input2 = document.getElementById('input2');
+    const runBtn = document.getElementById('runBtn');
+    const output = document.getElementById('output');
+
+    const sanitizeBinary = str => str.replace(/[^01]/g, '');
+    const splitToBytes = bin => sanitizeBinary(bin).match(/.{1,8}/g) || [];
+
+    const tools = {
+      "Binary to Text Converter": {
+        labels: ["Binary (bytes separated by space or continuous):"],
+        run: () => {
+          try {
+            const bytes = splitToBytes(input1.value);
+            return bytes.map(b => String.fromCharCode(parseInt(b,2))).join('');
+          } catch {
+            return "Invalid binary input";
+          }
+        }
+      },
+      "Text to Binary Converter": {
+        labels: ["Text:"],
+        run: () => Array.from(input1.value)
+          .map(c => c.charCodeAt(0).toString(2).padStart(8,'0'))
+          .join(' ')
+      },
+      "Decimal to Binary Converter": {
+        labels: ["Decimal number:"],
+        run: () => {
+          const n = parseInt(input1.value,10);
+          return isNaN(n) ? "Invalid number" : n.toString(2);
+        }
+      },
+      "Binary to Decimal Converter": {
+        labels: ["Binary:"],
+        run: () => {
+          const b = sanitizeBinary(input1.value);
+          return b ? parseInt(b,2).toString(10) : "Invalid binary";
+        }
+      },
+      "Hexadecimal to Binary Converter": {
+        labels: ["Hex (with or without spaces):"],
+        run: () => {
+          try {
+            return input1.value.trim().split(/\s+/)
+              .map(h => parseInt(h, 16).toString(2).padStart(8, '0'))
+              .join(' ');
+          } catch {
+            return "Invalid hex input";
+          }
+        }
+      },
+      "Binary to Hexadecimal Converter": {
+        labels: ["Binary (spaced or continuous):"],
+        run: () => {
+          try {
+            const bytes = splitToBytes(input1.value);
+            return bytes.map(b => parseInt(b, 2).toString(16).padStart(2, '0').toUpperCase()).join(' ');
+          } catch {
+            return "Invalid binary input";
+          }
+        }
+      },
+      "ASCII to Binary Converter": {
+        labels: ["ASCII Text:"],
+        run: () => Array.from(input1.value)
+          .map(c => c.charCodeAt(0).toString(2).padStart(8,'0'))
+          .join(' ')
+      },
+      "Binary to ASCII Converter": {
+        labels: ["Binary (bytes separated by space or continuous):"],
+        run: () => {
+          try {
+            const bytes = splitToBytes(input1.value);
+            return bytes.map(b => String.fromCharCode(parseInt(b,2))).join('');
+          } catch {
+            return "Invalid binary input";
+          }
+        }
+      },
+      "Octal to Binary Converter": {
+        labels: ["Octal number:"],
+        run: () => {
+          try {
+            return parseInt(input1.value,8).toString(2);
+          } catch {
+            return "Invalid octal input";
+          }
+        }
+      },
+      "Binary to Octal Converter": {
+        labels: ["Binary:"],
+        run: () => {
+          const b = sanitizeBinary(input1.value);
+          return b ? parseInt(b,2).toString(8) : "Invalid binary input";
+        }
+      },
+      "Base64 Encoder/Decoder": {
+        labels: ["Text or Base64:"],
+        run: () => {
+          const v = input1.value.trim();
+          try {
+            return btoa(atob(v)) === v ? atob(v) : btoa(v);
+          } catch {
+            return btoa(v);
+          }
+        }
+      },
+      "Binary Calculator": {
+        labels: ["Expression (e.g. 1010+111):"],
+        run: () => {
+          try {
+            const expr = input1.value.replace(/[01]+/g, m => parseInt(m,2));
+            const val = Function(`return ${expr}`)();
+            return val.toString(2);
+          } catch {
+            return "Invalid binary expression";
+          }
+        }
+      },
+      "IP Address to Binary Converter": {
+        labels: ["IPv4 Address:"],
+        run: () => {
+          const parts = input1.value.trim().split('.');
+          if (parts.length !== 4) return "Invalid IP format";
+          return parts.map(p => {
+            const n = parseInt(p,10);
+            return isNaN(n) ? "??" : n.toString(2).padStart(8,'0');
+          }).join('.');
+        }
+      },
+      "Binary Checksum Generator": {
+        labels: ["Binary String:"],
+        run: () => {
+          const bin = sanitizeBinary(input1.value);
+          const sum = [...bin].reduce((acc, bit) => acc + (bit === '1' ? 1 : 0), 0);
+          return sum.toString(2);
+        }
+      },
+      "Binary Bitwise Operator Tool": {
+        labels: ["A (binary):","B (binary):"],
+        run: () => {
+          try {
+            const a = parseInt(sanitizeBinary(input1.value),2);
+            const b = parseInt(sanitizeBinary(input2.value),2);
+            return [
+              `A AND B: ${(a & b).toString(2)}`,
+              `A OR B: ${(a | b).toString(2)}`,
+              `A XOR B: ${(a ^ b).toString(2)}`,
+              `NOT A: ${(~a >>> 0).toString(2)}`
+            ].join('\n');
+          } catch {
+            return "Invalid binary input";
+          }
+        }
+      }
+    };
+
+    toolSelect.onchange = () => {
+      const name = toolSelect.value;
+      if (!tools[name]) {
+        inputArea.style.display = 'none';
+        return;
+      }
+      const tool = tools[name];
+      inputLabel1.innerText = tool.labels[0];
+      input1.style.display = '';
+      inputLabel2.innerText = tool.labels[1] || '';
+      inputLabel2.style.display = tool.labels[1] ? '' : 'none';
+      input2.style.display = tool.labels[1] ? '' : 'none';
+      input1.value = '';
+      input2.value = '';
+      output.innerText = '';
+      inputArea.style.display = 'block';
+      runBtn.onclick = () => {
+        output.innerText = tool.run();
+      };
+    };
+  </script>
+</body>
+</html>

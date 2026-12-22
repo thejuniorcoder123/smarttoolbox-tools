@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Tag Analyzer & Generator</title>
+  
+  <script src="nav.js"></script>
+</head>
+<body>
+<div style="margin-top:3cm; text-align:center;">
+  <h1>Meta Tag Analyzer & Generator</h1>
+  <p style="margin-bottom: 20px;">Check your website meta tags or generate optimized ones for SEO.</p>
+</div>
+
+<div class="tab-container">
+  <div class="tabs">
+    <button class="tab-button active" onclick="openTab(event, 'analyzer')">Meta Tag Analyzer</button>
+    <button class="tab-button" onclick="openTab(event, 'generator')">Meta Tag Generator</button>
+  </div>
+
+  <div id="analyzer" class="tab-content active">
+    <textarea id="metaInput" placeholder="Paste meta tags or full HTML..." rows="10"></textarea>
+    <button onclick="analyzeMeta()">Analyze</button>
+    <div id="analysisOutput"></div>
+  </div>
+
+  <div id="generator" class="tab-content">
+    <input type="text" id="genTitle" placeholder="Title">
+    <input type="text" id="genDescription" placeholder="Description">
+    <input type="text" id="genKeywords" placeholder="Keywords (comma separated)">
+    <input type="text" id="genAuthor" placeholder="Author">
+    <input type="text" id="genViewport" placeholder="Viewport (e.g. width=device-width, initial-scale=1.0)">
+    <button onclick="generateMetaTags()">Generate</button>
+    <textarea id="generatedTags" rows="8" readonly></textarea>
+  </div>
+</div>
+
+<style>
+  .tab-container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background: #dff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .tab-button {
+    background-color:#0B0BBF;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 0 5px;
+    border-radius: 5px 5px 0 0;
+    font-weight: bold;
+  }
+  .tab-button.active {
+    background-color: #2C5F8B;
+  }
+  .tab-content {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    border-top: 2px solid #a3d4f7;
+    border-radius: 0 0 10px 10px;
+  }
+  .tab-content.active {
+    display: block;
+  }
+  textarea, input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    font-family: monospace;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  button {
+    background-color: #2C5F8B;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  #analysisOutput {
+    background: #f8f8f8;
+    padding: 10px;
+    margin-top: 10px;
+    white-space: pre-wrap;
+    font-family: monospace;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+</style>
+
+<script>
+  function openTab(evt, tabId) {
+    const tabs = document.querySelectorAll(".tab-content");
+    tabs.forEach(tab => tab.classList.remove("active"));
+    const buttons = document.querySelectorAll(".tab-button");
+    buttons.forEach(btn => btn.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    evt.currentTarget.classList.add("active");
+  }
+
+  function analyzeMeta() {
+    const input = document.getElementById("metaInput").value;
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(input, "text/html");
+    const metas = doc.getElementsByTagName("meta");
+    let output = `Found ${metas.length} meta tag(s):\n\n`;
+    for (let meta of metas) {
+      const attrs = [];
+      for (let attr of meta.attributes) {
+        attrs.push(`${attr.name}="${attr.value}"`);
+      }
+      output += `<meta ${attrs.join(" ")}>\n`;
+    }
+    document.getElementById("analysisOutput").textContent = output || "No meta tags found.";
+  }
+
+  function generateMetaTags() {
+    const title = document.getElementById("genTitle").value.trim();
+    const desc = document.getElementById("genDescription").value.trim();
+    const keys = document.getElementById("genKeywords").value.trim();
+    const auth = document.getElementById("genAuthor").value.trim();
+    const view = document.getElementById("genViewport").value.trim();
+
+    let tags = "";
+    if (title) tags += `<title>${title}</title>\n`;
+    if (desc) tags += `<meta name="description" content="${desc}">\n`;
+    if (keys) tags += `<meta name="keywords" content="${keys}">\n`;
+    if (auth) tags += `<meta name="author" content="${auth}">\n`;
+    if (view) tags += `<meta name="viewport" content="${view}">\n`;
+
+    document.getElementById("generatedTags").value = tags || "Please fill some fields to generate tags.";
+  }
+</script>
+
+</body>
+</html>

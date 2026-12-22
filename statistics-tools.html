@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Statistical Calculator</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="stats-calculator-container">
+    <h2>Complete Statistical Calculator</h2>
+    
+    <div class="calculator-body">
+        <div class="input-section">
+            <textarea id="dataInput" 
+                     class="stats-input"
+                     placeholder="Enter numbers separated by commas, spaces, or new lines
+Example: 
+15.2 18.5 20.3 
+22.1, 24.7,25.0 
+28.9;30.2"></textarea>
+            
+            <div class="options-group">
+                <div class="option-item">
+                    <label>Confidence Level:</label>
+                    <select id="confidenceLevel" class="finance-select">
+                        <option value="0.90">90%</option>
+                        <option value="0.95" selected>95%</option>
+                        <option value="0.99">99%</option>
+                    </select>
+                </div>
+                
+                <div class="option-item">
+                    <label>Hypothesis Test (μ₀):</label>
+                    <input type="number" id="testMean" step="any" 
+                          class="finance-input" placeholder="Enter μ₀">
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="calculate-btn" onclick="calculateAllStats()">Calculate</button>
+                <button class="clear-btn" onclick="clearAll()">Clear</button>
+                <button class="sample-btn" onclick="loadSampleData()">Sample Data</button>
+            </div>
+        </div>
+
+        <div class="results-grid">
+            <!-- Descriptive Statistics -->
+            <div class="stat-box">
+                <h3>Descriptive Stats</h3>
+                <div class="stat-item"><span>Count:</span> <span id="countResult">-</span></div>
+                <div class="stat-item"><span>Sum:</span> <span id="sumResult">-</span></div>
+                <div class="stat-item"><span>Mean (μ):</span> <span id="meanResult">-</span></div>
+                <div class="stat-item"><span>Median:</span> <span id="medianResult">-</span></div>
+                <div class="stat-item"><span>Mode:</span> <span id="modeResult">-</span></div>
+            </div>
+
+            <!-- Measures of Spread -->
+            <div class="stat-box">
+                <h3>Spread Analysis</h3>
+                <div class="stat-item"><span>Range:</span> <span id="rangeResult">-</span></div>
+                <div class="stat-item"><span>Variance (σ²):</span> <span id="varianceResult">-</span></div>
+                <div class="stat-item"><span>Std Dev (σ):</span> <span id="stdDevResult">-</span></div>
+                <div class="stat-item"><span>IQR:</span> <span id="iqrResult">-</span></div>
+                <div class="stat-item"><span>Outliers:</span> <span id="outlierResult">-</span></div>
+            </div>
+
+            <!-- Statistical Testing -->
+            <div class="stat-box">
+                <h3>Statistical Tests</h3>
+                <div class="stat-item"><span>Confidence Interval:</span> <span id="ciResult">-</span></div>
+                <div class="stat-item"><span>Z-Score (x̄):</span> <span id="zScoreResult">-</span></div>
+                <div class="stat-item"><span>t-Score:</span> <span id="tScoreResult">-</span></div>
+                <div class="stat-item"><span>p-value:</span> <span id="pValueResult">-</span></div>
+                <div class="stat-item"><span>Effect Size:</span> <span id="effectSizeResult">-</span></div>
+            </div>
+
+            <!-- Distribution Analysis -->
+            <div class="stat-box">
+                <h3>Distribution</h3>
+                <div class="stat-item"><span>Skewness:</span> <span id="skewnessResult">-</span></div>
+                <div class="stat-item"><span>Kurtosis:</span> <span id="kurtosisResult">-</span></div>
+                <div class="stat-item"><span>Quartiles:</span> <span id="quartileResult">-</span></div>
+                <div class="stat-item"><span>95th %ile:</span> <span id="percentile95Result">-</span></div>
+                <div class="stat-item"><span>Shape:</span> <span id="shapeResult">-</span></div>
+            </div>
+        </div>
+
+        <div class="data-visualization">
+            <canvas id="dataChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Maintain Original Theme */
+.stats-calculator-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #f0f8ff, #e6f2ff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #cce0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+.stats-input {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 2px solid #b3d7ff;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+}
+
+.stat-box h3 {
+    color: #2c5f8b;
+    margin: 0 0 15px 0;
+    border-bottom: 1px solid #cce0ff;
+    padding-bottom: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.stat-item span:first-child {
+    color: #7f8c8d;
+}
+
+.stat-item span:last-child {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.calculate-btn, .clear-btn, .sample-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #4a90e2, #267cd6);
+    color: white;
+}
+
+.clear-btn {
+    background: linear-gradient(135deg, #e24a4a, #d62626);
+    color: white;
+}
+
+.sample-btn {
+    background: linear-gradient(135deg, #34a853, #2a8f4a);
+    color: white;
+}
+
+.data-visualization {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+    margin-top: 20px;
+}
+
+/* Original Color Preservation */
+.options-group {
+    background: #f5f9ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+    margin: 15px 0;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jstat@latest/dist/jstat.min.js"></script>
+<script>
+// Comprehensive Statistical Functions
+const stats = {
+    parseInput(input) {
+        return input.split(/[,\s;]+/).map(x => {
+            const num = parseFloat(x.trim());
+            return isNaN(num) ? null : num;
+        }).filter(x => x !== null).sort((a, b) => a - b);
+    },
+
+    calculateAll(numbers) {
+        const count = numbers.length;
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        const mean = sum / count;
+        const sorted = [...numbers].sort((a, b) => a - b);
+        
+        // Spread Metrics
+        const variance = numbers.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / count;
+        const stdDev = Math.sqrt(variance);
+        const range = sorted[count - 1] - sorted[0];
+        
+        // Distribution Metrics
+        const skewness = this.calculateSkewness(numbers, mean, stdDev);
+        const kurtosis = this.calculateKurtosis(numbers, mean, stdDev);
+        
+        // Quartiles & Outliers
+        const quartiles = this.calculateQuartiles(sorted);
+        const iqr = quartiles.q3 - quartiles.q1;
+        const outliers = this.findOutliers(sorted, quartiles.q1, quartiles.q3);
+        
+        // Statistical Testing
+        const confidence = parseFloat(document.getElementById('confidenceLevel').value);
+        const ci = this.calculateCI(mean, stdDev, count, confidence);
+        
+        return {
+            count, sum, mean, sorted, variance, stdDev, range,
+            skewness, kurtosis, quartiles, iqr, outliers, ci
+        };
+    },
+
+    calculateSkewness(numbers, mean, stdDev) {
+        const n = numbers.length;
+        const cubedDeviations = numbers.reduce((acc, n) => 
+            acc + Math.pow(n - mean, 3), 0);
+        return (n * cubedDeviations) / ((n - 1) * (n - 2) * Math.pow(stdDev, 3));
+    },
+
+    calculateKurtosis(numbers, mean, stdDev) {
+        const n = numbers.length;
+        const fourthDeviations = numbers.reduce((acc, n) => 
+            acc + Math.pow(n - mean, 4), 0);
+        return (n * (n + 1) * fourthDeviations) / 
+            ((n - 1) * (n - 2) * (n - 3) * Math.pow(stdDev, 4)) - 
+            (3 * Math.pow(n - 1, 2) / ((n - 2) * (n - 3)));
+    },
+
+    calculateQuartiles(sorted) {
+        const n = sorted.length;
+        const q1 = this.quantile(sorted, 0.25);
+        const median = this.quantile(sorted, 0.5);
+        const q3 = this.quantile(sorted, 0.75);
+        return { q1, median, q3 };
+    },
+
+    quantile(sorted, p) {
+        const pos = (sorted.length - 1) * p;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+    },
+
+    findOutliers(sorted, q1, q3) {
+        const iqr = q3 - q1;
+        const lower = q1 - 1.5 * iqr;
+        const upper = q3 + 1.5 * iqr;
+        return sorted.filter(n => n < lower || n > upper);
+    },
+
+    calculateCI(mean, stdDev, n, confidence) {
+        const z = { 0.90: 1.645, 0.95: 1.96, 0.99: 2.576 }[confidence];
+        const margin = z * stdDev / Math.sqrt(n);
+        return { lower: mean - margin, upper: mean + margin };
+    }
+};
+
+// UI Update Functions
+function updateUI(results) {
+    // Basic Stats
+    document.getElementById('countResult').textContent = results.count;
+    document.getElementById('sumResult').textContent = results.sum.toFixed(4);
+    document.getElementById('meanResult').textContent = results.mean.toFixed(4);
+    document.getElementById('medianResult').textContent = results.quartiles.median.toFixed(4);
+    
+    // Spread
+    document.getElementById('rangeResult').textContent = results.range.toFixed(4);
+    document.getElementById('varianceResult').textContent = results.variance.toFixed(4);
+    document.getElementById('stdDevResult').textContent = results.stdDev.toFixed(4);
+    document.getElementById('iqrResult').textContent = (results.quartiles.q3 - results.quartiles.q1).toFixed(4);
+    
+    // Distribution
+    document.getElementById('skewnessResult').textContent = results.skewness.toFixed(4);
+    document.getElementById('kurtosisResult').textContent = results.kurtosis.toFixed(4);
+    document.getElementById('quartileResult').textContent = 
+        `Q1: ${results.quartiles.q1.toFixed(4)} | Q3: ${results.quartiles.q3.toFixed(4)}`;
+    
+    // Confidence & Testing
+    document.getElementById('ciResult').textContent = 
+        `${results.ci.lower.toFixed(4)} - ${results.ci.upper.toFixed(4)}`;
+    
+    // Outliers
+    document.getElementById('outlierResult').textContent = 
+        results.outliers.length > 0 ? results.outliers.join(', ') : 'None';
+}
+
+// Initialize Chart
+let dataChart = null;
+function updateChart(numbers) {
+    const ctx = document.getElementById('dataChart').getContext('2d');
+    if (dataChart) dataChart.destroy();
+    
+    dataChart = new Chart(ctx, {
+        type: 'histogram',
+        data: {
+            labels: numbers,
+            datasets: [{
+                label: 'Frequency',
+                backgroundColor: '#4a90e2',
+                borderColor: '#267cd6',
+                data: numbers
+            }]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: 'Values' } },
+                y: { title: { display: true, text: 'Frequency' }, beginAtZero: true }
+            }
+        }
+    });
+}
+
+function calculateAllStats() {
+    const input = document.getElementById('dataInput').value;
+    const numbers = stats.parseInput(input);
+    
+    if (numbers.length < 2) {
+        alert('Please enter at least 2 numbers');
+        return;
+    }
+    
+    const results = stats.calculateAll(numbers);
+    updateUI(results);
+    updateChart(numbers);
+}
+
+function clearAll() {
+    document.getElementById('dataInput').value = '';
+    document.querySelectorAll('.stat-item span:last-child').forEach(el => 
+        el.textContent = '-'
+    );
+    if (dataChart) dataChart.destroy();
+}
+
+function loadSampleData() {
+    document.getElementById('dataInput').value = 
+        `15, 18, 22, 22, 24, 25, 25, 25, 28, 30, 35, 42`;
+    calculateAllStats();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baby Name Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f7ff;
+      padding: 3cm 20px 50px;
+      text-align: center;
+    }
+    h1 {
+      color: #0077cc;
+      margin-bottom: 10px;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      margin: 5px;
+      background: #2C5F8B;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .tab-btn.active {
+      background: #0077cc;
+      color: white;
+    }
+    .tab-content {
+      display: none;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .tab-content.active {
+      display: block;
+    }
+    select, input[type="date"], button {
+      margin: 10px;
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #0077cc;
+      color: white;
+      border: none;
+    }
+    .result-box {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+    .zodiac-img {
+      width: 80px;
+      margin: 10px auto;
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+
+  <h1>Baby Name Generator</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">Zodiac-Based Names</button>
+    <button class="tab-btn" onclick="switchTab(1)">Find Zodiac from DOB</button>
+    <button class="tab-btn" onclick="switchTab(2)">Indian Regional Names</button>
+    <button class="tab-btn" onclick="switchTab(3)">Nakshatra-Based Names</button>
+  </div>
+
+  <!-- Zodiac Names Tab -->
+  <div class="tab-content active">
+    <select id="zodiac">
+      <option value="">--Select Zodiac--</option>
+      <option value="Aries">Aries</option>
+      <option value="Taurus">Taurus</option>
+      <option value="Gemini">Gemini</option>
+      <option value="Cancer">Cancer</option>
+      <option value="Leo">Leo</option>
+      <option value="Virgo">Virgo</option>
+      <option value="Libra">Libra</option>
+      <option value="Scorpio">Scorpio</option>
+      <option value="Sagittarius">Sagittarius</option>
+      <option value="Capricorn">Capricorn</option>
+      <option value="Aquarius">Aquarius</option>
+      <option value="Pisces">Pisces</option>
+    </select>
+    <button onclick="generateZodiacName()">Generate Name</button>
+    <div class="result-box" id="zodiacResult"></div>
+  </div>
+
+  <!-- Zodiac From DOB Tab -->
+  <div class="tab-content">
+    <label>Select Date of Birth:</label><br>
+    <input type="date" id="dob" />
+    <button onclick="getZodiacFromDOB()">Find Zodiac</button>
+    <div class="result-box" id="dobResult"></div>
+  </div>
+
+  <!-- Indian Names Tab -->
+  <div class="tab-content">
+    <select id="region">
+      <option value="">--Select Region--</option>
+      <option value="North">North Indian</option>
+      <option value="South">South Indian</option>
+      <option value="East">East Indian</option>
+      <option value="West">West Indian</option>
+    </select>
+    <select id="genderRegion">
+      <option value="">--Gender--</option>
+      <option value="boy">Boy</option>
+      <option value="girl">Girl</option>
+    </select>
+    <button onclick="generateRegionalName()">Generate Name</button>
+    <div class="result-box" id="indianResult"></div>
+  </div>
+
+  <!-- Nakshatra Tab -->
+  <div class="tab-content">
+    <select id="nakshatra">
+      <option value="">--Select Nakshatra--</option>
+      <option value="Ashwini">Ashwini</option>
+      <option value="Bharani">Bharani</option>
+      <option value="Krittika">Krittika</option>
+      <option value="Rohini">Rohini</option>
+    </select>
+    <select id="genderNak">
+      <option value="">--Gender--</option>
+      <option value="boy">Boy</option>
+      <option value="girl">Girl</option>
+    </select>
+    <button onclick="generateNakshatraName()">Generate Name</button>
+    <div class="result-box" id="nakshatraResult"></div>
+  </div>
+
+  <script>
+    const zodiacNames = {
+      Aries: { names: ["Aarav", "Aanya"], traits: "Bold and ambitious", img: "https://upload.wikimedia.org/wikipedia/commons/5/5e/Aries.svg" },
+      Taurus: { names: ["Tanish", "Tara"], traits: "Reliable and patient", img: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Taurus.svg" },
+      Gemini: { names: ["Girish", "Gita"], traits: "Curious and adaptable", img: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Gemini.svg" },
+      Cancer: { names: ["Chirag", "Chhavi"], traits: "Intuitive and caring", img: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cancer.svg" },
+      // Add remaining signs similarly...
+    };
+
+    const regionalNames = {
+      North: { boy: ["Raj", "Aryan"], girl: ["Rani", "Priya"] },
+      South: { boy: ["Karthik", "Arun"], girl: ["Divya", "Meena"] },
+      East: { boy: ["Rohit", "Anupam"], girl: ["Ankita", "Neha"] },
+      West: { boy: ["Jay", "Nikhil"], girl: ["Pooja", "Krupa"] },
+    };
+
+    const nakshatraNames = {
+      Ashwini: { boy: ["Ashwin", "Aditya"], girl: ["Asha", "Anita"] },
+      Bharani: { boy: ["Bhavin", "Bharat"], girl: ["Bhavya", "Bhairavi"] },
+      Krittika: { boy: ["Krishna", "Kartik"], girl: ["Kritika", "Kiran"] },
+      Rohini: { boy: ["Rohan", "Rajiv"], girl: ["Rohini", "Ritika"] },
+    };
+
+    function switchTab(index) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const btns = document.querySelectorAll('.tab-btn');
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle('active', i === index);
+        btns[i].classList.toggle('active', i === index);
+      });
+    }
+
+    function generateZodiacName() {
+      const zodiac = document.getElementById("zodiac").value;
+      const result = document.getElementById("zodiacResult");
+      if (zodiac && zodiacNames[zodiac]) {
+        const { names, traits, img } = zodiacNames[zodiac];
+        const name = names[Math.floor(Math.random() * names.length)];
+        result.innerHTML = `<strong>Name:</strong> ${name}<br>
+          <strong>Traits:</strong> ${traits}<br>
+          <img src="${img}" class="zodiac-img" alt="${zodiac}" />`;
+      } else {
+        result.innerHTML = "Please select a zodiac sign.";
+      }
+    }
+
+    function getZodiacFromDOB() {
+      const dob = new Date(document.getElementById("dob").value);
+      const month = dob.getMonth() + 1;
+      const day = dob.getDate();
+      let zodiac = "";
+
+      if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) zodiac = "Aries";
+      else if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) zodiac = "Taurus";
+      else if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) zodiac = "Gemini";
+      else if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) zodiac = "Cancer";
+      else if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) zodiac = "Leo";
+      else if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) zodiac = "Virgo";
+      else if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) zodiac = "Libra";
+      else if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) zodiac = "Scorpio";
+      else if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) zodiac = "Sagittarius";
+      else if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) zodiac = "Capricorn";
+      else if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) zodiac = "Aquarius";
+      else if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) zodiac = "Pisces";
+
+      document.getElementById("dobResult").innerText = zodiac ? `Zodiac Sign: ${zodiac}` : "Invalid Date.";
+    }
+
+    function generateRegionalName() {
+      const region = document.getElementById("region").value;
+      const gender = document.getElementById("genderRegion").value;
+      const result = document.getElementById("indianResult");
+      if (region && gender && regionalNames[region][gender]) {
+        const names = regionalNames[region][gender];
+        const name = names[Math.floor(Math.random() * names.length)];
+        result.innerText = `Suggested Name: ${name}`;
+      } else {
+        result.innerText = "Please select both region and gender.";
+      }
+    }
+
+    function generateNakshatraName() {
+      const nak = document.getElementById("nakshatra").value;
+      const gender = document.getElementById("genderNak").value;
+      const result = document.getElementById("nakshatraResult");
+      if (nak && gender && nakshatraNames[nak][gender]) {
+        const names = nakshatraNames[nak][gender];
+        const name = names[Math.floor(Math.random() * names.length)];
+        result.innerText = `Suggested Name: ${name}`;
+      } else {
+        result.innerText = "Please select Nakshatra and gender.";
+      }
+    }
+  </script>
+</body>
+</html>

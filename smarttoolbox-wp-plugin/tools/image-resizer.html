@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eaf6ff;
+      padding: 3cm 20px 40px;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      background: #ffffff;
+      padding: 20px;
+      margin: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #007acc;
+      margin-bottom: 20px;
+    }
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input[type="file"] {
+      margin: 10px 0;
+    }
+    button {
+      width: 100%;
+      background-color: #007acc;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #preview {
+      margin-top: 20px;
+      text-align: center;
+    }
+    #preview img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Image Resizer</h1>
+    <input type="file" id="imageInput" accept="image/*" />
+    <input type="number" id="widthInput" placeholder="New Width (px)" />
+    <input type="number" id="heightInput" placeholder="New Height (px)" />
+    <select id="formatSelect">
+      <option value="image/jpeg">JPEG</option>
+      <option value="image/png">PNG</option>
+      <option value="image/webp">WEBP</option>
+    </select>
+    <button onclick="resizeImage()">Resize & Download</button>
+    <div id="preview"></div>
+  </div>
+
+  <script>
+    function resizeImage() {
+      const file = document.getElementById('imageInput').files[0];
+      const width = parseInt(document.getElementById('widthInput').value);
+      const height = parseInt(document.getElementById('heightInput').value);
+      const format = document.getElementById('formatSelect').value;
+
+      if (!file || !width || !height) {
+        alert('Please provide all inputs.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(function (blob) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'resized-image.' + format.split('/')[1];
+            a.click();
+
+            document.getElementById('preview').innerHTML = '<h3>Preview:</h3><img src="' + url + '" />';
+          }, format);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

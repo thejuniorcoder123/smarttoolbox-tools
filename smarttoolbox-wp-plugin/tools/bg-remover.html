@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Background Remover</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e6f7ff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #b3e0ff;
+      padding: 1em;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #003d66;
+    }
+    main {
+      padding: 2em;
+    }
+    .upload-section {
+      background: white;
+      padding: 2em;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="file"], input[type="color"] {
+      margin: 1em 0;
+    }
+    canvas, img {
+      max-width: 100%;
+      margin-top: 1em;
+    }
+    .button {
+      background: #3399ff;
+      color: white;
+      padding: 0.5em 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .button:hover {
+      background: #007acc;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <header>Image Background Remover</header>
+  <main>
+    <div class="upload-section">
+      <p>Select an image to remove its background automatically:</p>
+      <input type="file" id="imageInput" accept="image/*" />
+      <br />
+      <label for="bgColor">Or replace background with a color:</label>
+      <input type="color" id="bgColor" value="#ffffff" />
+      <br />
+      <label for="bgImage">Or upload a background image:</label>
+      <input type="file" id="bgImage" accept="image/*" />
+      <br />
+      <button class="button" onclick="removeBackground()">Remove Background</button>
+      <div>
+        <canvas id="canvas"></canvas>
+      </div>
+      <a id="downloadLink" style="display:none;" class="button" download="modified.png">Download Image</a>
+    </div>
+  </main>
+
+  <script>
+    function removeBackground() {
+      const input = document.getElementById('imageInput');
+      const bgColorInput = document.getElementById('bgColor');
+      const bgImageInput = document.getElementById('bgImage');
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const file = input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          canvas.width = img.width;
+          canvas.height = img.height;
+
+          ctx.drawImage(img, 0, 0);
+
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
+
+          const samples = [];
+          const w = canvas.width, h = canvas.height;
+          const edges = [0, w-1, w*(h-1), w*h-1, Math.floor(w/2), w*Math.floor(h/2)];
+          edges.forEach(i => {
+            const j = i * 4;
+            samples.push([data[j], data[j+1], data[j+2]]);
+          });
+
+          function isSimilar(r, g, b) {
+            return samples.some(([sr, sg, sb]) => {
+              const diff = Math.sqrt((r - sr)**2 + (g - sg)**2 + (b - sb)**2);
+              return diff < 25;
+            });
+          }
+
+          // Optional background image logic
+          const bgImgFile = bgImageInput.files[0];
+          if (bgImgFile) {
+            const bgReader = new FileReader();
+            bgReader.onload = function(ev) {
+              const bgImg = new Image();
+              bgImg.onload = function() {
+                const bgCanvas = document.createElement('canvas');
+                bgCanvas.width = canvas.width;
+                bgCanvas.height = canvas.height;
+                const bgCtx = bgCanvas.getContext('2d');
+                bgCtx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
+                const bgData = bgCtx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+                for (let i = 0; i < data.length; i += 4) {
+                  const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+                  if (a > 0 && isSimilar(r, g, b)) {
+                    data[i] = bgData[i];
+                    data[i+1] = bgData[i+1];
+                    data[i+2] = bgData[i+2];
+                    data[i+3] = 255;
+                  }
+                }
+                ctx.putImageData(imageData, 0, 0);
+                showDownload();
+              }
+              bgImg.src = ev.target.result;
+            };
+            bgReader.readAsDataURL(bgImgFile);
+          } else {
+            // Fill with background color if no image
+            const [rC, gC, bC] = hexToRgb(bgColorInput.value);
+            for (let i = 0; i < data.length; i += 4) {
+              const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+              if (a > 0 && isSimilar(r, g, b)) {
+                data[i] = rC;
+                data[i+1] = gC;
+                data[i+2] = bC;
+                data[i+3] = 255;
+              }
+            }
+            ctx.putImageData(imageData, 0, 0);
+            showDownload();
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function hexToRgb(hex) {
+      const bigint = parseInt(hex.slice(1), 16);
+      return [(bigint >> 16) & 255, (bigint >> 8) & 255, bigint & 255];
+    }
+
+    function showDownload() {
+      const downloadLink = document.getElementById('downloadLink');
+      const canvas = document.getElementById('canvas');
+      downloadLink.href = canvas.toDataURL('image/png');
+      downloadLink.style.display = 'inline-block';
+    }
+  </script>
+</body>
+</html>

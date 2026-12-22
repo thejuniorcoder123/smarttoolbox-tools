@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image to Text Converter</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="tool-container">
+  <h1>Image to Text Converter</h1>
+  <p style="text-align:center; margin-top: 10px;">Extract text from images using OCR</p>
+
+  <input type="file" id="imageInput" accept="image/*"><br>
+  <button onclick="extractText()">Convert to Text</button>
+
+  <canvas id="previewCanvas" style="display:none;"></canvas>
+
+  <h3 style="margin-top: 20px;">Extracted Text:</h3>
+  <textarea id="outputText" rows="10" readonly placeholder="Your extracted text will appear here..."></textarea>
+</div>
+
+<style>
+.tool-container {
+  max-width: 500px;
+  margin: 3cm auto 40px;
+  padding: 25px;
+  background-color: #e6f4ff;
+  border: 2px solid #cce6ff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+.tool-container h1 {
+  margin-bottom: 0.5rem;
+  color: #0077cc;
+}
+label {
+  display: block;
+  margin: 15px 0 5px;
+  color: #004466;
+  font-weight: 600;
+}
+input[type="file"] {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  margin-top: 10px;
+  font-size: 1rem;
+  resize: vertical;
+}
+button {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #007acc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #005fa3;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+<script>
+function extractText() {
+  const fileInput = document.getElementById('imageInput');
+  const outputText = document.getElementById('outputText');
+
+  if (!fileInput.files.length) {
+    alert("Please upload an image first.");
+    return;
+  }
+
+  const image = fileInput.files[0];
+  outputText.value = "Extracting text... Please wait.";
+
+  Tesseract.recognize(image, 'eng', {
+    logger: m => console.log(m)
+  }).then(({ data: { text } }) => {
+    outputText.value = text.trim() || "No readable text found.";
+  }).catch(err => {
+    console.error(err);
+    outputText.value = "Failed to extract text. Please try another image.";
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word to PDF Converter</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="container">
+  <h1>Word to PDF Converter</h1>
+  <p class="subheading">Paste Word content or write text below to generate a PDF</p>
+  <div class="tool-box">
+    <textarea id="wordInput" placeholder="Paste your Word content here..."></textarea>
+    <button onclick="convertToPDF()">Convert to PDF</button>
+  </div>
+</div>
+
+<style>
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #e6f3ff;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+h1 {
+  color: #007acc;
+  margin-bottom: 10px;
+}
+.subheading {
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+textarea {
+  width: 100%;
+  height: 300px;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+  margin-bottom: 15px;
+}
+button {
+  background: #007acc;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background: #005f99;
+}
+</style>
+
+<!-- jsPDF Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+async function convertToPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const content = document.getElementById("wordInput").value;
+
+  if (!content.trim()) {
+    alert("Please enter or paste some text.");
+    return;
+  }
+
+  const lines = doc.splitTextToSize(content, 180); // wrap text
+  doc.text(lines, 15, 20);
+  doc.save("converted.pdf");
+}
+</script>
+
+</body>
+</html>

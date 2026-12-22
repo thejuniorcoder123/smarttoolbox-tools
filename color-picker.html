@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elementor Color Picker</title>
+  
+  <script src="../nav.js"></script>
+</head>
+<body>
+<div class="converter-container">
+    <h2>Elementor Color Picker</h2>
+    
+    <div class="converter-body">
+        <div class="color-preview" id="colorPreview">
+            <div class="selected-color" id="selectedColor"></div>
+            <div class="color-info">
+                <span id="hexCode">#FFFFFF</span>
+                <button class="copy-btn" onclick="copyHexCode()">Copy</button>
+            </div>
+        </div>
+
+        <div class="color-palette">
+            <div class="color-swatch" style="background: #4a90e2" data-hex="#4a90e2"></div>
+            <div class="color-swatch" style="background: #34a853" data-hex="#34a853"></div>
+            <div class="color-swatch" style="background: #e24a4a" data-hex="#e24a4a"></div>
+            <div class="color-swatch" style="background: #f5a623" data-hex="#f5a623"></div>
+            <div class="color-swatch" style="background: #9013fe" data-hex="#9013fe"></div>
+            <div class="color-swatch" style="background: #50e3c2" data-hex="#50e3c2"></div>
+            <div class="color-swatch" style="background: #2c5f8b" data-hex="#2c5f8b"></div>
+            <div class="color-swatch" style="background: #7f8c8d" data-hex="#7f8c8d"></div>
+            <input type="color" id="customColor" class="color-input">
+        </div>
+
+        <div class="color-controls">
+            <div class="color-slider">
+                <label>Red</label>
+                <input type="range" min="0" max="255" value="255" id="redSlider">
+            </div>
+            <div class="color-slider">
+                <label>Green</label>
+                <input type="range" min="0" max="255" value="255" id="greenSlider">
+            </div>
+            <div class="color-slider">
+                <label>Blue</label>
+                <input type="range" min="0" max="255" value="255" id="blueSlider">
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Maintain original theme */
+.converter-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #f0f8ff, #e6f2ff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #cce0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+.color-preview {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+.selected-color {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    border: 2px solid #cce0ff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.color-info {
+    flex: 1;
+}
+
+#hexCode {
+    display: block;
+    font-size: 20px;
+    color: #2c5f8b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.copy-btn {
+    background: linear-gradient(135deg, #4a90e2, #267cd6);
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.color-palette {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.color-swatch {
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid #cce0ff;
+    transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.05);
+}
+
+.color-input {
+    width: 100%;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+}
+
+.color-controls {
+    background: #f5f9ff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #cce0ff;
+}
+
+.color-slider {
+    margin: 15px 0;
+}
+
+.color-slider label {
+    display: block;
+    color: #2c5f8b;
+    margin-bottom: 5px;
+}
+
+.color-slider input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: #cce0ff;
+    border-radius: 3px;
+    outline: none;
+}
+
+.color-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #4a90e2;
+    border-radius: 50%;
+    cursor: pointer;
+}
+</style>
+
+<script>
+// Color Conversion Functions
+function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(x => {
+        const hex = x.toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+    }).join('');
+}
+
+// Update Color Display
+function updateColor(r, g, b) {
+    const hex = rgbToHex(r, g, b);
+    document.getElementById('selectedColor').style.backgroundColor = hex;
+    document.getElementById('hexCode').textContent = hex.toUpperCase();
+}
+
+// Slider Events
+document.querySelectorAll('input[type="range"]').forEach(slider => {
+    slider.addEventListener('input', () => {
+        const r = parseInt(document.getElementById('redSlider').value);
+        const g = parseInt(document.getElementById('greenSlider').value);
+        const b = parseInt(document.getElementById('blueSlider').value);
+        updateColor(r, g, b);
+    });
+});
+
+// Color Swatch Click
+document.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => {
+        const hex = swatch.dataset.hex;
+        document.getElementById('hexCode').textContent = hex.toUpperCase();
+        document.getElementById('selectedColor').style.backgroundColor = hex;
+        
+        // Convert hex to RGB and update sliders
+        const r = parseInt(hex.substr(1,2), 16);
+        const g = parseInt(hex.substr(3,2), 16);
+        const b = parseInt(hex.substr(5,2), 16);
+        
+        document.getElementById('redSlider').value = r;
+        document.getElementById('greenSlider').value = g;
+        document.getElementById('blueSlider').value = b;
+    });
+});
+
+// Custom Color Picker
+document.getElementById('customColor').addEventListener('input', (e) => {
+    const hex = e.target.value;
+    document.getElementById('selectedColor').style.backgroundColor = hex;
+    document.getElementById('hexCode').textContent = hex.toUpperCase();
+    
+    // Update sliders
+    const r = parseInt(hex.substr(1,2), 16);
+    const g = parseInt(hex.substr(3,2), 16);
+    const b = parseInt(hex.substr(5,2), 16);
+    
+    document.getElementById('redSlider').value = r;
+    document.getElementById('greenSlider').value = g;
+    document.getElementById('blueSlider').value = b;
+});
+
+// Copy Function
+function copyHexCode() {
+    const hex = document.getElementById('hexCode').textContent;
+    navigator.clipboard.writeText(hex).then(() => {
+        alert('Color code copied to clipboard!');
+    });
+}
+
+// Initialize with white color
+updateColor(255, 255, 255);
+</script>
+</body>
+</html>

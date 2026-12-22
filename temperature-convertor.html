@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f4fa;
+      color: #333;
+    }
+
+    header, footer {
+      background-color: #2c7be5;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .tool-container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .tool-container h2 {
+      text-align: center;
+      color: #2c7be5;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2c7be5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #1a5fc2;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2c7be5;
+    }
+
+    @media (max-width: 540px) {
+      .tool-container {
+        margin: 20px;
+      }
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Temperature Unit Converter</h1>
+  </header>
+
+  <div class="tool-container">
+    <h2>Convert Temperature</h2>
+
+    <div class="input-group">
+      <label for="tempValue">Enter Temperature</label>
+      <input type="number" id="tempValue" placeholder="Enter value..." />
+    </div>
+
+    <div class="input-group">
+      <label for="fromUnit">From Unit</label>
+      <select id="fromUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="toUnit">To Unit</label>
+      <select id="toUnit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+    </div>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <div id="result" class="result">Result will appear here</div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Temperature Tools</p>
+  </footer>
+
+  <script>
+    function convertTemp() {
+      const value = parseFloat(document.getElementById('tempValue').value);
+      const from = document.getElementById('fromUnit').value;
+      const to = document.getElementById('toUnit').value;
+      let result = null;
+
+      if (isNaN(value)) {
+        document.getElementById('result').innerText = "Please enter a valid number";
+        return;
+      }
+
+      if (from === to) {
+        result = value;
+      } else if (from === 'C') {
+        result = (to === 'F') ? (value * 9/5 + 32) :
+                 (to === 'K') ? (value + 273.15) : null;
+      } else if (from === 'F') {
+        result = (to === 'C') ? ((value - 32) * 5/9) :
+                 (to === 'K') ? ((value - 32) * 5/9 + 273.15) : null;
+      } else if (from === 'K') {
+        result = (to === 'C') ? (value - 273.15) :
+                 (to === 'F') ? ((value - 273.15) * 9/5 + 32) : null;
+      }
+
+      if (result !== null) {
+        document.getElementById('result').innerText = `${value}°${from} = ${result.toFixed(2)}°${to}`;
+      } else {
+        document.getElementById('result').innerText = "Conversion not supported.";
+      }
+    }
+  </script>
+</body>
+</html>

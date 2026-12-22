@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Metadata Editor</title>
+  
+  <script src="nav.js"></script>
+</head>
+<body>
+<div class="tool-container">
+  <h1>Image Metadata Editor</h1>
+  <p style="text-align:center; margin-top: 10px; font-size: 16px;">Upload a JPEG to view or edit its metadata</p>
+  <input type="file" id="imageInput" accept="image/jpeg" />
+  <div id="metaForm">
+    <input type="text" id="description" placeholder="Description"><br>
+    <input type="text" id="author" placeholder="Author"><br>
+    <input type="text" id="make" placeholder="Camera Make"><br>
+    <input type="text" id="model" placeholder="Camera Model"><br>
+    <input type="text" id="iso" placeholder="ISO"><br>
+    <input type="text" id="datetime" placeholder="Date/Time"><br>
+    <input type="text" id="latitude" placeholder="GPS Latitude"><br>
+    <input type="text" id="longitude" placeholder="GPS Longitude"><br>
+    <button id="downloadBtn">Download Edited Image</button>
+  </div>
+  <p id="metaMessage">No metadata found in this image.</p>
+</div>
+
+<style>
+.tool-container {
+  max-width: 700px;
+  margin: 3cm auto 2rem;
+  padding: 30px;
+  background-color: #e6f3ff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.tool-container h1 {
+  color: #007acc;
+  margin-bottom: 10px;
+}
+#metaForm {
+  margin-top: 20px;
+  display: none;
+}
+#metaForm input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+#metaForm button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#metaForm button:hover {
+  background-color: #005fa3;
+}
+#metaMessage {
+  margin-top: 20px;
+  color: red;
+  font-weight: bold;
+  display: none;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/piexifjs"></script>
+<script>
+document.getElementById("imageInput").addEventListener("change", function () {
+  const file = this.files[0];
+  const reader = new FileReader();
+
+  reader.onload = function () {
+    const base64Image = reader.result;
+    let exif = null;
+    let hasMetadata = false;
+
+    try {
+      exif = piexif.load(base64Image);
+      hasMetadata = Object.keys(exif["0th"]).length > 0 || Object.keys(exif["Exif"]).length > 0;
+    } catch (err) {
+      console.warn("No EXIF found.");
+    }
+
+    if (hasMetadata) {
+      document.getElementById("metaMessage").style.display = "none";
+      document.getElementById("metaForm").style.display = "block";
+
+      const safeGet = (obj, key) => obj && key in obj ? obj[key] : "";
+
+      document.getElementById('description').value = safeGet(exif["0th"], piexif.ImageIFD.ImageDescription);
+      document.getElementById('author').value = safeGet(exif["0th"], piexif.ImageIFD.Artist);
+      document.getElementById('make').value = safeGet(exif["0th"], piexif.ImageIFD.Make);
+      document.getElementById('model').value = safeGet(exif["0th"], piexif.ImageIFD.Model);
+      document.getElementById('iso').value = safeGet(exif["Exif"], piexif.ExifIFD.ISOSpeedRatings);
+      document.getElementById('datetime').value = safeGet(exif["Exif"], piexif.ExifIFD.DateTimeOriginal);
+
+      const gps = exif["GPS"];
+      if (gps && gps[piexif.GPSIFD.GPSLatitude] && gps[piexif.GPSIFD.GPSLongitude]) {
+        const convertToDecimal = (dms, ref) => {
+          let deg = dms[0][0] / dms[0][1];
+          let min = dms[1][0] / dms[1][1];
+          let sec = dms[2][0] / dms[2][1];
+          let sign = (ref === "S" || ref === "W") ? -1 : 1;
+          return sign * (deg + (min / 60) + (sec / 3600));
+        };
+
+        const lat = gps[piexif.GPSIFD.GPSLatitude];
+        const lon = gps[piexif.GPSIFD.GPSLongitude];
+        const latRef = gps[piexif.GPSIFD.GPSLatitudeRef] || "N";
+        const lonRef = gps[piexif.GPSIFD.GPSLongitudeRef] || "E";
+
+        document.getElementById('latitude').value = convertToDecimal(lat, latRef).toFixed(6);
+        document.getElementById('longitude').value = convertToDecimal(lon, lonRef).toFixed(6);
+      }
+
+    } else {
+      document.getElementById("metaForm").style.display = "none";
+      document.getElementById("metaMessage").style.display = "block";
+    }
+
+    window.currentImageBase64 = base64Image;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function () {
+  if (!window.currentImageBase64) return;
+
+  let exifObj = { "0th": {}, "Exif": {}, "GPS": {}, "Interop": {}, "1st": {}, "thumbnail": null };
+
+  exifObj["0th"][piexif.ImageIFD.ImageDescription] = document.getElementById("description").value;
+  exifObj["0th"][piexif.ImageIFD.Artist] = document.getElementById("author").value;
+  exifObj["0th"][piexif.ImageIFD.Make] = document.getElementById("make").value;
+  exifObj["0th"][piexif.ImageIFD.Model] = document.getElementById("model").value;
+  exifObj["Exif"][piexif.ExifIFD.ISOSpeedRatings] = parseInt(document.getElementById("iso").value) || 0;
+  exifObj["Exif"][piexif.ExifIFD.DateTimeOriginal] = document.getElementById("datetime").value;
+
+  const lat = parseFloat(document.getElementById("latitude").value);
+  const lon = parseFloat(document.getElementById("longitude").value);
+  if (!isNaN(lat) && !isNaN(lon)) {
+    const toDMS = (deg) => {
+      deg = Math.abs(deg);
+      const d = Math.floor(deg);
+      const m = Math.floor((deg - d) * 60);
+      const s = ((deg - d - m / 60) * 3600);
+      return [[d,1], [m,1], [Math.round(s * 100),100]];
+    };
+
+    exifObj["GPS"][piexif.GPSIFD.GPSLatitude] = toDMS(lat);
+    exifObj["GPS"][piexif.GPSIFD.GPSLatitudeRef] = lat >= 0 ? "N" : "S";
+    exifObj["GPS"][piexif.GPSIFD.GPSLongitude] = toDMS(lon);
+    exifObj["GPS"][piexif.GPSIFD.GPSLongitudeRef] = lon >= 0 ? "E" : "W";
+  }
+
+  const exifBytes = piexif.dump(exifObj);
+  const newData = piexif.insert(exifBytes, window.currentImageBase64);
+  const a = document.createElement("a");
+  a.href = newData;
+  a.download = "edited-image.jpg";
+  a.click();
+});
+</script>
+
+</body>
+</html>

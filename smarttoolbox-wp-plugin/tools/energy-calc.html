@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Energy Converter & Cost Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      background: #fff;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .result {
+      background: #e9f5e9;
+      padding: 15px;
+      border-left: 4px solid #28a745;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+  </style>
+  <script src="nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Energy Converter & Electricity Cost Calculator</h1>
+
+    <h2>🔁 Energy Unit Converter</h2>
+    <label for="energyInput">Enter Value:</label>
+    <input type="number" id="energyInput" placeholder="Enter energy value" />
+
+    <label for="fromUnit">From Unit:</label>
+    <select id="fromUnit">
+      <option value="joule">Joule (J)</option>
+      <option value="kj">Kilojoule (kJ)</option>
+      <option value="cal">Calorie (cal)</option>
+      <option value="kcal">Kilocalorie (kcal)</option>
+      <option value="kwh">Kilowatt-hour (kWh)</option>
+      <option value="btu">BTU</option>
+      <option value="ev">Electronvolt (eV)</option>
+      <option value="therm">Therm (US)</option>
+    </select>
+
+    <label for="toUnit">To Unit:</label>
+    <select id="toUnit">
+      <option value="joule">Joule (J)</option>
+      <option value="kj">Kilojoule (kJ)</option>
+      <option value="cal">Calorie (cal)</option>
+      <option value="kcal">Kilocalorie (kcal)</option>
+      <option value="kwh">Kilowatt-hour (kWh)</option>
+      <option value="btu">BTU</option>
+      <option value="ev">Electronvolt (eV)</option>
+      <option value="therm">Therm (US)</option>
+    </select>
+
+    <button onclick="convertEnergy()">Convert Energy</button>
+    <div id="energyResult" class="result"></div>
+
+    <h2>💡 Electricity Cost Calculator</h2>
+    <label for="device">Device Name:</label>
+    <input type="text" id="device" placeholder="e.g., Fan, AC, TV" />
+
+    <label for="wattage">Power Rating (Watts):</label>
+    <input type="number" id="wattage" placeholder="e.g., 1200" />
+
+    <label for="hours">Hours Used per Day:</label>
+    <input type="number" id="hours" placeholder="e.g., 5" />
+
+    <label for="days">Number of Days:</label>
+    <input type="number" id="days" placeholder="e.g., 30" />
+
+    <label for="rate">Electricity Rate (₹ per kWh):</label>
+    <input type="number" id="rate" placeholder="e.g., 7.5" />
+
+    <button onclick="calculateCost()">Calculate Cost</button>
+    <div id="costResult" class="result"></div>
+  </div>
+
+  <script>
+    const energyFactors = {
+      joule: 1,
+      kj: 1000,
+      cal: 4.184,
+      kcal: 4184,
+      kwh: 3.6e6,
+      btu: 1055.06,
+      ev: 1.60218e-19,
+      therm: 1.055e8
+    };
+
+    function formatResult(val) {
+      return Number.isInteger(val) ? val : val.toFixed(2);
+    }
+
+    function convertEnergy() {
+      const value = parseFloat(document.getElementById("energyInput").value);
+      const from = document.getElementById("fromUnit").value;
+      const to = document.getElementById("toUnit").value;
+
+      if (isNaN(value)) {
+        document.getElementById("energyResult").innerText = "Please enter a valid number.";
+        return;
+      }
+
+      const inJoules = value * energyFactors[from];
+      const converted = inJoules / energyFactors[to];
+      const result = formatResult(converted);
+
+      document.getElementById("energyResult").innerText = `Converted: ${result} ${to}`;
+    }
+
+    function calculateCost() {
+      const watt = parseFloat(document.getElementById("wattage").value);
+      const hours = parseFloat(document.getElementById("hours").value);
+      const days = parseFloat(document.getElementById("days").value);
+      const rate = parseFloat(document.getElementById("rate").value);
+      const device = document.getElementById("device").value || "Device";
+
+      if ([watt, hours, days, rate].some(v => isNaN(v))) {
+        document.getElementById("costResult").innerText = "Please enter all values correctly.";
+        return;
+      }
+
+      const kWh = (watt * hours * days) / 1000;
+      const cost = kWh * rate;
+
+      document.getElementById("costResult").innerText = 
+        `${device} Usage: ${kWh.toFixed(2)} kWh → ₹${cost.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>

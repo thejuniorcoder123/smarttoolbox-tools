@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text to Image Converter</title>
+  <style>
+.tool-container {
+  max-width: 600px;
+  margin: 3cm auto 40px;
+  padding: 25px;
+  background: #e6f4ff;
+  border-radius: 12px;
+  border: 2px solid #b3e0ff;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+.tool-container h1 {
+  color: #007acc;
+}
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+.inline-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+.inline-controls > div {
+  flex: 1;
+}
+label {
+  display: block;
+  font-weight: 600;
+  color: #00557f;
+}
+input, select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  margin: 10px 6px;
+  padding: 10px 20px;
+  background: #007acc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: #005fa3;
+}
+</style>
+  <script src="nav.js"></script>
+</head>
+<body>
+<div class="tool-container">
+  <h1>Text to Image Converter</h1>
+  <p style="text-align:center; margin-top: 10px;">Turn your styled text into an image</p>
+
+  <textarea id="inputText" rows="5" placeholder="Enter your text..."></textarea>
+
+  <div class="inline-controls">
+    <div>
+      <label>Font Size</label>
+      <input type="number" id="fontSize" value="24">
+    </div>
+    <div>
+      <label>Font Style</label>
+      <select id="fontFamily">
+        <option>Arial</option>
+        <option>Times New Roman</option>
+        <option>Courier New</option>
+        <option>Georgia</option>
+        <option>Verdana</option>
+      </select>
+    </div>
+    <div>
+      <label>Align Center</label>
+      <input type="checkbox" id="textCenter">
+    </div>
+  </div>
+
+  <div class="inline-controls">
+    <div>
+      <label>Text Color</label>
+      <input type="color" id="textColor" value="#000000">
+    </div>
+    <div>
+      <label>Background</label>
+      <input type="color" id="bgColor" value="#ffffff">
+    </div>
+    <div>
+      <label>Transparent BG</label>
+      <input type="checkbox" id="bgTransparent">
+    </div>
+  </div>
+
+  <div class="inline-controls">
+    <div>
+      <label>Stroke</label>
+      <input type="checkbox" id="stroke">
+    </div>
+    <div>
+      <label>Shadow</label>
+      <input type="checkbox" id="shadow">
+    </div>
+    <div>
+      <label>Watermark</label>
+      <input type="text" id="watermark" placeholder="Optional">
+    </div>
+  </div>
+
+  <div>
+    <button onclick="generateImage()">Generate</button>
+    <button onclick="downloadImage('png')">PNG</button>
+    <button onclick="downloadImage('jpeg')">JPEG</button>
+    <button onclick="downloadSVG()">SVG</button>
+  </div>
+
+  <canvas id="textCanvas" style="margin-top: 20px; display:block; max-width:100%;"></canvas>
+</div>
+
+<style>
+.tool-container {
+  max-width: 600px;
+  margin: 3cm auto 40px;
+  padding: 25px;
+  background: #e6f4ff;
+  border-radius: 12px;
+  border: 2px solid #b3e0ff;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+.tool-container h1 {
+  color: #007acc;
+}
+textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+.inline-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0;
+}
+.inline-controls > div {
+  flex: 1;
+}
+label {
+  display: block;
+  font-weight: 600;
+  color: #00557f;
+}
+input, select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+button {
+  margin: 10px 6px;
+  padding: 10px 20px;
+  background: #007acc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: #005fa3;
+}
+</style>
+
+<script>
+function generateImage() {
+  const text = document.getElementById('inputText').value;
+  const fontSize = parseInt(document.getElementById('fontSize').value);
+  const fontFamily = document.getElementById('fontFamily').value;
+  const alignCenter = document.getElementById('textCenter').checked;
+  const textColor = document.getElementById('textColor').value;
+  const bgColor = document.getElementById('bgColor').value;
+  const transparent = document.getElementById('bgTransparent').checked;
+  const watermark = document.getElementById('watermark').value;
+  const stroke = document.getElementById('stroke').checked;
+  const shadow = document.getElementById('shadow').checked;
+
+  const canvas = document.getElementById('textCanvas');
+  const ctx = canvas.getContext('2d');
+  const lines = text.split('\n');
+  const lineHeight = fontSize * 1.4;
+  const padding = 20;
+  const width = 800;
+  const height = lines.length * lineHeight + padding * 2 + (watermark ? 40 : 0);
+
+  canvas.width = width;
+  canvas.height = height;
+
+  if (!transparent) {
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, width, height);
+  } else {
+    ctx.clearRect(0, 0, width, height);
+  }
+
+  ctx.font = `${fontSize}px ${fontFamily}`;
+  ctx.fillStyle = textColor;
+  ctx.textBaseline = 'top';
+
+  if (shadow) {
+    ctx.shadowColor = 'rgba(0,0,0,0.3)';
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+  } else {
+    ctx.shadowColor = 'transparent';
+  }
+
+  lines.forEach((line, index) => {
+    const x = alignCenter ? width / 2 - ctx.measureText(line).width / 2 : padding;
+    const y = padding + index * lineHeight;
+    if (stroke) {
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 1.5;
+      ctx.strokeText(line, x, y);
+    }
+    ctx.fillText(line, x, y);
+  });
+
+  if (watermark) {
+    ctx.font = `16px ${fontFamily}`;
+    ctx.fillStyle = "#555";
+    ctx.textAlign = "right";
+    ctx.fillText(watermark, width - 10, height - 25);
+  }
+}
+
+function downloadImage(format) {
+  const canvas = document.getElementById('textCanvas');
+  const link = document.createElement('a');
+  link.download = `text-image.${format}`;
+  link.href = canvas.toDataURL(`image/${format === 'jpeg' ? 'jpeg' : 'png'}`);
+  link.click();
+}
+
+function downloadSVG() {
+  const text = document.getElementById('inputText').value;
+  const fontSize = document.getElementById('fontSize').value;
+  const fontFamily = document.getElementById('fontFamily').value;
+  const textColor = document.getElementById('textColor').value;
+  const lines = text.split('\n');
+
+  let svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="${lines.length * fontSize * 1.4 + 40}">`;
+  svgContent += ``;
+  lines.forEach((line, i) => {
+    svgContent += `<text x="20" y="${(i + 1) * fontSize * 1.4}">${line}</text>`;
+  });
+  svgContent += `</svg>`;
+
+  const blob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+  const link = document.createElement('a');
+  link.download = "text-image.svg";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+}
+</script>
+
+</body>
+</html>

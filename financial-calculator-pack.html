@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Financial Calculator Pack</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e8f4fc;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #0275d8;
+      margin-bottom: 25px;
+    }
+	label {
+		display: block;
+		font-weight: 500;
+		margin: 15px auto 5px auto;
+		max-width: 700px;
+		}
+
+
+    /* Unified form field style */
+    select, input, button {
+      width: 100%;
+      max-width: 700px;
+      padding: 10px;
+      margin: 10px auto 0 auto;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      display: block;
+      box-sizing: border-box;
+    }
+
+    input[type="number"] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    button {
+      background-color: #0275d8;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #025aa5;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      background: #d9edf7;
+      border-left: 5px solid #0275d8;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+  <script src="../nav.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Financial Calculator Pack</h1>
+
+    <label for="toolSelector">Select a Tool:</label>
+    <select id="toolSelector" onchange="showTool(this.value)">
+      <option value="">-- Select a Financial Tool --</option>
+      <option value="vat">VAT Calculator</option>
+      <option value="salestax">Sales Tax Calculator</option>
+      <option value="gpa">GPA Calculator</option>
+      <option value="savings">Savings Calculator</option>
+      <option value="discount">Discount Calculator</option>
+      <option value="percentage">Percentage Calculator</option>
+      <option value="simple">Simple Interest Calculator</option>
+      <option value="compound">Compound Interest Calculator</option>
+      <option value="emi">Loan EMI Calculator</option>
+      <option value="inflation">Inflation Calculator</option>
+      <option value="breakeven">Break-Even Point Calculator</option>
+    </select>
+
+    <!-- All Calculators Here -->
+    <div id="vat" class="section hidden">
+      <label>Price (Excl. VAT):</label>
+      <input type="number" id="vatPrice" />
+      <label>VAT Rate (%):</label>
+      <input type="number" id="vatRate" />
+      <button onclick="calcVAT()">Calculate VAT</button>
+      <div id="vatResult" class="result"></div>
+    </div>
+
+    <div id="salestax" class="section hidden">
+      <label>Price (Excl. Tax):</label>
+      <input type="number" id="taxPrice" />
+      <label>Tax Rate (%):</label>
+      <input type="number" id="taxRate" />
+      <button onclick="calcSalesTax()">Calculate Tax</button>
+      <div id="salesTaxResult" class="result"></div>
+    </div>
+
+    <div id="gpa" class="section hidden">
+      <label>Total Grade Points:</label>
+      <input type="number" id="gradePoints" />
+      <label>Total Credit Hours:</label>
+      <input type="number" id="creditHours" />
+      <button onclick="calcGPA()">Calculate GPA</button>
+      <div id="gpaResult" class="result"></div>
+    </div>
+
+    <div id="savings" class="section hidden">
+      <label>Monthly Savings:</label>
+      <input type="number" id="monthlySavings" />
+      <label>Annual Interest Rate (%):</label>
+      <input type="number" id="annualRate" />
+      <label>Years:</label>
+      <input type="number" id="yearsSavings" />
+      <button onclick="calcSavings()">Calculate Savings</button>
+      <div id="savingsResult" class="result"></div>
+    </div>
+
+    <div id="discount" class="section hidden">
+      <label>Original Price:</label>
+      <input type="number" id="originalPrice" />
+      <label>Discount (%):</label>
+      <input type="number" id="discountRate" />
+      <button onclick="calcDiscount()">Calculate Discount</button>
+      <div id="discountResult" class="result"></div>
+    </div>
+
+    <div id="percentage" class="section hidden">
+      <label>Part Value:</label>
+      <input type="number" id="partValue" />
+      <label>Total Value:</label>
+      <input type="number" id="totalValue" />
+      <button onclick="calcPercentage()">Calculate Percentage</button>
+      <div id="percentageResult" class="result"></div>
+    </div>
+
+    <div id="simple" class="section hidden">
+      <label>Principal:</label>
+      <input type="number" id="simplePrincipal" />
+      <label>Rate (%):</label>
+      <input type="number" id="simpleRate" />
+      <label>Time (years):</label>
+      <input type="number" id="simpleTime" />
+      <button onclick="calcSimpleInterest()">Calculate Interest</button>
+      <div id="simpleResult" class="result"></div>
+    </div>
+
+    <div id="compound" class="section hidden">
+      <label>Principal:</label>
+      <input type="number" id="compoundPrincipal" />
+      <label>Rate (%):</label>
+      <input type="number" id="compoundRate" />
+      <label>Time (years):</label>
+      <input type="number" id="compoundTime" />
+      <button onclick="calcCompoundInterest()">Calculate Compound Interest</button>
+      <div id="compoundResult" class="result"></div>
+    </div>
+
+    <div id="emi" class="section hidden">
+      <label>Loan Amount:</label>
+      <input type="number" id="loanAmount" />
+      <label>Interest Rate (% per annum):</label>
+      <input type="number" id="loanRate" />
+      <label>Loan Tenure (years):</label>
+      <input type="number" id="loanYears" />
+      <button onclick="calcEMI()">Calculate EMI</button>
+      <div id="emiResult" class="result"></div>
+    </div>
+
+    <div id="inflation" class="section hidden">
+      <label>Amount Today:</label>
+      <input type="number" id="todayAmount" />
+      <label>Annual Inflation Rate (%):</label>
+      <input type="number" id="inflationRate" />
+      <label>Years Ahead:</label>
+      <input type="number" id="inflationYears" />
+      <button onclick="calcInflation()">Calculate Future Value</button>
+      <div id="inflationResult" class="result"></div>
+    </div>
+
+    <div id="breakeven" class="section hidden">
+      <label>Fixed Costs:</label>
+      <input type="number" id="fixedCosts" />
+      <label>Price per Unit:</label>
+      <input type="number" id="pricePerUnit" />
+      <label>Variable Cost per Unit:</label>
+      <input type="number" id="variableCost" />
+      <button onclick="calcBreakEven()">Calculate Break-Even Point</button>
+      <div id="breakevenResult" class="result"></div>
+    </div>
+  </div>
+
+  <script>
+    function showTool(toolId) {
+      document.querySelectorAll('.section').forEach(el => el.classList.add('hidden'));
+      if (toolId) document.getElementById(toolId).classList.remove('hidden');
+    }
+
+    const round = val => Math.round(val * 100) / 100;
+
+    function calcVAT() {
+      const price = +document.getElementById('vatPrice').value;
+      const rate = +document.getElementById('vatRate').value;
+      const vat = round(price * rate / 100);
+      document.getElementById('vatResult').innerText = `VAT Amount = ${vat}, Total = ${price + vat}`;
+    }
+
+    function calcSalesTax() {
+      const price = +document.getElementById('taxPrice').value;
+      const rate = +document.getElementById('taxRate').value;
+      const tax = round(price * rate / 100);
+      document.getElementById('salesTaxResult').innerText = `Sales Tax = ${tax}, Total = ${price + tax}`;
+    }
+
+    function calcGPA() {
+      const gp = +document.getElementById('gradePoints').value;
+      const ch = +document.getElementById('creditHours').value;
+      document.getElementById('gpaResult').innerText = `GPA = ${round(gp / ch)}`;
+    }
+
+    function calcSavings() {
+      const m = +document.getElementById('monthlySavings').value;
+      const r = +document.getElementById('annualRate').value / 100 / 12;
+      const y = +document.getElementById('yearsSavings').value;
+      const n = y * 12;
+      const fv = m * ((Math.pow(1 + r, n) - 1) / r);
+      document.getElementById('savingsResult').innerText = `Future Savings = ${round(fv)}`;
+    }
+
+    function calcDiscount() {
+      const p = +document.getElementById('originalPrice').value;
+      const d = +document.getElementById('discountRate').value;
+      const disc = round(p * d / 100);
+      document.getElementById('discountResult').innerText = `Discount = ${disc}, Final Price = ${p - disc}`;
+    }
+
+    function calcPercentage() {
+      const part = +document.getElementById('partValue').value;
+      const total = +document.getElementById('totalValue').value;
+      document.getElementById('percentageResult').innerText = `${round((part / total) * 100)}%`;
+    }
+
+    function calcSimpleInterest() {
+      const p = +document.getElementById('simplePrincipal').value;
+      const r = +document.getElementById('simpleRate').value;
+      const t = +document.getElementById('simpleTime').value;
+      document.getElementById('simpleResult').innerText = `Simple Interest = ${round((p * r * t) / 100)}`;
+    }
+
+    function calcCompoundInterest() {
+      const p = +document.getElementById('compoundPrincipal').value;
+      const r = +document.getElementById('compoundRate').value / 100;
+      const t = +document.getElementById('compoundTime').value;
+      const ci = round(p * (Math.pow(1 + r, t)) - p);
+      document.getElementById('compoundResult').innerText = `Compound Interest = ${ci}`;
+    }
+
+    function calcEMI() {
+      const P = +document.getElementById('loanAmount').value;
+      const R = +document.getElementById('loanRate').value / 12 / 100;
+      const N = +document.getElementById('loanYears').value * 12;
+      const emi = round(P * R * Math.pow(1 + R, N) / (Math.pow(1 + R, N) - 1));
+      document.getElementById('emiResult').innerText = `Monthly EMI = ${emi}`;
+    }
+
+    function calcInflation() {
+      const A = +document.getElementById('todayAmount').value;
+      const r = +document.getElementById('inflationRate').value / 100;
+      const t = +document.getElementById('inflationYears').value;
+      const fv = round(A * Math.pow(1 + r, t));
+      document.getElementById('inflationResult').innerText = `Future Equivalent = ${fv}`;
+    }
+
+    function calcBreakEven() {
+      const fc = +document.getElementById('fixedCosts').value;
+      const price = +document.getElementById('pricePerUnit').value;
+      const vc = +document.getElementById('variableCost').value;
+      const bep = round(fc / (price - vc));
+      document.getElementById('breakevenResult').innerText = `Break-Even Units = ${bep}`;
+    }
+  </script>
+</body>
+</html>
