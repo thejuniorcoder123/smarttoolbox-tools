@@ -172,7 +172,9 @@
     const rate = parseFloat(document.getElementById('sipRate').value) / 12 / 100;
     const months = parseFloat(document.getElementById('sipYears').value) * 12;
 
-    const futureValue = amount * ((Math.pow(1 + rate, months) - 1) * (1 + rate)) / rate;
+    const futureValue = rate === 0
+      ? amount * months
+      : amount * ((Math.pow(1 + rate, months) - 1) * (1 + rate)) / rate;
     const invested = amount * months;
     const interest = futureValue - invested;
 

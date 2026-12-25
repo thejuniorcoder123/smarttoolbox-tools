@@ -261,15 +261,21 @@
     try {
       var expr = disp.value;
 
+      // DEG mode: wrap trig functions so they convert degrees↔radians internally
       if (isDeg) {
-        // sin(x) → sin(x * PI / 180)
-        expr = expr.replace(/(\bsin\s*\()|(\bcos\s*\()|(\btan\s*\()/g, function(m) {
-          return m.slice(0, -1) + ' * PI / 180)';
-        });
-        // asin(x) → (180 / PI) * asin(x)
-        expr = expr.replace(/(\basin\s*\()|(\bacos\s*\()|(\batan\s*\()/g, function(m) {
-          return '(180 / PI) * ' + m;
-        });
+        sin = function(x) { return Math.sin(x * Math.PI / 180); };
+        cos = function(x) { return Math.cos(x * Math.PI / 180); };
+        tan = function(x) { return Math.tan(x * Math.PI / 180); };
+        asin = function(x) { return Math.asin(x) * 180 / Math.PI; };
+        acos = function(x) { return Math.acos(x) * 180 / Math.PI; };
+        atan = function(x) { return Math.atan(x) * 180 / Math.PI; };
+      } else {
+        sin = Math.sin.bind(Math);
+        cos = Math.cos.bind(Math);
+        tan = Math.tan.bind(Math);
+        asin = Math.asin.bind(Math);
+        acos = Math.acos.bind(Math);
+        atan = Math.atan.bind(Math);
       }
 
       // factorial: n! → factorial(n)

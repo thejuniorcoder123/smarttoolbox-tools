@@ -245,7 +245,7 @@
       const r = +document.getElementById('annualRate').value / 100 / 12;
       const y = +document.getElementById('yearsSavings').value;
       const n = y * 12;
-      const fv = m * ((Math.pow(1 + r, n) - 1) / r);
+      const fv = r === 0 ? m * n : m * ((Math.pow(1 + r, n) - 1) / r);
       document.getElementById('savingsResult').innerText = `Future Savings = ${round(fv)}`;
     }
 

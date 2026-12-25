@@ -3,276 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Universal Physics Unit Converter</title>
+  <title>Date Difference Calculator</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      background: #e0f7ff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      color: #1e293b;
       margin: 0;
-      padding: 20px;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
     }
     .container {
-      max-width: 900px;
-      margin: auto;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-      overflow: hidden;
-    }
-    h1 {
-      margin: 0;
-      padding: 20px;
-      background: #0077b6;
-      color: white;
-      text-align: center;
-    }
-    .accordion-item + .accordion-item {
-      border-top: 1px solid #ddd;
-    }
-    .accordion-header {
-      padding: 15px;
-      background: #f0faff;
-      cursor: pointer;
-      font-weight: bold;
-      color: #0077b6;
-    }
-    .accordion-body {
-      display: none;
-      padding: 20px;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-      font-weight: bold;
-    }
-    input, select, button {
+      max-width: 600px;
       width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px -8px rgba(0,0,0,0.08);
     }
+    h1 { text-align: center; color: #4361ee; margin-bottom: 1.5rem; font-size: 1.75rem; }
+    .input-group { margin-bottom: 1.25rem; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #475569; font-size: 0.95rem; }
+    input[type="date"] {
+      width: 100%; padding: 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 1rem; background: #fff;
+    }
+    input[type="date"]:focus { outline: none; border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67,97,238,0.15); }
     button {
-      background-color: #0077b6;
-      color: white;
-      margin-top: 15px;
-      cursor: pointer;
-      font-size: 16px;
-      border: none;
-      border-radius: 6px;
+      width: 100%; padding: 1rem; background: #4361ee; color: #fff;
+      border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
     }
-    button:hover {
-      background-color: #005f8e;
-    }
-    .result {
-      background: #d4edff;
-      padding: 15px;
-      border-left: 4px solid #0077b6;
-      margin-top: 15px;
-      font-size: 16px;
+    button:hover { background: #3653d2; }
+    button:active { transform: scale(0.98); }
+    .result { margin-top: 1.75rem; padding: 1.25rem; background: #f8fafc;
+      border-radius: 10px; border-left: 4px solid #4361ee; display: none; }
+    .result h2 { margin: 0 0 0.75rem; color: #4361ee; font-size: 1.25rem; }
+    .result-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 1rem; }
+    .result-row strong { color: #1e293b; }
+    .result-row .value { font-weight: 700; color: #4361ee; }
+    .note { margin-top: 1rem; font-size: 0.85rem; color: #64748b; text-align: center; line-height: 1.5; }
+    @media (max-width: 480px) {
+      .container { padding: 1.25rem; }
     }
   </style>
   <script src="../nav.js"></script>
 </head>
 <body>
-
   <div class="container">
-    <h1>Universal Physics Unit Converter</h1>
+    <h1>📅 Date Difference Calculator</h1>
 
-    <!-- List of all domains -->
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('mech')">Mechanics</div>
-      <div class="accordion-body" id="mech"></div>
+    <div class="input-group">
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate" required />
     </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('thermo')">Thermodynamics</div>
-      <div class="accordion-body" id="thermo"></div>
+
+    <div class="input-group">
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate" required />
     </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('electro')">Electromagnetism</div>
-      <div class="accordion-body" id="electro"></div>
+
+    <button onclick="calculateDiff()">Calculate Difference</button>
+
+    <div class="result" id="result">
+      <h2>Result</h2>
+      <div class="result-row"><span>Total Days:</span> <span class="value" id="resDays">–</span></div>
+      <div class="result-row"><span>Total Weeks:</span> <span class="value" id="resWeeks">–</span></div>
+      <div class="result-row"><span>Total Months (approx):</span> <span class="value" id="resMonths">–</span></div>
+      <div class="result-row"><span>Total Years (approx):</span> <span class="value" id="resYears">–</span></div>
     </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('acoust')">Acoustics</div>
-      <div class="accordion-body" id="acoust"></div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('radiation')">Radiation & Nuclear</div>
-      <div class="accordion-body" id="radiation"></div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('quantum')">Quantum & Atomic</div>
-      <div class="accordion-body" id="quantum"></div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('astro')">Astronomy</div>
-      <div class="accordion-body" id="astro"></div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('fluid')">Fluid Dynamics</div>
-      <div class="accordion-body" id="fluid"></div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header" onclick="toggle('solid')">Solid State</div>
-      <div class="accordion-body" id="solid"></div>
-    </div>
+
+    <p class="note">The difference is calculated as end date minus start date. Month and year values are approximate (30.44 days/month, 365.25 days/year).</p>
   </div>
 
   <script>
-    // Shared helper
-    function createConverter(domain, quantities) {
-      const body = document.getElementById(domain);
-      body.innerHTML = `
-        <label>Value:</label><input type="number" id="${domain}-val">
-        <label>Quantity:</label>
-        <select id="${domain}-qty"></select>
-        <label>From:</label><select id="${domain}-from"></select>
-        <label>To:</label><select id="${domain}-to"></select>
-        <button onclick="convert('${domain}')">Convert</button>
-        <div id="${domain}-res" class="result"></div>
-      `;
-      const qty = document.getElementById(`${domain}-qty`);
-      quantities.forEach(q=> qty.add(new Option(q,q)));
-      qty.onchange = ()=> populate(domain);
-      populate(domain);
-    }
+    function calculateDiff() {
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
 
-    function toggle(domain) {
-      const b = document.getElementById(domain);
-      b.style.display = b.style.display==='block'?'none':'block';
-      if (b.innerHTML.trim()==='') init(domain);
-    }
-
-    function format(v){return Number.isInteger(v)?v:v.toFixed(6).replace(/\.?0+$/,'');}
-
-    function convert(domain) {
-      const v = parseFloat(document.getElementById(`${domain}-val`).value);
-      if (isNaN(v)) return document.getElementById(`${domain}-res`).innerText='Enter number';
-      const q = document.getElementById(`${domain}-qty`).value;
-      const f = document.getElementById(`${domain}-from`).value;
-      const t = document.getElementById(`${domain}-to`).value;
-      const def = defs[domain][q];
-      let r;
-      if (def.toBase) { 
-        // special (e.g. temperature)
-        const base = def.toBase[f](v);
-        r = def.fromBase[t](base);
-      } else {
-        r = v * (def[f]/def[t]);
+      if (!start || !end) {
+        alert('Please select both dates.');
+        return;
       }
-      document.getElementById(`${domain}-res`).innerText = `1 ${f} = ${format(r)} ${t}`;
-    }
 
-    function populate(domain) {
-      const q = document.getElementById(`${domain}-qty`).value;
-      const from = document.getElementById(`${domain}-from`);
-      const to   = document.getElementById(`${domain}-to`);
-      from.innerHTML='';to.innerHTML='';
-      const def = defs[domain][q];
-      Object.keys(def.toBase? def.toBase : def).forEach(u=>{
-        from.add(new Option(u,u));
-        to.add(new Option(u,u));
-      });
-    }
+      const startDate = new Date(start + 'T00:00:00');
+      const endDate = new Date(end + 'T00:00:00');
 
-    function init(domain) {
-      switch(domain){
-        case 'mech': createConverter('mech',
-          ['length','mass','time','velocity','acceleration','force']
-        ); break;
-        case 'thermo': createConverter('thermo',
-          ['temperature','energy','pressure']
-        ); break;
-        case 'electro': createConverter('electro',
-          ['electricCurrent','potentialDifference','electricField','magneticField','capacitance']
-        ); break;
-        case 'acoust': createConverter('acoust',
-          ['soundPressure','soundIntensity','decibel']
-        ); break;
-        case 'radiation': createConverter('radiation',
-          ['activity','absorbedDose','equivalentDose','exposure']
-        ); break;
-        case 'quantum': createConverter('quantum',
-          ['energy_eV','PlanckTime','BohrRadius','atomicMassUnit']
-        ); break;
-        case 'astro': createConverter('astro',
-          ['astronomicalUnit','lightYear','parsec','solarMass','earthMass','lunarMass']
-        ); break;
-        case 'fluid': createConverter('fluid',
-          ['viscosity','density','flowRate','reynoldsNumber']
-        ); break;
-        case 'solid': createConverter('solid',
-          ['YoungsModulus','thermalExpansion','electricalConductivity']
-        ); break;
+      if (endDate < startDate) {
+        alert('End date must be on or after the start date.');
+        return;
       }
+
+      const diffMs = endDate - startDate;
+      const diffDays = diffMs / (1000 * 60 * 60 * 24);
+
+      document.getElementById('resDays').textContent   = Math.floor(diffDays).toLocaleString();
+      document.getElementById('resWeeks').textContent  = Math.floor(diffDays / 7).toLocaleString();
+      document.getElementById('resMonths').textContent = (diffDays / 30.44).toFixed(2);
+      document.getElementById('resYears').textContent  = (diffDays / 365.25).toFixed(2);
+
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-
-    // Unit definitions by domain/quantity
-    const defs = {
-      mech: {
-        length: { meter:1,kilometer:1000,centimeter:0.01,millimeter:0.001,inch:0.0254,foot:0.3048,mile:1609.344,yard:0.9144 },
-        mass:   { kilogram:1,gram:0.001,milligram:1e-6,pound:0.453592,ounce:0.0283495,tonne:1000 },
-        time:   { second:1,minute:60,hour:3600,day:86400,week:604800 },
-        velocity:{ meterPerSecond:1,kilometerPerHour:0.277778,milePerHour:0.44704,footPerSecond:0.3048 },
-        acceleration:{ meterPerSecondSquared:1,footPerSecondSquared:0.3048,g:9.80665 },
-        force:  { newton:1,dyne:1e-5,poundForce:4.44822 }
-      },
-      thermo: {
-        temperature:{
-          toBase:{ celsius:v=>v+273.15, fahrenheit:v=>(v-32)*5/9+273.15, kelvin:v=>v },
-          fromBase:{ celsius:v=>v-273.15, fahrenheit:v=>v*9/5-459.67, kelvin:v=>v }
-        },
-        energy: { joule:1,calorie:4.184,kilocalorie:4184, kilojoule:1000, electronVolt:1.60218e-19, btu:1055.06 },
-        pressure:{ pascal:1,bar:1e5,atm:101325,psi:6894.76,torr:133.322 }
-      },
-      electro:{
-        electricCurrent:{ ampere:1,milliampere:0.001,microampere:1e-6 },
-        potentialDifference:{ volt:1,millivolt:0.001,kilovolt:1000 },
-        electricField:{ voltPerMeter:1,kilovoltPerMeter:1000 },
-        magneticField:{ tesla:1,gauss:1e-4,amperePerMeter:1 },
-        capacitance:{ farad:1,microfarad:1e-6,picofarad:1e-12 }
-      },
-      acoust:{
-        soundPressure:{ pascal:1,microbar:0.1 },
-        soundIntensity:{ wattPerSquareMeter:1,milliwattPerSquareCentimeter:0.01 },
-        decibel:{ dB:1 } // ratio scale
-      },
-      radiation:{
-        activity:{ becquerel:1,curie:3.7e10 },
-        absorbedDose:{ gray:1,rad:0.01 },
-        equivalentDose:{ sievert:1,rem:0.01 },
-        exposure:{ coulombPerKg:1,roentgen:2.58e-4 }
-      },
-      quantum:{
-        energy_eV:{ electronVolt:1,joule:1/1.60218e-19 },
-        PlanckTime:{ planckTime:1 }, // base unit
-        BohrRadius:{ bohrRadius:1 }, // base
-        atomicMassUnit:{ amu:1,kilogram:1.660539e-27 }
-      },
-      astro:{
-        astronomicalUnit:{ AU:1, meter:1.4959787e11 },
-        lightYear:{ ly:1, meter:9.4607e15 },
-        parsec:{ pc:1, meter:3.0857e16 },
-        solarMass:{ M_sun:1, kilogram:1.98847e30 },
-        earthMass:{ M_earth:1, kilogram:5.9722e24 },
-        lunarMass:{ M_moon:1, kilogram:7.342e22 }
-      },
-      fluid:{
-        viscosity:{ pascalSecond:1,poise:0.1 },
-        density:{ kilogramPerCubicMeter:1,gramPerCubicCentimeter:1000 },
-        flowRate:{ cubicMeterPerSecond:1,literPerSecond:0.001 },
-        reynoldsNumber:{ dimensionless:1 }
-      },
-      solid:{
-        YoungsModulus:{ pascal:1,gigapascal:1e9 },
-        thermalExpansion:{ perKelvin:1,perCelsius:1 },
-        electricalConductivity:{ siemensPerMeter:1 }
-      }
-    };
-
-    // Initialize first accordion open
-    toggle('mech');
   </script>
 </body>
 </html>
