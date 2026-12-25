@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Disallow non-public dev/test pages
+Disallow: /dev-tools/
+Disallow: /test*
+Disallow: /smarttoolbox-wp-plugin/
+
+# Sitemap
+Sitemap: https://smarttoolbox.example.com/sitemap.xml

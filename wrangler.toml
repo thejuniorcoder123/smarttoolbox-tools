@@ -1,0 +1,6 @@
+name = "smarttoolbox"
+compatibility_date = "2026-12-25"
+pages_build_output_dir = "."
+
+[observability]
+enabled = true

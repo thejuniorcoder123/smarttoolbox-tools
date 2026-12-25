@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects
+# Force HTTPS and canonical www -> non-www (adjust as needed)
+
+# Homepage fallback
+/    /index.html  200
+
+# Catch-all: serve index.html for direct deep links to tool pages that may be bookmarked
+# (Static HTML tool pages exist as real files, so this only acts as a fallback)
+/*   /index.html   200

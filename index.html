@@ -2,551 +2,665 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="SmartToolbox — 60+ free online tools: PDF, calculators, image editors, converters, SEO & more. All 100% free, no signup required.">
-  <title>SmartToolbox - Free Online Tools</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Roboto', sans-serif;
-      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
-      color: var(--dark);
-      line-height: 1.6;
-    }
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="SmartToolbox — 60+ free online tools: PDF tools, calculators, unit converters, image editors, SEO & developer tools. 100% client-side, no signup, no install. Free forever." />
+  <meta name="keywords" content="free online tools, pdf compressor, scientific calculator, currency converter, image resizer, word counter, keyword density, meta tag generator, password generator, seo tools, online converter, developer tools" />
+  <meta name="author" content="SmartToolbox" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#4361ee" />
+  <link rel="canonical" href="https://smarttoolbox.example.com/" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="sitemap" href="/sitemap.xml" />
 
-    /* ── HEADER ── */
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smarttoolbox.example.com/" />
+  <meta property="og:title" content="SmartToolbox — 60+ Free Online Tools" />
+  <meta property="og:description" content="PDF tools, calculators, converters, image editors & SEO tools. 100% free, client-side, no signup required." />
+  <meta property="og:site_name" content="SmartToolbox" />
+  <meta property="og:image" content="https://smarttoolbox.example.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@smarttoolbox" />
+  <meta name="twitter:title" content="SmartToolbox — 60+ Free Online Tools" />
+  <meta name="twitter:description" content="PDF tools, calculators, converters, image editors & SEO tools. 100% free, client-side, no signup required." />
+  <meta name="twitter:image" content="https://smarttoolbox.example.com/og-image.png" />
+
+  <title>SmartToolbox — 60+ Free Online Tools</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3653d2;
+      --secondary: #3f37c9;
+      --accent: #4895ef;
+      --success: #2ecc71;
+      --warning: #f1c40f;
+      --danger: #e74c3c;
+      --dark: #1e293b;
+      --gray: #64748b;
+      --light: #f8fafc;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --max-width: 1200px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.25; }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    img { max-width: 100%; display: block; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+      z-index: 9999;
+    }
+    .skip-link:focus { position: fixed; top: 1rem; left: 1rem; width: auto; height: auto; padding: 0.75rem 1.25rem; background: var(--primary); color: #fff; border-radius: var(--radius); font-weight: 600; box-shadow: var(--shadow-lg); z-index: 10000; }
+
+    /* Layout */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 5rem 0; }
+
+    /* Header / Hero */
     header {
-      background: linear-gradient(to right, #4361ee, #3f37c9);
-      color: #fff;
-      padding: 2.5rem 0;
-      text-align: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--white);
+      padding: 4rem 0 3.5rem;
       position: relative;
       overflow: hidden;
     }
-    header::before {
-      content: '';
-      position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%);
-      transform: rotate(30deg);
+    header::after {
+      content: ''; position: absolute; right: -10%; bottom: -20%;
+      width: 500px; height: 500px; background: rgba(255,255,255,0.1);
+      border-radius: 50%; filter: blur(40px); pointer-events: none;
     }
-    header .h-inner { position: relative; z-index: 2; }
+    .hero { position: relative; z-index: 2; text-align: center; max-width: 700px; margin: 0 auto; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.15); color: #fff;
+      padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.9rem;
+      font-weight: 600; margin-bottom: 1.25rem; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .badge i { font-size: 1rem; }
     header h1 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 3.2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
+      margin-bottom: 1rem; letter-spacing: -0.5px;
     }
     header p {
-      font-size: 1.2rem;
-      max-width: 650px;
-      margin: 0 auto 1rem;
-      opacity: 0.92;
+      font-size: clamp(1rem, 2vw, 1.25rem); opacity: 0.95;
+      margin-bottom: 1.75rem; line-height: 1.6;
     }
-    .tool-count {
-      display: inline-block;
-      background: rgba(255,255,255,0.15);
-      padding: 0.4rem 1.4rem;
-      border-radius: 20px;
-      font-size: 0.95rem;
+    .hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.5rem; border-radius: var(--radius);
+      font-weight: 600; font-size: 1rem; cursor: pointer;
+      border: none; transition: var(--transition);
+    }
+    .btn-primary { background: var(--white); color: var(--primary); box-shadow: var(--shadow); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: #fff; }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-2px); }
+    .stats {
+      margin-top: 2.5rem; display: flex; justify-content: center; gap: 2.5rem;
+      flex-wrap: wrap; opacity: 0.9;
+    }
+    .stat strong { display: block; font-size: 1.75rem; font-weight: 800; font-family: 'Poppins', sans-serif; }
+    .stat span { font-size: 0.9rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Navigation / Category filter */
+    nav.category-nav {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+    .nav-scroll { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding: 0.75rem 0; }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    .nav-list { display: flex; gap: 0.5rem; list-style: none; }
+    .nav-btn {
+      padding: 0.6rem 1.1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--white); color: var(--dark); font-size: 0.95rem;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: var(--transition); font-family: inherit;
+    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .nav-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: var(--shadow); }
+
+    /* Main content */
+    main { padding: 3rem 0 4rem; }
+    .intro-text {
+      text-align: center; max-width: 640px; margin: 0 auto 3rem;
+      color: var(--gray); font-size: 1.1rem;
     }
 
-    /* ── FILTER NAV ── */
-    nav.filter-nav {
-      background: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 9999;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    nav.filter-nav .nav-inner {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0.8rem 20px;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    nav.filter-nav .nav-btn {
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 500;
-      font-size: 0.95rem;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      transition: var(--transition);
-      font-family: 'Poppins', sans-serif;
-      cursor: pointer;
-      border: 2px solid transparent;
-      background: transparent;
-    }
-    nav.filter-nav .nav-btn:hover {
-      color: var(--primary);
-      background: #f0f2ff;
-    }
-    nav.filter-nav .nav-btn.active {
-      color: #fff;
-      background: var(--primary);
-      border-color: var(--primary);
-    }
-    nav.filter-nav .nav-btn.active:hover {
-      background: var(--secondary);
-    }
+    .category-section { margin-bottom: 4rem; }
+    .category-section:last-child { margin-bottom: 2rem; }
+    .cat-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid var(--light); }
+    .cat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; }
+    .cat-pdf { background: linear-gradient(135deg, #8b5cf6, #a855f7); }
+    .cat-calc { background: linear-gradient(135deg, #10b981, #059669); }
+    .cat-conv { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .cat-img { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .cat-text { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .cat-dev { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .cat-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--dark); letter-spacing: -0.25px; }
+    .cat-header p { font-size: 0.95rem; color: var(--gray); margin-top: 0.25rem; }
 
-    /* ── MAIN CONTENT ── */
-    main { padding: 2.5rem 0; }
-    .cat-section {
-      display: none;
-      margin-bottom: 2rem;
-      animation: fadeIn 0.35s ease;
-    }
-    .cat-section.visible { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 2rem;
-      text-align: center;
-      margin-bottom: 2rem;
-      color: var(--secondary);
-      position: relative;
-    }
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 4px;
-      background: var(--accent);
-      border-radius: 2px;
-    }
-
-    /* ── ALL-TOOLS VIEW ── */
-    #cat-all .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    #cat-all .section-title::after { display: none; }
-
-    /* ── TOOL CARDS GRID ── */
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
     }
     .tool-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 1.4rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      transition: var(--transition);
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      border: 2px solid transparent;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      display: flex; flex-direction: column; transition: var(--transition);
+      text-decoration: none; color: inherit; position: relative; overflow: hidden;
+    }
+    .tool-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--primary); transform: scaleX(0); transition: var(--transition); transform-origin: left;
     }
     .tool-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 35px rgba(67, 97, 238, 0.12);
-      border-color: var(--accent);
+      transform: translateY(-4px); border-color: var(--primary);
+      box-shadow: var(--shadow-lg); background: #fff;
     }
-    .tool-card .tc-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px; height: 48px;
-      background: linear-gradient(135deg, #eef1ff, #fff);
-      border-radius: 12px;
+    .tool-card:hover::before { transform: scaleX(1); }
+    .tool-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      color: var(--dark); font-size: 1.5rem; display: flex;
+      align-items: center; justify-content: center; margin-bottom: 0.85rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04);
     }
-    .tool-card h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-      color: var(--dark);
+    .tool-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--dark); }
+    .tool-card p { font-size: 0.9rem; color: var(--gray); margin-bottom: 1rem; line-height: 1.5; flex: 1; }
+    .tool-meta {
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
+      color: var(--gray); margin-top: auto;
     }
-    .tool-card p {
-      font-size: 0.88rem;
-      color: var(--gray);
-      line-height: 1.5;
-      margin: 0;
-    }
+    .tool-meta span { background: var(--light); color: var(--dark); padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600; }
+    .chevron { opacity: 0; transform: translateX(-4px); transition: var(--transition); }
+    .tool-card:hover .chevron { opacity: 1; transform: translateX(0); }
 
-    /* ── FOOTER ── */
-    footer {
-      background: #1e1e2c;
-      color: #fff;
-      padding: 3rem 0 1.5rem;
-      margin-top: 3rem;
+    /* Why section */
+    .why-section { background: var(--light); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .why-card {
+      background: var(--white); padding: 1.75rem; border-radius: var(--radius);
+      border: 1px solid var(--border); display: flex; gap: 1rem;
     }
-    footer .f-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 30px;
-      margin-bottom: 2rem;
-    }
-    footer .f-col h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.2rem;
-      margin: 0 0 1rem;
-      position: relative;
-      padding-bottom: 10px;
-    }
-    footer .f-col h3::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 35px;
-      height: 3px;
-      background: #4895ef;
-      border-radius: 2px;
-    }
-    footer .f-col p { color: #aaa; margin: 0 0 10px; font-size: 0.92rem; line-height: 1.6; }
-    footer .f-links { list-style: none; margin: 0; padding: 0; }
-    footer .f-links li { margin-bottom: 0.6rem; }
-    footer .f-links a {
-      color: #aaa;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    footer .f-links a:hover { color: #fff; transform: translateX(4px); }
-    footer .copyright {
-      text-align: center;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      color: #aaa;
-      font-size: 0.88rem;
-    }
+    .why-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(67,97,238,0.15); }
+    .why-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .why-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
 
+    /* CTA */
+    .cta-section { text-align: center; padding: 6rem 0; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: #fff; }
+    .cta-section h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 1rem; }
+    .cta-section p { font-size: 1.125rem; opacity: 0.95; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: var(--white); color: var(--primary); box-shadow: var(--shadow-lg); }
+    .btn-white:hover { background: #f8fafc; transform: translateY(-2px); box-shadow: 0 24px 48px -12px rgba(0,0,0,0.15); }
+
+    /* Footer */
+    footer { background: var(--dark); color: #cbd5e1; padding: 4rem 0 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; }
+    .footer-col h4 { color: #fff; font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.75rem; }
+    .footer-col a { color: #94a3b8; font-size: 0.95rem; transition: var(--transition); }
+    .footer-col a:hover { color: var(--accent); padding-left: 4px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem; color: #64748b; }
+    .socials { display: flex; gap: 0.75rem; }
+    .socials a { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .socials a:hover { background: var(--primary); }
+
+    /* Responsive */
     @media (max-width: 768px) {
-      header h1 { font-size: 2.4rem; }
-      header p { font-size: 1rem; }
-      nav.filter-nav .nav-btn { font-size: 0.85rem; padding: 0.4rem 0.7rem; }
-      .tools-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
-      .tool-card { padding: 1rem; }
+      header { padding: 3rem 0 2.5rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .stats { gap: 1.5rem; }
+      .stat strong { font-size: 1.5rem; }
+      .tools-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
     }
     @media (max-width: 480px) {
-      header h1 { font-size: 1.8rem; }
-      .tools-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .tool-card { padding: 0.8rem; }
-      .tool-card h3 { font-size: 0.9rem; }
-      .tool-card p { display: none; }
-      footer .f-grid { grid-template-columns: 1fr; }
+      .tools-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .tool-card { padding: 1.1rem; }
+      .nav-list { gap: 0.35rem; }
+      .nav-btn { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="h-inner container">
-    <h1>🛠️ SmartToolbox</h1>
-    <p>60+ free online tools — PDF, calculators, image editors, converters, SEO & more. No signup needed.</p>
-    <span class="tool-count" id="toolCount">60+ tools</span>
-  </div>
-</header>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- FILTER NAV -->
-<nav class="filter-nav" id="filterNav">
-  <div class="nav-inner container">
-    <button class="nav-btn active" data-cat="all">🌟 All</button>
-    <button class="nav-btn" data-cat="pdf">📄 PDF</button>
-    <button class="nav-btn" data-cat="calculators">🧮 Calculators</button>
-    <button class="nav-btn" data-cat="converters">🔄 Converters</button>
-    <button class="nav-btn" data-cat="images">🖼️ Images</button>
-    <button class="nav-btn" data-cat="text-seo">🔤 Text/SEO</button>
-    <button class="nav-btn" data-cat="dev-tools">💻 Dev Tools</button>
-  </div>
-</nav>
-
-<!-- MAIN CONTENT -->
-<main class="container">
-
-  <!-- ALL CATEGORIES VIEW (shown by default) -->
-  <div class="cat-section visible" id="cat-all">
-    <h2 class="section-title">🌟 All Tools</h2>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:1.5rem 0 0.8rem;">📄 PDF Tools</h3>
-    <div class="tools-grid">
-      <a href="pdf-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Compress PDF</h3><p>Reduce PDF file size without losing quality.</p></a>
-      <a href="pdf-merge.html" class="tool-card"><div class="tc-icon">📑</div><h3>Merge PDF</h3><p>Combine multiple PDFs into one document.</p></a>
-      <a href="split-merge-pdf.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Split &amp; Merge PDF</h3><p>Split or merge PDF pages.</p></a>
-      <a href="pdf-password-remover.html" class="tool-card"><div class="tc-icon">🔓</div><h3>PDF Password Remover</h3><p>Remove password protection from PDFs.</p></a>
-      <a href="rotate-watermark-pdf.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Rotate &amp; Watermark PDF</h3><p>Rotate pages and add watermarks.</p></a>
-      <a href="pdf-word.html" class="tool-card"><div class="tc-icon">📝</div><h3>PDF to Word</h3><p>Convert PDF to editable Word files.</p></a>
-      <a href="word-pdf.html" class="tool-card"><div class="tc-icon">📄</div><h3>Word to PDF</h3><p>Convert Word docs to PDF format.</p></a>
-      <a href="image-to-pdf.html" class="tool-card"><div class="tc-icon">🖼️</div><h3>Image to PDF</h3><p>Convert images to PDF documents.</p></a>
-    </div>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🧮 Calculators</h3>
-    <div class="tools-grid">
-      <a href="calc.html" class="tool-card"><div class="tc-icon">🔢</div><h3>Scientific Calculator</h3><p>Advanced calculator with trig, log, and memory.</p></a>
-      <a href="new-calc.html" class="tool-card"><div class="tc-icon">🧮</div><h3>Calculator (Dark Mode)</h3><p>Scientific calculator with dark mode support.</p></a>
-      <a href="datediff.html" class="tool-card"><div class="tc-icon">📅</div><h3>Date Difference</h3><p>Days between dates or add/subtract days.</p></a>
-      <a href="calorie-calculator.html" class="tool-card"><div class="tc-icon">🥗</div><h3>Calorie Calculator</h3><p>Calculate daily calorie needs.</p></a>
-      <a href="tdee-calculator.html" class="tool-card"><div class="tc-icon">⚡</div><h3>TDEE Calculator</h3><p>Total daily energy expenditure.</p></a>
-      <a href="body-fat-calculator.html" class="tool-card"><div class="tc-icon">🏋️</div><h3>Body Fat Calculator</h3><p>Estimate body fat percentage.</p></a>
-      <a href="energy-calc.html" class="tool-card"><div class="tc-icon">⚡</div><h3>Energy Calculator</h3><p>Energy consumption and cost.</p></a>
-      <a href="financial-calculator-pack.html" class="tool-card"><div class="tc-icon">💰</div><h3>Financial Calculator</h3><p>Interest, loan &amp; investment tools.</p></a>
-      <a href="mf-sip.html" class="tool-card"><div class="tc-icon">📈</div><h3>SIP Calculator</h3><p>Mutual fund SIP return projections.</p></a>
-    </div>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🔄 Converters</h3>
-    <div class="tools-grid">
-      <a href="currency-converter.html" class="tool-card"><div class="tc-icon">💱</div><h3>Currency Converter</h3><p>Live exchange rates.</p></a>
-      <a href="temperature-convertor.html" class="tool-card"><div class="tc-icon">🌡️</div><h3>Temperature</h3><p>Celsius, Fahrenheit &amp; Kelvin.</p></a>
-      <a href="time-zone-convertor.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Time Zone</h3><p>Convert time across time zones.</p></a>
-      <a href="time-convertor.html" class="tool-card"><div class="tc-icon">⏱️</div><h3>Time Converter</h3><p>Hours, minutes, seconds.</p></a>
-      <a href="universal-unit-convertor.html" class="tool-card"><div class="tc-icon">📏</div><h3>Unit Converter</h3><p>Length, weight, area, volume.</p></a>
-      <a href="mass-convertor.html" class="tool-card"><div class="tc-icon">⚖️</div><h3>Mass Converter</h3><p>kg, lbs, oz, and more.</p></a>
-      <a href="volume-storage-convertor.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Converter</h3><p>Data storage unit conversion.</p></a>
-      <a href="binary-convertors.html" class="tool-card"><div class="tc-icon">💻</div><h3>Binary Converters</h3><p>Bin/Dec/Hex/Octal conversion.</p></a>
-      <a href="binary-toolkit.html" class="tool-card"><div class="tc-icon">🔣</div><h3>Binary Toolkit</h3><p>Base64, ASCII &amp; binary utilities.</p></a>
-    </div>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🖼️ Image Tools</h3>
-    <div class="tools-grid">
-      <a href="background-remover.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Background Remover</h3><p>Remove backgrounds with AI.</p></a>
-      <a href="bg-remover.html" class="tool-card"><div class="tc-icon">🎨</div><h3>BG Remover</h3><p>Simple background removal.</p></a>
-      <a href="image-cropper.html" class="tool-card"><div class="tc-icon">🔲</div><h3>Image Cropper</h3><p>Crop to any size or ratio.</p></a>
-      <a href="image-resizer.html" class="tool-card"><div class="tc-icon">📐</div><h3>Image Resizer</h3><p>Resize to custom dimensions.</p></a>
-      <a href="image-rotate.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Rotate</h3><p>Rotate and flip images.</p></a>
-      <a href="image-enhancer.html" class="tool-card"><div class="tc-icon">✨</div><h3>Image Enhancer</h3><p>Brightness, contrast &amp; sharpness.</p></a>
-      <a href="brightness-contrast-adjust.html" class="tool-card"><div class="tc-icon">☀️</div><h3>Brightness &amp; Contrast</h3><p>Fine-tune brightness and contrast.</p></a>
-      <a href="image-convertor.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Converter</h3><p>Convert between PNG, JPG, WebP.</p></a>
-      <a href="image-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Image Compress</h3><p>Reduce image file size.</p></a>
-      <a href="image-to-text.html" class="tool-card"><div class="tc-icon">📝</div><h3>Image to Text (OCR)</h3><p>Extract text from images.</p></a>
-      <a href="image-metadata.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Image Metadata</h3><p>View and edit EXIF data.</p></a>
-      <a href="text-to-image.html" class="tool-card"><div class="tc-icon">🖌️</div><h3>Text to Image</h3><p>Generate images from text.</p></a>
-    </div>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">🔤 Text &amp; SEO Tools</h3>
-    <div class="tools-grid">
-      <a href="word-counter.html" class="tool-card"><div class="tc-icon">📊</div><h3>Word Counter</h3><p>Count words, characters, sentences.</p></a>
-      <a href="case-changer.html" class="tool-card"><div class="tc-icon">Aa</div><h3>Case Changer</h3><p>Upper, lower, title &amp; toggle case.</p></a>
-      <a href="keyword-density.html" class="tool-card"><div class="tc-icon">🔍</div><h3>Keyword Density</h3><p>Analyze keyword frequency.</p></a>
-      <a href="keyword-research.html" class="tool-card"><div class="tc-icon">📈</div><h3>Keyword Research</h3><p>SEO keyword research tool.</p></a>
-      <a href="keyword-suggestion-tool.html" class="tool-card"><div class="tc-icon">💡</div><h3>Keyword Suggestions</h3><p>Get keyword suggestions.</p></a>
-      <a href="title-and-metatag-gen.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Meta Tag Generator</h3><p>Generate SEO meta tags.</p></a>
-      <a href="name-gen.html" class="tool-card"><div class="tc-icon">👤</div><h3>Name Generator</h3><p>Random names for projects.</p></a>
-      <a href="new-word-gen.html" class="tool-card"><div class="tc-icon">📝</div><h3>Word Generator</h3><p>Random word generator.</p></a>
-      <a href="baby-names-hindu.html" class="tool-card"><div class="tc-icon">👶</div><h3>Hindu Baby Names</h3><p>Traditional names with meanings.</p></a>
-      <a href="password-gen.html" class="tool-card"><div class="tc-icon">🔐</div><h3>Password Generator</h3><p>Generate secure passwords.</p></a>
-    </div>
-
-    <h3 style="font-family:Poppins;color:#4361ee;margin:2rem 0 0.8rem;">💻 Dev &amp; Other Tools</h3>
-    <div class="tools-grid">
-      <a href="color-picker.html" class="tool-card"><div class="tc-icon">🎨</div><h3>Color Picker</h3><p>Pick and copy HEX/RGB colors.</p></a>
-      <a href="html-tools.html" class="tool-card"><div class="tc-icon">🌐</div><h3>HTML Tools</h3><p>Formatter, minifier, validator.</p></a>
-      <a href="json-viewer.html" class="tool-card"><div class="tc-icon">📋</div><h3>JSON Viewer</h3><p>Format and browse JSON.</p></a>
-      <a href="json-csv.html" class="tool-card"><div class="tc-icon">📊</div><h3>JSON to CSV</h3><p>Convert JSON data to CSV.</p></a>
-      <a href="domain-tools.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Domain Tools</h3><p>WHOIS, age, authority checks.</p></a>
-      <a href="metadata-tools.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Metadata Tools</h3><p>Extract and analyze metadata.</p></a>
-      <a href="statistics-tools.html" class="tool-card"><div class="tc-icon">📊</div><h3>Statistics Tools</h3><p>Charts and distributions.</p></a>
-      <a href="storage-units.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Units</h3><p>Data storage conversions.</p></a>
-    </div>
-  </div>
-
-  <!-- SINGLE CATEGORY SECTIONS (shown when filtered) -->
-  <div class="cat-section" id="cat-pdf">
-    <h2 class="section-title">📄 PDF Tools</h2>
-    <div class="tools-grid">
-      <a href="pdf-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Compress PDF</h3><p>Reduce PDF file size without losing quality.</p></a>
-      <a href="pdf-merge.html" class="tool-card"><div class="tc-icon">📑</div><h3>Merge PDF</h3><p>Combine multiple PDFs into one document.</p></a>
-      <a href="split-merge-pdf.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Split &amp; Merge PDF</h3><p>Split or merge PDF pages.</p></a>
-      <a href="pdf-password-remover.html" class="tool-card"><div class="tc-icon">🔓</div><h3>PDF Password Remover</h3><p>Remove password protection from PDFs.</p></a>
-      <a href="rotate-watermark-pdf.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Rotate &amp; Watermark PDF</h3><p>Rotate pages and add watermarks.</p></a>
-      <a href="pdf-word.html" class="tool-card"><div class="tc-icon">📝</div><h3>PDF to Word</h3><p>Convert PDF to editable Word files.</p></a>
-      <a href="word-pdf.html" class="tool-card"><div class="tc-icon">📄</div><h3>Word to PDF</h3><p>Convert Word docs to PDF format.</p></a>
-      <a href="image-to-pdf.html" class="tool-card"><div class="tc-icon">🖼️</div><h3>Image to PDF</h3><p>Convert images to PDF documents.</p></a>
-    </div>
-  </div>
-
-  <div class="cat-section" id="cat-calculators">
-    <h2 class="section-title">🧮 Calculators</h2>
-    <div class="tools-grid">
-      <a href="calc.html" class="tool-card"><div class="tc-icon">🔢</div><h3>Scientific Calculator</h3><p>Advanced calculator with trig, log, and memory.</p></a>
-      <a href="new-calc.html" class="tool-card"><div class="tc-icon">🧮</div><h3>Calculator (Dark Mode)</h3><p>Scientific calculator with dark mode support.</p></a>
-      <a href="datediff.html" class="tool-card"><div class="tc-icon">📅</div><h3>Date Difference</h3><p>Days between dates or add/subtract days.</p></a>
-      <a href="calorie-calculator.html" class="tool-card"><div class="tc-icon">🥗</div><h3>Calorie Calculator</h3><p>Calculate daily calorie needs.</p></a>
-      <a href="tdee-calculator.html" class="tool-card"><div class="tc-icon">⚡</div><h3>TDEE Calculator</h3><p>Total daily energy expenditure.</p></a>
-      <a href="body-fat-calculator.html" class="tool-card"><div class="tc-icon">🏋️</div><h3>Body Fat Calculator</h3><p>Estimate body fat percentage.</p></a>
-      <a href="energy-calc.html" class="tool-card"><div class="tc-icon">⚡</div><h3>Energy Calculator</h3><p>Energy consumption and cost.</p></a>
-      <a href="financial-calculator-pack.html" class="tool-card"><div class="tc-icon">💰</div><h3>Financial Calculator</h3><p>Interest, loan &amp; investment tools.</p></a>
-      <a href="mf-sip.html" class="tool-card"><div class="tc-icon">📈</div><h3>SIP Calculator</h3><p>Mutual fund SIP return projections.</p></a>
-    </div>
-  </div>
-
-  <div class="cat-section" id="cat-converters">
-    <h2 class="section-title">🔄 Converters</h2>
-    <div class="tools-grid">
-      <a href="currency-converter.html" class="tool-card"><div class="tc-icon">💱</div><h3>Currency Converter</h3><p>Live exchange rates.</p></a>
-      <a href="temperature-convertor.html" class="tool-card"><div class="tc-icon">🌡️</div><h3>Temperature</h3><p>Celsius, Fahrenheit &amp; Kelvin.</p></a>
-      <a href="time-zone-convertor.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Time Zone</h3><p>Convert time across time zones.</p></a>
-      <a href="time-convertor.html" class="tool-card"><div class="tc-icon">⏱️</div><h3>Time Converter</h3><p>Hours, minutes, seconds.</p></a>
-      <a href="universal-unit-convertor.html" class="tool-card"><div class="tc-icon">📏</div><h3>Unit Converter</h3><p>Length, weight, area, volume.</p></a>
-      <a href="mass-convertor.html" class="tool-card"><div class="tc-icon">⚖️</div><h3>Mass Converter</h3><p>kg, lbs, oz, and more.</p></a>
-      <a href="volume-storage-convertor.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Converter</h3><p>Data storage unit conversion.</p></a>
-      <a href="binary-convertors.html" class="tool-card"><div class="tc-icon">💻</div><h3>Binary Converters</h3><p>Bin/Dec/Hex/Octal conversion.</p></a>
-      <a href="binary-toolkit.html" class="tool-card"><div class="tc-icon">🔣</div><h3>Binary Toolkit</h3><p>Base64, ASCII &amp; binary utilities.</p></a>
-    </div>
-  </div>
-
-  <div class="cat-section" id="cat-images">
-    <h2 class="section-title">🖼️ Image Tools</h2>
-    <div class="tools-grid">
-      <a href="background-remover.html" class="tool-card"><div class="tc-icon">✂️</div><h3>Background Remover</h3><p>Remove backgrounds with AI.</p></a>
-      <a href="bg-remover.html" class="tool-card"><div class="tc-icon">🎨</div><h3>BG Remover</h3><p>Simple background removal.</p></a>
-      <a href="image-cropper.html" class="tool-card"><div class="tc-icon">🔲</div><h3>Image Cropper</h3><p>Crop to any size or ratio.</p></a>
-      <a href="image-resizer.html" class="tool-card"><div class="tc-icon">📐</div><h3>Image Resizer</h3><p>Resize to custom dimensions.</p></a>
-      <a href="image-rotate.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Rotate</h3><p>Rotate and flip images.</p></a>
-      <a href="image-enhancer.html" class="tool-card"><div class="tc-icon">✨</div><h3>Image Enhancer</h3><p>Brightness, contrast &amp; sharpness.</p></a>
-      <a href="brightness-contrast-adjust.html" class="tool-card"><div class="tc-icon">☀️</div><h3>Brightness &amp; Contrast</h3><p>Fine-tune brightness and contrast.</p></a>
-      <a href="image-convertor.html" class="tool-card"><div class="tc-icon">🔄</div><h3>Image Converter</h3><p>Convert between PNG, JPG, WebP.</p></a>
-      <a href="image-compress.html" class="tool-card"><div class="tc-icon">📦</div><h3>Image Compress</h3><p>Reduce image file size.</p></a>
-      <a href="image-to-text.html" class="tool-card"><div class="tc-icon">📝</div><h3>Image to Text (OCR)</h3><p>Extract text from images.</p></a>
-      <a href="image-metadata.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Image Metadata</h3><p>View and edit EXIF data.</p></a>
-      <a href="text-to-image.html" class="tool-card"><div class="tc-icon">🖌️</div><h3>Text to Image</h3><p>Generate images from text.</p></a>
-    </div>
-  </div>
-
-  <div class="cat-section" id="cat-text-seo">
-    <h2 class="section-title">🔤 Text &amp; SEO Tools</h2>
-    <div class="tools-grid">
-      <a href="word-counter.html" class="tool-card"><div class="tc-icon">📊</div><h3>Word Counter</h3><p>Count words, characters, sentences.</p></a>
-      <a href="case-changer.html" class="tool-card"><div class="tc-icon">Aa</div><h3>Case Changer</h3><p>Upper, lower, title &amp; toggle case.</p></a>
-      <a href="keyword-density.html" class="tool-card"><div class="tc-icon">🔍</div><h3>Keyword Density</h3><p>Analyze keyword frequency.</p></a>
-      <a href="keyword-research.html" class="tool-card"><div class="tc-icon">📈</div><h3>Keyword Research</h3><p>SEO keyword research tool.</p></a>
-      <a href="keyword-suggestion-tool.html" class="tool-card"><div class="tc-icon">💡</div><h3>Keyword Suggestions</h3><p>Get keyword suggestions.</p></a>
-      <a href="title-and-metatag-gen.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Meta Tag Generator</h3><p>Generate SEO meta tags.</p></a>
-      <a href="name-gen.html" class="tool-card"><div class="tc-icon">👤</div><h3>Name Generator</h3><p>Random names for projects.</p></a>
-      <a href="new-word-gen.html" class="tool-card"><div class="tc-icon">📝</div><h3>Word Generator</h3><p>Random word generator.</p></a>
-      <a href="baby-names-hindu.html" class="tool-card"><div class="tc-icon">👶</div><h3>Hindu Baby Names</h3><p>Traditional names with meanings.</p></a>
-      <a href="password-gen.html" class="tool-card"><div class="tc-icon">🔐</div><h3>Password Generator</h3><p>Generate secure passwords.</p></a>
-    </div>
-  </div>
-
-  <div class="cat-section" id="cat-dev-tools">
-    <h2 class="section-title">💻 Dev &amp; Other Tools</h2>
-    <div class="tools-grid">
-      <a href="color-picker.html" class="tool-card"><div class="tc-icon">🎨</div><h3>Color Picker</h3><p>Pick and copy HEX/RGB colors.</p></a>
-      <a href="html-tools.html" class="tool-card"><div class="tc-icon">🌐</div><h3>HTML Tools</h3><p>Formatter, minifier, validator.</p></a>
-      <a href="json-viewer.html" class="tool-card"><div class="tc-icon">📋</div><h3>JSON Viewer</h3><p>Format and browse JSON.</p></a>
-      <a href="json-csv.html" class="tool-card"><div class="tc-icon">📊</div><h3>JSON to CSV</h3><p>Convert JSON data to CSV.</p></a>
-      <a href="domain-tools.html" class="tool-card"><div class="tc-icon">🌍</div><h3>Domain Tools</h3><p>WHOIS, age, authority checks.</p></a>
-      <a href="metadata-tools.html" class="tool-card"><div class="tc-icon">🏷️</div><h3>Metadata Tools</h3><p>Extract and analyze metadata.</p></a>
-      <a href="statistics-tools.html" class="tool-card"><div class="tc-icon">📊</div><h3>Statistics Tools</h3><p>Charts and distributions.</p></a>
-      <a href="storage-units.html" class="tool-card"><div class="tc-icon">💾</div><h3>Storage Units</h3><p>Data storage conversions.</p></a>
-    </div>
-  </div>
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="f-grid">
-      <div class="f-col">
-        <h3>SmartToolbox</h3>
-        <p>60+ free online tools — all client-side, no signup needed. PDF tools, calculators, image editors, converters, SEO tools, and more.</p>
+  <!-- Header / Hero -->
+  <header>
+    <div class="container">
+      <div class="hero">
+        <div class="badge"><i class="fa-solid fa-bolt"></i> 100% Client-Side &bull; No Signup</div>
+        <h1>SmartToolbox</h1>
+        <p>60+ free online tools — PDF tools, calculators, unit converters, image editors, SEO tools &amp; developer utilities. Everything runs in your browser. Fast, private, and free forever.</p>
+        <div class="hero-actions">
+          <a href="#all-tools" class="btn btn-primary"><i class="fa-solid fa-layer-group"></i> Browse All Tools</a>
+          <a href="#category-pdf" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> PDF Tools</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>60+</strong><span>Free Tools</span></div>
+          <div class="stat"><strong>0</strong><span>Server Required</span></div>
+          <div class="stat"><strong>100%</strong><span>Client-Side</span></div>
+        </div>
       </div>
-      <div class="f-col">
-        <h3>Popular Tools</h3>
-        <ul class="f-links">
-          <li><a href="pdf-compress.html">📄 Compress PDF</a></li>
-          <li><a href="calc.html">🧮 Scientific Calculator</a></li>
-          <li><a href="currency-converter.html">💱 Currency Converter</a></li>
-          <li><a href="image-cropper.html">🖼️ Image Cropper</a></li>
-          <li><a href="password-gen.html">🔐 Password Generator</a></li>
-        </ul>
-      </div>
-      <div class="f-col">
-        <h3>Categories</h3>
-        <ul class="f-links">
-          <li><a href="#" onclick="filterTools('all');return false;">🌟 All Tools</a></li>
-          <li><a href="#" onclick="filterTools('pdf');return false;">📄 PDF Tools</a></li>
-          <li><a href="#" onclick="filterTools('calculators');return false;">🧮 Calculators</a></li>
-          <li><a href="#" onclick="filterTools('converters');return false;">🔄 Converters</a></li>
-          <li><a href="#" onclick="filterTools('images');return false;">🖼️ Image Tools</a></li>
-          <li><a href="#" onclick="filterTools('text-seo');return false;">🔤 Text &amp; SEO</a></li>
-          <li><a href="#" onclick="filterTools('dev-tools');return false;">💻 Dev Tools</a></li>
-        </ul>
-      </div>
-      <div class="f-col">
-        <h3>Info</h3>
-        <ul class="f-links">
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Contact</a></li>
+    </div>
+  </header>
+
+  <!-- Category Navigation -->
+  <nav class="category-nav" aria-label="Tool categories">
+    <div class="nav-wrap">
+      <div class="nav-scroll">
+        <ul class="nav-list">
+          <li><button class="nav-btn active" data-cat="all"><i class="fa-solid fa-layer-group"></i> All Tools</button></li>
+          <li><button class="nav-btn" data-cat="pdf"><i class="fa-solid fa-file-pdf"></i> PDF Tools</button></li>
+          <li><button class="nav-btn" data-cat="calc"><i class="fa-solid fa-calculator"></i> Calculators</button></li>
+          <li><button class="nav-btn" data-cat="conv"><i class="fa-solid fa-right-left"></i> Converters</button></li>
+          <li><button class="nav-btn" data-cat="img"><i class="fa-solid fa-image"></i> Image Tools</button></li>
+          <li><button class="nav-btn" data-cat="text"><i class="fa-solid fa-font"></i> Text &amp; SEO</button></li>
+          <li><button class="nav-btn" data-cat="dev"><i class="fa-solid fa-code"></i> Dev Tools</button></li>
         </ul>
       </div>
     </div>
-    <div class="copyright">&copy; 2026 SmartToolbox. All rights reserved.</div>
-  </div>
-</footer>
+  </nav>
 
-<script>
-/** Category filter: shows only the selected category's tools */
-function filterTools(category) {
-  // Update nav buttons
-  document.querySelectorAll('.nav-btn').forEach(function(btn) {
-    btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
-  });
+  <!-- Main Content -->
+  <main id="main-content">
+    <div class="container">
+      <p class="intro-text">Pick a category to explore the tools. Every tool runs entirely in your browser — nothing is uploaded, nothing is stored.</p>
 
-  // Show/hide sections
-  document.querySelectorAll('.cat-section').forEach(function(section) {
-    var isTarget = section.id === 'cat-' + category;
-    section.classList.toggle('visible', isTarget);
-  });
+      <!-- All tools section -->
+      <section class="category-section" id="cat-all" style="display:block;">
+        <div class="cat-header">
+          <div class="cat-icon cat-dev"><i class="fa-solid fa-layer-group"></i></div>
+          <div>
+            <h2>🌟 All Tools</h2>
+            <p>The complete toolbox — browse every tool in one place.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-all"></div>
+      </section>
 
-  // Update tool count
-  var visible = document.querySelector('.cat-section.visible');
-  var count = visible ? visible.querySelectorAll('.tool-card').length : 0;
-  document.getElementById('toolCount').textContent = count + ' tools';
+      <!-- PDF -->
+      <section class="category-section" id="cat-pdf" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+          <div>
+            <h2>📄 PDF Tools</h2>
+            <p>Compress, merge, split, convert, and edit PDFs — no server, no limits.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-pdf"></div>
+      </section>
 
-  // Update URL hash (without triggering another hashchange)
-  if (window.location.hash !== '#cat-' + category) {
-    history.pushState(null, '', '#cat-' + category);
+      <!-- Calculators -->
+      <section class="category-section" id="cat-calc" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-calc"><i class="fa-solid fa-calculator"></i></div>
+          <div>
+            <h2>🧮 Calculators</h2>
+            <p>Scientific, financial, health &amp; unit calculators for everyday use.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-calc"></div>
+      </section>
+
+      <!-- Converters -->
+      <section class="category-section" id="cat-conv" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-conv"><i class="fa-solid fa-right-left"></i></div>
+          <div>
+            <h2>🔄 Converters</h2>
+            <p>Currency, temperature, time, storage, binary &amp; unit conversions.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-conv"></div>
+      </section>
+
+      <!-- Images -->
+      <section class="category-section" id="cat-img" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-img"><i class="fa-solid fa-image"></i></div>
+          <div>
+            <h2>🖼️ Image Tools</h2>
+            <p>Crop, resize, compress, convert, enhance &amp; edit images in-browser.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-img"></div>
+      </section>
+
+      <!-- Text & SEO -->
+      <section class="category-section" id="cat-text" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-text"><i class="fa-solid fa-font"></i></div>
+          <div>
+            <h2>🔤 Text &amp; SEO Tools</h2>
+            <p>Word counters, keyword research, meta tag generator &amp; more.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-text"></div>
+      </section>
+
+      <!-- Dev Tools -->
+      <section class="category-section" id="cat-dev" style="display:none;">
+        <div class="cat-header">
+          <div class="cat-icon cat-dev"><i class="fa-solid fa-code"></i></div>
+          <div>
+            <h2>💻 Developer Tools</h2>
+            <p>Color picker, JSON tools, HTML formatter, domain &amp; metadata tools.</p>
+          </div>
+        </div>
+        <div class="tools-grid" id="grid-dev"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Why SmartToolbox -->
+  <section class="why-section section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h4>Privacy First</h4>
+            <p>All processing happens in your browser. Your files never leave your device.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <h4>No Install Required</h4>
+            <p>Open any tool in your browser and start using it instantly — no signup, no account.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h4>Fast &amp; Lightweight</h4>
+            <p>Pure HTML/CSS/JS with zero server round-trips. Loads instantly on any connection.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fa-solid fa-tag"></i></div>
+          <div>
+            <h4>Completely Free</h4>
+            <p>All 60+ tools are free to use with no hidden charges, watermarks, or limits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to get started?</h2>
+      <p>Choose a tool from the categories above and start working right away — no installation, no signup, no cost.</p>
+      <div class="cta-actions">
+        <a href="#all-tools" class="btn btn-white"><i class="fa-solid fa-layer-group"></i> Browse All Tools</a>
+        <a href="#cat-pdf" class="btn btn-outline"><i class="fa-solid fa-file-pdf"></i> Start with PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>SmartToolbox</h4>
+          <ul>
+            <li>60+ free online tools</li>
+            <li>100% client-side processing</li>
+            <li>No signup required</li>
+            <li>Privacy-first by design</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Tools</h4>
+          <ul>
+            <li><a href="pdf-compress.html">📄 Compress PDF</a></li>
+            <li><a href="calc.html">🧮 Scientific Calculator</a></li>
+            <li><a href="currency-converter.html">💱 Currency Converter</a></li>
+            <li><a href="image-cropper.html">🖼️ Image Cropper</a></li>
+            <li><a href="password-gen.html">🔐 Password Generator</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#cat-pdf">📄 PDF Tools</a></li>
+            <li><a href="#cat-calc">🧮 Calculators</a></li>
+            <li><a href="#cat-conv">🔄 Converters</a></li>
+            <li><a href="#cat-img">🖼️ Image Tools</a></li>
+            <li><a href="#cat-text">🔤 Text &amp; SEO</a></li>
+            <li><a href="#cat-dev">💻 Dev Tools</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Info</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> SmartToolbox. All rights reserved.</div>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Tool catalog ---------- */
+    const tools = {
+      all: [
+        {file:'pdf-compress.html',name:'Compress PDF',icon:'📦',desc:'Reduce PDF file size without losing quality.',cat:'pdf'},
+        {file:'pdf-merge.html',name:'Merge PDF',icon:'📑',desc:'Combine multiple PDFs into one document.',cat:'pdf'},
+        {file:'split-merge-pdf.html',name:'Split &amp; Merge PDF',icon:'✂️',desc:'Split or merge PDF pages.',cat:'pdf'},
+        {file:'pdf-password-remover.html',name:'PDF Password Remover',icon:'🔓',desc:'Remove password protection from PDFs.',cat:'pdf'},
+        {file:'rotate-watermark-pdf.html',name:'Rotate &amp; Watermark PDF',icon:'🔄',desc:'Rotate pages and add watermarks.',cat:'pdf'},
+        {file:'pdf-word.html',name:'PDF to Word',icon:'📝',desc:'Convert PDF to editable Word files.',cat:'pdf'},
+        {file:'word-pdf.html',name:'Word to PDF',icon:'📄',desc:'Convert Word docs to PDF format.',cat:'pdf'},
+        {file:'image-to-pdf.html',name:'Image to PDF',icon:'🖼️',desc:'Convert images to PDF documents.',cat:'pdf'},
+
+        {file:'calc.html',name:'Scientific Calculator',icon:'🔢',desc:'Advanced calculator with trig, log, and memory.',cat:'calc'},
+        {file:'new-calc.html',name:'Calculator (Dark Mode)',icon:'🧮',desc:'Scientific calculator with dark mode support.',cat:'calc'},
+        {file:'datediff.html',name:'Date Difference',icon:'📅',desc:'Days between dates or add/subtract days.',cat:'calc'},
+        {file:'calorie-calculator.html',name:'Calorie Calculator',icon:'🥗',desc:'Calculate daily calorie needs.',cat:'calc'},
+        {file:'tdee-calculator.html',name:'TDEE Calculator',icon:'⚡',desc:'Total daily energy expenditure.',cat:'calc'},
+        {file:'body-fat-calculator.html',name:'Body Fat Calculator',icon:'🏋️',desc:'Estimate body fat percentage.',cat:'calc'},
+        {file:'energy-calc.html',name:'Energy Calculator',icon:'⚡',desc:'Energy consumption and cost.',cat:'calc'},
+        {file:'financial-calculator-pack.html',name:'Financial Calculator',icon:'💰',desc:'Interest, loan &amp; investment tools.',cat:'calc'},
+        {file:'mf-sip.html',name:'SIP Calculator',icon:'📈',desc:'Mutual fund SIP return projections.',cat:'calc'},
+
+        {file:'currency-converter.html',name:'Currency Converter',icon:'💱',desc:'Live exchange rates.',cat:'conv'},
+        {file:'temperature-convertor.html',name:'Temperature Converter',icon:'🌡️',desc:'Celsius, Fahrenheit &amp; Kelvin.',cat:'conv'},
+        {file:'time-zone-convertor.html',name:'Time Zone Converter',icon:'🌍',desc:'Convert time across time zones.',cat:'conv'},
+        {file:'time-convertor.html',name:'Time Converter',icon:'⏱️',desc:'Hours, minutes, seconds.',cat:'conv'},
+        {file:'universal-unit-convertor.html',name:'Unit Converter',icon:'📏',desc:'Length, weight, area, volume.',cat:'conv'},
+        {file:'mass-convertor.html',name:'Mass Converter',icon:'⚖️',desc:'kg, lbs, oz, and more.',cat:'conv'},
+        {file:'volume-storage-convertor.html',name:'Storage Converter',icon:'💾',desc:'Data storage unit conversion.',cat:'conv'},
+        {file:'binary-convertors.html',name:'Binary Converters',icon:'💻',desc:'Bin/Dec/Hex/Octal conversion.',cat:'conv'},
+        {file:'binary-toolkit.html',name:'Binary Toolkit',icon:'🔣',desc:'Base64, ASCII &amp; binary utilities.',cat:'conv'},
+
+        {file:'background-remover.html',name:'Background Remover',icon:'✂️',desc:'Remove backgrounds with AI.',cat:'img'},
+        {file:'bg-remover.html',name:'BG Remover',icon:'🎨',desc:'Simple background removal.',cat:'img'},
+        {file:'image-cropper.html',name:'Image Cropper',icon:'🔲',desc:'Crop to any size or ratio.',cat:'img'},
+        {file:'image-resizer.html',name:'Image Resizer',icon:'📐',desc:'Resize to custom dimensions.',cat:'img'},
+        {file:'image-rotate.html',name:'Image Rotate',icon:'🔄',desc:'Rotate and flip images.',cat:'img'},
+        {file:'image-enhancer.html',name:'Image Enhancer',icon:'✨',desc:'Brightness, contrast &amp; sharpness.',cat:'img'},
+        {file:'brightness-contrast-adjust.html',name:'Brightness &amp; Contrast',icon:'☀️',desc:'Fine-tune brightness and contrast.',cat:'img'},
+        {file:'image-convertor.html',name:'Image Converter',icon:'🔄',desc:'Convert between PNG, JPG, WebP.',cat:'img'},
+        {file:'image-compress.html',name:'Image Compress',icon:'📦',desc:'Reduce image file size.',cat:'img'},
+        {file:'image-to-text.html',name:'Image to Text (OCR)',icon:'📝',desc:'Extract text from images.',cat:'img'},
+        {file:'image-metadata.html',name:'Image Metadata',icon:'🏷️',desc:'View and edit EXIF data.',cat:'img'},
+        {file:'text-to-image.html',name:'Text to Image',icon:'🖌️',desc:'Generate images from text.',cat:'img'},
+
+        {file:'word-counter.html',name:'Word Counter',icon:'📊',desc:'Count words, characters, sentences.',cat:'text'},
+        {file:'case-changer.html',name:'Case Changer',icon:'Aa',desc:'Upper, lower, title &amp; toggle case.',cat:'text'},
+        {file:'keyword-density.html',name:'Keyword Density',icon:'🔍',desc:'Analyze keyword frequency.',cat:'text'},
+        {file:'keyword-research.html',name:'Keyword Research',icon:'📈',desc:'SEO keyword research tool.',cat:'text'},
+        {file:'keyword-suggestion-tool.html',name:'Keyword Suggestions',icon:'💡',desc:'Get keyword suggestions.',cat:'text'},
+        {file:'title-and-metatag-gen.html',name:'Meta Tag Generator',icon:'🏷️',desc:'Generate SEO meta tags.',cat:'text'},
+        {file:'name-gen.html',name:'Name Generator',icon:'👤',desc:'Random names for projects.',cat:'text'},
+        {file:'new-word-gen.html',name:'Word Generator',icon:'📝',desc:'Random word generator.',cat:'text'},
+        {file:'baby-names-hindu.html',name:'Hindu Baby Names',icon:'👶',desc:'Traditional names with meanings.',cat:'text'},
+        {file:'password-gen.html',name:'Password Generator',icon:'🔐',desc:'Generate secure passwords.',cat:'text'},
+
+        {file:'color-picker.html',name:'Color Picker',icon:'🎨',desc:'Pick and copy HEX/RGB colors.',cat:'dev'},
+        {file:'html-tools.html',name:'HTML Tools',icon:'🌐',desc:'Formatter, minifier, validator.',cat:'dev'},
+        {file:'json-viewer.html',name:'JSON Viewer',icon:'📋',desc:'Format and browse JSON.',cat:'dev'},
+        {file:'json-csv.html',name:'JSON to CSV',icon:'📊',desc:'Convert JSON data to CSV.',cat:'dev'},
+        {file:'domain-tools.html',name:'Domain Tools',icon:'🌍',desc:'WHOIS, age, authority checks.',cat:'dev'},
+        {file:'metadata-tools.html',name:'Metadata Tools',icon:'🏷️',desc:'Extract and analyze metadata.',cat:'dev'},
+        {file:'statistics-tools.html',name:'Statistics Tools',icon:'📊',desc:'Charts and distributions.',cat:'dev'},
+        {file:'storage-units.html',name:'Storage Units',icon:'💾',desc:'Data storage conversions.',cat:'dev'}
+      ]
+    };
+
+    /* ---------- Render ---------- */
+    function renderTools(category) {
+      document.querySelectorAll('.category-section').forEach(sec => {
+        sec.style.display = (sec.id === 'cat-' + category || (category === 'all' && sec.id === 'cat-all')) ? 'block' : 'none';
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+      });
+
+      const targetGrid = document.getElementById('grid-' + (category === 'all' ? 'all' : category));
+      if (!targetGrid) return;
+
+      const items = category === 'all' ? tools.all : tools.all.filter(t => t.cat === category);
+      targetGrid.innerHTML = items.map(t => `
+        <a href="${t.file}" class="tool-card" aria-label="${t.name}">
+          <div class="tool-icon" aria-hidden="true">${t.icon}</div>
+          <h3>${t.name}</h3>
+          <p>${t.desc}</p>
+          <div class="tool-meta">
+            <span>${t.cat.toUpperCase()}</span>
+            <span class="chevron"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderTools(btn.getAttribute('data-cat')));
+    });
+
+    // Hash-based deep linking
+    function handleHash() {
+      const hash = window.location.hash.replace('#cat-', '');
+      if (hash && ['pdf','calc','conv','img','text','dev','all'].includes(hash)) {
+        renderTools(hash);
+        document.getElementById('main-content').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+    window.addEventListener('hashchange', handleHash);
+    handleHash();
+
+    // Initial render
+    renderTools('all');
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SmartToolbox",
+    "url": "https://smarttoolbox.example.com/",
+    "logo": "https://smarttoolbox.example.com/favicon.svg",
+    "description": "60+ free online client-side tools: PDF tools, calculators, converters, image editors, SEO & developer tools.",
+    "sameAs": [
+      "https://github.com/smarttoolbox",
+      "https://twitter.com/smarttoolbox"
+    ]
   }
+  </script>
 
-  // Scroll to top of main content
-  document.querySelector('main').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// Nav button click handlers
-document.querySelectorAll('.nav-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    filterTools(this.getAttribute('data-cat'));
-  });
-});
-
-// On page load, check URL hash and filter accordingly
-function handleHash() {
-  var hash = window.location.hash.replace('#cat-', '');
-  if (hash && hash !== 'all') {
-    filterTools(hash);
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SmartToolbox",
+    "url": "https://smarttoolbox.example.com/",
+    "description": "60+ free online client-side tools running entirely in the browser.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://smarttoolbox.example.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
   }
-}
-window.addEventListener('hashchange', handleHash);
-handleHash();
-</script>
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smarttoolbox.example.com/"
+    }]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "SmartToolbox Tools",
+    "description": "Collection of 60+ free online tools",
+    "url": "https://smarttoolbox.example.com/",
+    "numberOfItems": 60,
+    "itemListElement": []
+  }
+  </script>
 
 </body>
 </html>
