@@ -163,7 +163,7 @@
       .grid button.mem { font-size: 0.8rem; }
     }
   </style>
-  <script src="../nav.js"></script>
+  <script src="nav.js"></script>
 </head>
 <body>
 <div class="calc-wrap">
@@ -289,10 +289,23 @@
   function negate() {
     var v = display.value;
     if (!v) return;
-    // Negate the last number in the expression
-    display.value = v.replace(/([\d.]+)(?!.*[\d.])(?!\s*$)/, function(m) {
-      return m.startsWith('-') ? m.slice(1) : '-' + m;
-    });
+    // Negate the last numeric literal, keeping the expression valid JS
+    // (5 → -5, 5+3 → 5+-3, 5-3 → 5+-3, 5+-3 → 5+3, sin(30) → sin(-30))
+    var m = v.match(/(\d*\.?\d+)(?=[^\d.]*$)/);
+    if (!m) return;
+    var numStart = m.index, num = m[1], out;
+    if (numStart > 0 && v[numStart - 1] === '-') {
+      var before = v[numStart - 2];
+      var unary = numStart === 1 || /[*\/\+\-\(]/.test(before);
+      if (unary) {
+        out = v.slice(0, numStart - 1) + v.slice(numStart);        // -5 → 5
+      } else {
+        out = v.slice(0, numStart - 1) + '+-' + num + v.slice(numStart + num.length); // 5-3 → 5+-3
+      }
+    } else {
+      out = v.slice(0, numStart) + '-' + num + v.slice(numStart + num.length);          // 5 → -5
+    }
+    display.value = out;
   }
 
   function sq() {
